@@ -284,26 +284,6 @@
   .biz-logo-wrap{margin-bottom:24px;height:180px;display:flex;align-items:center;justify-content:center}
   .biz-logo{height:72px;width:auto;max-width:100%;display:block}
 
-  /* VISION */
-  .vision{background:var(--dark2);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);padding:100px 0}
-  .vision-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-  .vision-text h2{margin-bottom:20px}
-  .vision-text p{font-size:15px;font-weight:300;line-height:1.85;color:var(--mid)}
-  .vision-text p+p{margin-top:14px}
-  .vision-pillars{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-  .vpillar{background:var(--dark3);padding:24px 20px}
- .vpillar-num{
-  font-family:'Cormorant Garamond',serif;
-  font-size:42px;
-  font-weight:300;
-  font-style:italic;
-  color:rgba(201,160,80,0.65);
-  margin-bottom:10px;
-  line-height:1;
-}
-  .vpillar-title{font-size:15px;font-weight:500;color:var(--cream);margin-bottom:6px}
-  .vpillar-desc{font-size:12px;font-weight:300;color:var(--mid);line-height:1.65}
-
   /* LOCATION */
   .location{padding:100px 0}
   .loc-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
@@ -443,13 +423,12 @@
 .partners,
 .bts,
 .careers,
-.location,
-.vision{
+.location{
   padding:64px 0;
 }
-    .biz-grid,.vision-inner,.loc-inner{grid-template-columns:1fr}
+    .biz-grid,.loc-inner{grid-template-columns:1fr}
     .biz-card.wide{grid-template-columns:1fr}
-    .vision-pillars{grid-template-columns:1fr}
+
     footer .footer-inner{flex-direction:column;align-items:flex-start}
   }
 
@@ -467,31 +446,14 @@
 
   /* ── ECOSYSTEM SECTION ── */
   .ecosystem{padding:100px 0;border-top:1px solid var(--border-light)}
-  .eco-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-  .eco-flywheel{display:flex;flex-direction:column;gap:0}
-  .fly-item{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border-light)}
-  .fly-item:first-child{padding-top:0}
-  .fly-num{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;font-style:italic;color:var(--gold);flex-shrink:0;width:28px;line-height:1.2}
-  .fly-text{font-size:13px;font-weight:300;color:var(--mid);line-height:1.7}
-  .fly-text strong{color:var(--light);font-weight:400}
-  .eco-svg-wrap{width:100%;max-width:520px;margin:0 auto}
-  .eco-node-group{cursor:default;transition:opacity .2s}
-  .eco-node-group:hover .eco-node-circle{stroke:rgba(201,160,80,0.9);filter:drop-shadow(0 0 8px rgba(201,160,80,0.3))}
-  .eco-node-group:hover text{fill:var(--gold)}
+  .eco-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+  .eco-inner p{font-size:16px;line-height:1.75;color:var(--light);margin-top:16px}
+  .eco-inner .bts-ig-cta{min-height:44px}
 
   /* ── PARTNERS SECTION ── */
   .partners{padding:100px 0;border-top:1px solid var(--border-light);background:var(--dark2)}
-  .partner-intro{max-width:600px;margin-bottom:56px}
+  .partner-intro{max-width:640px}
   .partner-intro p{font-size:15px;font-weight:300;line-height:1.8;color:var(--mid);margin-top:14px}
-  .partner-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:48px}
-  .partner-cat{background:var(--dark3);padding:20px 16px;border:1px solid var(--border-light);text-align:center;transition:border-color .2s,background .2s}
-  .partner-cat:hover{border-color:rgba(201,160,80,0.35);background:var(--dark2)}
-  .partner-cat-name{font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--light);line-height:1.5}
-  .partner-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:48px}
-  .pbenefit{background:var(--dark3);padding:24px;border:1px solid var(--border-light)}
-  .pbenefit-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;font-style:italic;color:var(--gold);margin-bottom:10px;line-height:1}
-  .pbenefit-title{font-size:13px;font-weight:500;color:var(--cream);margin-bottom:6px;letter-spacing:.03em}
-  .pbenefit-desc{font-size:12px;font-weight:300;color:var(--mid);line-height:1.65}
   .partner-cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0}
   .partner-cta .bts-ig-cta{margin-top:0;min-height:44px}
 
@@ -510,19 +472,11 @@
   @media(max-width:768px){
     .stats-inner{grid-template-columns:1fr 1fr}
     .eco-inner,.bts-inner{grid-template-columns:1fr}
-    .partner-cats{grid-template-columns:repeat(2,1fr)}
-    .partner-benefits{grid-template-columns:1fr}
+
+
     .bts-tiles{grid-template-columns:1fr 1fr}
   }
 
-
-  /* ── ECO HUB DIAGRAM ── */
-  .eco-hub-wrap{position:relative;width:100%;max-width:520px;height:500px;margin:0 auto}
-  .eco-lines-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .eco-hub-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:158px;height:118px;background:#0d0d0d;border:1.5px solid rgba(201,160,80,0.75);border-radius:4px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(201,160,80,0.14);z-index:2}
-  .eco-hub-node{position:absolute;width:150px;height:110px;background:#1a1a1a;border:1px solid rgba(201,160,80,0.32);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;text-align:center;transition:border-color .2s,box-shadow .2s;z-index:2;overflow:hidden}
-  .eco-hub-node:hover{border-color:rgba(201,160,80,0.75);box-shadow:0 0 14px rgba(201,160,80,0.18)}
-  .eco-node-label{font-family:'Outfit',sans-serif;font-size:9px;font-weight:300;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);line-height:1.3}
 
   /* ── BUILDING DIAGRAM ── */
   .building-diagram{display:flex;gap:0;border:1px solid var(--border);border-radius:2px;overflow:hidden;margin:40px 0}
@@ -549,7 +503,7 @@
   .partner-open-text{font-size:11px;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
 
   @media(max-width:768px){
-    .eco-hub-wrap{height:420px}
+
     .bd-sidebar{width:52px}
     .bd-floor-label{font-size:7px}
     .bd-floor{flex-direction:column;align-items:flex-start;gap:4px}
@@ -710,7 +664,7 @@
 
   @media(max-width:500px) {
     /* single column for small phones */
-    .partner-cats { grid-template-columns: 1fr; }
+
     .bts-tiles { grid-template-columns: 1fr; }
     .stats-inner { grid-template-columns: 1fr 1fr; }
 
@@ -733,21 +687,6 @@
   .dhanmondi-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
   @media(max-width:768px){
     .dhanmondi-inner{grid-template-columns:1fr;gap:36px}
-  }
-
-
-  /* ── ECO MOBILE DIAGRAM ── */
-  .eco-mobile-wrap{display:none;margin-top:0}
-  .eco-mobile-center-node{background:#0d0d0d;border:1.5px solid rgba(201,160,80,0.7);border-radius:4px;display:flex;align-items:center;justify-content:center;padding:16px;margin-bottom:2px;box-shadow:0 0 20px rgba(201,160,80,0.1)}
-  .eco-mobile-nodes-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-  .eco-mobile-node{background:#1a1a1a;border:1px solid rgba(201,160,80,0.3);border-radius:2px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;transition:border-color .2s}
-  .eco-mobile-node:hover{border-color:rgba(201,160,80,0.65)}
-  .eco-mobile-node.full-width{grid-column:1/-1}
-  @media(max-width:768px){
-    .eco-hub-wrap{display:none!important}
-    .eco-mobile-wrap{display:block}
-    /* undo old scale hack */
-    .eco-hub-wrap{transform:none;margin-bottom:0}
   }
 
 
@@ -774,7 +713,7 @@
     .site-nav { gap: 12px; }
     .nav-brand { min-width: 0; }
     .nav-brand img { max-width: 100% !important; object-fit: contain; }
-    .eco-mobile-wrap { display: block; }
+
   }
   @media(min-width:769px) and (max-width:959px) {
     .nav-hamburger { display:flex; }
@@ -933,6 +872,55 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
     'This location is not open. The opening date, services and hours have not been announced.':'此处的诊所尚未开业。开业日期、服务项目和营业时间均未公布。',
     'Parking and valet arrangements have not been confirmed.':'停车及代客泊车安排尚未确定。'
   });
+  Object.assign(window.SITE_TRANSLATIONS["bn"], {
+    "Events": "অনুষ্ঠান",
+    "Meet the businesses": "আমাদের প্রতিষ্ঠানগুলোর পরিচয়",
+    "Events at Meridian Hill": "Meridian Hill-এ অনুষ্ঠান",
+    "Meridian Hill is planning two event floors and a covered patio for gatherings in Jamaica, Queens.": "কুইন্সের জ্যামাইকায় অনুষ্ঠানের জন্য Meridian Hill দুই তলা জুড়ে হল ও একটি ছাউনিযুক্ত প্যাটিও তৈরির পরিকল্পনা করছে।",
+    "Catering from Desi Dragon is planned. Menus, pricing and availability are still being worked out.": "Desi Dragon থেকে খাবার সরবরাহের পরিকল্পনা রয়েছে। মেনু, মূল্য ও কোন তারিখে এই সেবা পাওয়া যাবে, তা এখনও চূড়ান্ত হয়নি।",
+    "Share your occasion, guest count and preferred date with the venue. Sending an inquiry does not reserve a date.": "কী অনুষ্ঠান, কতজন অতিথি আসবেন এবং কোন তারিখ চান, তা আয়োজক দলকে জানান। খোঁজ নিলেই তারিখ সংরক্ষিত হয় না।",
+    "Ask about an event": "অনুষ্ঠান সম্পর্কে জানতে চান",
+    "Partner with DM Plaza": "DM Plaza-র সঙ্গে কাজ করুন",
+    "Have an idea for the neighborhood? Tell us about your group and the project. If you supply food, drinks or event services, send a vendor inquiry with your product or service and contact details.": "এলাকার জন্য কোনো পরিকল্পনা আছে? আপনার দল ও প্রকল্পের কথা জানান। খাবার, পানীয় বা অনুষ্ঠানের পরিষেবা সরবরাহ করলে, পণ্য বা পরিষেবার বিবরণ ও যোগাযোগের তথ্য দিয়ে সরবরাহকারী হিসেবে ইমেইল করুন।",
+    "Email a partnership idea": "অংশীদারত্বের প্রস্তাব ইমেইল করুন",
+    "Email a vendor inquiry": "সরবরাহকারী হিসেবে ইমেইল করুন",
+    "Desi Dragon is developing an Indo-Chinese menu with Bangladeshi roots and plans for a halal kitchen in the cellar.": "Desi Dragon বেসমেন্টে হালাল রান্নাঘর চালুর পরিকল্পনা করছে। বাংলাদেশের স্বাদে ইন্দো-চাইনিজ খাবারের মেনু তৈরি হচ্ছে।",
+    "A specialty grocery is planned for the first floor, with South Asian pantry staples, fresh produce and halal meats.": "প্রথম তলায় দক্ষিণ এশীয় রান্নার নিত্যপণ্য, তাজা ফল ও সবজি এবং হালাল মাংসের একটি মুদিদোকান খোলার পরিকল্পনা রয়েছে।",
+    "Pearl & Leaf is developing a tea and dessert counter inside Nature’s Bazaar.": "Nature’s Bazaar-এর ভেতরে চা ও মিষ্টান্নের কাউন্টার চালুর প্রস্তুতি নিচ্ছে Pearl & Leaf।",
+    "Meridian Hill is exploring weddings, birthdays and community gatherings. Final capacity depends on the layout and approvals.": "Meridian Hill-এ বিয়ে, জন্মদিন ও এলাকার নানা অনুষ্ঠান আয়োজনের সম্ভাবনা নিয়ে কাজ চলছে। চূড়ান্ত ধারণক্ষমতা বিন্যাস ও অনুমোদনের ওপর নির্ভর করবে।"
+  });
+  Object.assign(window.SITE_TRANSLATIONS["es"], {
+    "Meet the businesses": "Conoce los negocios",
+    "Events at Meridian Hill": "Eventos en Meridian Hill",
+    "Meridian Hill is planning two event floors and a covered patio for gatherings in Jamaica, Queens.": "Meridian Hill proyecta dos plantas para eventos y un patio cubierto en Jamaica, Queens.",
+    "Catering from Desi Dragon is planned. Menus, pricing and availability are still being worked out.": "Está previsto que Desi Dragon ofrezca el servicio de catering. El menú, los precios y la disponibilidad siguen por definir.",
+    "Share your occasion, guest count and preferred date with the venue. Sending an inquiry does not reserve a date.": "Cuéntale al equipo qué celebras, cuántas personas asistirán y qué fecha prefieres. Enviar una consulta no reserva la fecha.",
+    "Ask about an event": "Consultar sobre un evento",
+    "Partner with DM Plaza": "Colabora con DM Plaza",
+    "Have an idea for the neighborhood? Tell us about your group and the project. If you supply food, drinks or event services, send a vendor inquiry with your product or service and contact details.": "¿Tienes una idea para el barrio? Cuéntanos sobre tu grupo y el proyecto. Si ofreces alimentos, bebidas o servicios para eventos, envíanos una consulta de proveedor con lo que ofreces y tus datos de contacto.",
+    "Email a partnership idea": "Proponer una colaboración por correo",
+    "Email a vendor inquiry": "Consultar como proveedor por correo",
+    "Desi Dragon is developing an Indo-Chinese menu with Bangladeshi roots and plans for a halal kitchen in the cellar.": "Desi Dragon está desarrollando un menú indochino con raíces bangladesíes y proyecta una cocina halal en el sótano.",
+    "A specialty grocery is planned for the first floor, with South Asian pantry staples, fresh produce and halal meats.": "En la primera planta se proyecta una tienda de alimentos con productos básicos del sur de Asia, frutas y verduras frescas y carnes halal.",
+    "Pearl & Leaf is developing a tea and dessert counter inside Nature’s Bazaar.": "Pearl & Leaf está preparando un mostrador de té y postres dentro de Nature’s Bazaar.",
+    "Meridian Hill is exploring weddings, birthdays and community gatherings. Final capacity depends on the layout and approvals.": "Meridian Hill estudia acoger bodas, cumpleaños y encuentros comunitarios. El aforo final dependerá de la distribución y las autorizaciones."
+  });
+  Object.assign(window.SITE_TRANSLATIONS["zh-CN"], {
+    "Meet the businesses": "认识广场商家",
+    "Events at Meridian Hill": "Meridian Hill 活动场地",
+    "Meridian Hill is planning two event floors and a covered patio for gatherings in Jamaica, Queens.": "Meridian Hill 计划在皇后区牙买加社区设置两层活动空间和一个带顶露台。",
+    "Catering from Desi Dragon is planned. Menus, pricing and availability are still being worked out.": "餐饮服务计划由 Desi Dragon 提供，菜单、价格及供应时间仍待确定。",
+    "Share your occasion, guest count and preferred date with the venue. Sending an inquiry does not reserve a date.": "欢迎向场地方说明活动类型、预计人数和意向日期。提交咨询不会为您保留日期。",
+    "Ask about an event": "咨询活动事宜",
+    "Partner with DM Plaza": "与 DM Plaza 合作",
+    "Have an idea for the neighborhood? Tell us about your group and the project. If you supply food, drinks or event services, send a vendor inquiry with your product or service and contact details.": "有适合社区的想法吗？欢迎介绍您的团队和项目。如果您提供食品、饮品或活动服务，请通过供应商邮箱介绍您的产品或服务，并留下联系方式。",
+    "Email a partnership idea": "发邮件洽谈合作",
+    "Email a vendor inquiry": "发邮件洽谈供货",
+    "Desi Dragon is developing an Indo-Chinese menu with Bangladeshi roots and plans for a halal kitchen in the cellar.": "Desi Dragon 正在设计融入孟加拉风味的印式中餐菜单，并计划在地下一层设立清真厨房。",
+    "A specialty grocery is planned for the first floor, with South Asian pantry staples, fresh produce and halal meats.": "一楼计划开设特色食品店，提供南亚食材、新鲜果蔬和清真肉类。",
+    "Pearl & Leaf is developing a tea and dessert counter inside Nature’s Bazaar.": "Pearl & Leaf 正在筹备位于 Nature’s Bazaar 内的茶饮甜品柜台。",
+    "Meridian Hill is exploring weddings, birthdays and community gatherings. Final capacity depends on the layout and approvals.": "Meridian Hill 正在考虑承办婚礼、生日聚会和社区活动。最终可容纳人数取决于场地布局和审批结果。"
+  });
   const heroIntro = 'We’re planning a restaurant, a grocery, bubble tea, an event space and an urgent care location.';
   Object.assign(window.SITE_TRANSLATIONS.bn, {[heroIntro]: 'আমরা এখানে একটি রেস্তোরাঁ, একটি মুদিদোকান, বাবল টি, একটি অনুষ্ঠানস্থল এবং একটি জরুরি চিকিৎসাকেন্দ্র চালুর পরিকল্পনা করছি।'});
   Object.assign(window.SITE_TRANSLATIONS.es, {[heroIntro]: 'Planeamos abrir un restaurante, una tienda de alimentos, un local de té de burbujas, un espacio para eventos y un centro de atención médica inmediata.'});
@@ -1021,7 +1009,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   </a>
   <div class="nav-links">
     <a href="#floor-directory">Businesses</a>
-    <a href="#ecosystem">Ecosystem</a>
+    <a href="#ecosystem">Events</a>
     <a href="#partners">Partners</a>
     <a href="/careers">Careers</a>
     <a href="/account">Account</a>
@@ -1114,7 +1102,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   </div>
 </section>
 
-<section style="padding:100px 0;border-top:1px solid var(--border-light);">
+<section id="vision" style="padding:100px 0;border-top:1px solid var(--border-light);">
   <div class="container">
     <div class="dhanmondi-inner">
 
@@ -1145,7 +1133,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
 <section class="businesses" id="businesses">
   <div class="container">
     <div class="section-eyebrow">Inside DM Plaza</div>
-    <h2>Five businesses.<br><em>One ecosystem.</em></h2>
+    <h2>Meet the businesses</h2>
     <p class="section-desc">Explore the businesses planned for DM Plaza, from the cellar to the fourth floor.</p>
 
     <div class="biz-grid">
@@ -1153,32 +1141,32 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
       <div class="biz-card c-dd">
         <h3 class="biz-logo-wrap"><img loading="lazy" height="512" width="768" src="/brand-images/2c440f1e132a.webp" alt="Desi Dragon" style="height:160px;width:auto;max-width:100%;display:block;mix-blend-mode:lighten;"></h3>
         <div class="biz-floor">Cellar level</div>
-        <div class="biz-stats"><span class="biz-stat accent">3,900 sq ft</span><span class="biz-stat">90–100 seats</span><span class="biz-stat">Lounge + non-alc bar</span></div>
-        <div class="biz-desc">Modern Indo-Chinese dining in the cellar — wok-fired cooking, bold flavors, Bangladeshi roots, halal kitchen. 90–100 seats, a lounge waiting area, non-alcoholic bar, and a dedicated catering program for Meridian Hill events above.</div>
+        <div class="biz-stats"><span class="biz-stat accent">3,900 sq ft</span></div>
+        <div class="biz-desc">Desi Dragon is developing an Indo-Chinese menu with Bangladeshi roots and plans for a halal kitchen in the cellar.</div>
         <a class="biz-site-link" href="https://www.desidragonnyc.com/">Visit Desi Dragon</a>
       </div>
 
       <div class="biz-card c-nb">
         <h3 class="biz-logo-wrap"><img loading="lazy" height="667" width="1000" src="/brand-images/3e746d06c2d6.webp" alt="Nature's Bazaar" style="height:168px;width:auto;max-width:100%;display:block;mix-blend-mode:lighten;"></h3>
         <div class="biz-floor">1st floor</div>
-        <div class="biz-stats"><span class="biz-stat accent">3,469 sq ft</span><span class="biz-stat">750+ SKUs</span><span class="biz-stat">Halal butcher</span><span class="biz-stat">Import-focused</span></div>
-        <div class="biz-desc">A discovery-oriented specialty grocery for the South Asian and Queens community — not a generic supermarket. Retail categories include: halal meats and butcher, South Asian pantry staples (spices, lentils, rice, flours), fresh produce, frozen foods, imported specialty brands, beverages and drinks, snacks and confections, and wellness and personal care products. The grocery that supplies the kitchen below.</div>
+        <div class="biz-stats"><span class="biz-stat accent">3,469 sq ft</span></div>
+        <div class="biz-desc">A specialty grocery is planned for the first floor, with South Asian pantry staples, fresh produce and halal meats.</div>
         <a class="biz-site-link" href="https://www.naturesbazaarnyc.com/">Visit Nature’s Bazaar</a>
       </div>
 
       <div class="biz-card c-pl">
         <h3 class="biz-logo-wrap"><img loading="lazy" height="409" width="614" src="/brand-images/0f3fe061983b.webp" alt="Pearl &amp; Leaf" style="height:164px;width:auto;max-width:100%;display:block;"></h3>
         <div class="biz-floor">Inside Nature's Bazaar · 1st floor</div>
-        <div class="biz-stats"><span class="biz-stat accent">111 sq ft</span><span class="biz-stat">Grab-and-go counter</span><span class="biz-stat">High throughput</span></div>
-        <div class="biz-desc">A high-throughput beverage and dessert counter inside Nature's Bazaar. Aesthetic drinks, customizable orders, and impulse-friendly desserts — built for daily traffic, event support, and social-media-worthy moments.</div>
+        <div class="biz-stats"><span class="biz-stat accent">111 sq ft</span><span class="biz-stat">Grab-and-go counter</span></div>
+        <div class="biz-desc">Pearl &amp; Leaf is developing a tea and dessert counter inside Nature’s Bazaar.</div>
         <a class="biz-site-link" href="https://www.pearlandleafnyc.com/">Visit Pearl &amp; Leaf</a>
       </div>
 
       <div class="biz-card c-mh">
         <h3 class="biz-logo-wrap"><img loading="lazy" height="667" width="1000" src="/brand-images/a7f240bb8710.webp" alt="Meridian Hill" style="height:180px;width:auto;max-width:100%;display:block;mix-blend-mode:lighten;"></h3>
         <div class="biz-floor">Floors 2 &amp; 3 · Private patio</div>
-        <div class="biz-stats"><span class="biz-stat accent">5,085 sq ft</span><span class="biz-stat">Approximately 150 guests per indoor room; 300 total</span><span class="biz-stat">Flexible programming</span></div>
-        <div class="biz-desc">Two event floors and a covered patio are being planned. Our planning estimate is approximately 150 guests per indoor room, or 300 across both rooms, subject to final layout and approvals. Weddings, birthdays, cultural gatherings, networking, and private dining are among the events we're exploring. Catering details are still being developed.</div>
+        <div class="biz-stats"><span class="biz-stat accent">5,085 sq ft</span><span class="biz-stat">Approximately 150 guests per indoor room; 300 total</span></div>
+        <div class="biz-desc">Meridian Hill is exploring weddings, birthdays and community gatherings. Final capacity depends on the layout and approvals.</div>
         <a class="biz-site-link" href="https://www.meridianhillnyc.com/">Visit Meridian Hill</a>
       </div>
 
@@ -1199,197 +1187,20 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   </div>
 </section>
 
-<!-- ECOSYSTEM -->
-<section class="ecosystem" id="ecosystem">
-  <div class="container">
-    <div class="section-eyebrow">How it works</div>
-    <h2>The Ecosystem<br><em>Advantage.</em></h2>
-    <div style="margin-top:56px;" class="eco-inner">
-
-      <!-- Flywheel left -->
-      <div>
-        <p style="font-size:15px;font-weight:300;line-height:1.8;color:var(--mid);margin-bottom:32px;">The plaza brings dining, shopping and celebrations together on Hillside Avenue.</p>
-        <div class="eco-flywheel">
-          <div class="fly-item">
-            <div class="fly-num">01</div>
-            <div class="fly-text"><strong>Event guests</strong> at Meridian Hill discover Desi Dragon, Pearl &amp; Leaf, and Nature's Bazaar.</div>
-          </div>
-          <div class="fly-item">
-            <div class="fly-num">02</div>
-            <div class="fly-text"><strong>Grocery shoppers</strong> at Nature's Bazaar encounter Pearl &amp; Leaf at the counter — built-in impulse traffic.</div>
-          </div>
-          <div class="fly-item">
-            <div class="fly-num">03</div>
-            <div class="fly-text"><strong>Desi Dragon</strong> provides in-house catering for every Meridian Hill event — zero coordination overhead.</div>
-          </div>
-          <div class="fly-item">
-            <div class="fly-num">04</div>
-            <div class="fly-text"><strong>Vendors and partners</strong> get activated through retail, events, tastings, and social content simultaneously.</div>
-          </div>
-          <div class="fly-item">
-            <div class="fly-num">05</div>
-            <div class="fly-text"><strong>Top Level Urgent Care</strong> is planned for the fourth floor.</div>
-          </div>
-          <div class="fly-item">
-            <div class="fly-num">06</div>
-            <div class="fly-text"><strong>Content and social media</strong> amplify every concept and partner — one building, one content engine.</div>
-          </div>
-          <div class="fly-item">
-            <div class="fly-num">07</div>
-            <div class="fly-text"><strong>Dedicated apps</strong> for each concept enable online ordering, rewards, in-app promotions, and cross-concept recommendations — one customer, multiple touchpoints.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Diagram right: logo-based hub -->
-      <div>
-        <div class="eco-hub-wrap" id="eco-hub-diagram">
-          <!-- SVG connector lines (background layer) -->
-          <svg class="eco-lines-bg" viewBox="0 0 520 500" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="eco-glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="rgba(201,160,80,0.1)"/>
-                <stop offset="100%" stop-color="rgba(201,160,80,0)"/>
-              </radialGradient>
-            </defs>
-            <circle cx="260" cy="250" r="120" fill="url(#eco-glow)"/>
-            <circle cx="260" cy="250" r="118" fill="none" stroke="rgba(201,160,80,0.07)" stroke-width="1"/>
-            <!-- Lines to each node (center→node-center) -->
-            <line x1="260" y1="250" x2="260" y2="60"  stroke="rgba(201,160,80,0.28)" stroke-width="1" stroke-dasharray="4,5"/>
-            <line x1="260" y1="250" x2="420" y2="165" stroke="rgba(201,160,80,0.28)" stroke-width="1" stroke-dasharray="4,5"/>
-            <line x1="260" y1="250" x2="360" y2="410" stroke="rgba(201,160,80,0.28)" stroke-width="1" stroke-dasharray="4,5"/>
-            <line x1="260" y1="250" x2="160" y2="410" stroke="rgba(201,160,80,0.28)" stroke-width="1" stroke-dasharray="4,5"/>
-            <line x1="260" y1="250" x2="100" y2="165" stroke="rgba(201,160,80,0.28)" stroke-width="1" stroke-dasharray="4,5"/>
-          </svg>
-
-          <!-- Center: DM Plaza -->
-          <div class="eco-hub-center">
-            <img id="eco-logo-dm" style="height:76px;width:auto;mix-blend-mode:lighten;" alt="">
-          </div>
-
-          <!-- Meridian Hill — top center -->
-          <div class="eco-hub-node" style="top:5px;left:185px;">
-            <img id="eco-logo-mh" style="height:62px;width:auto;mix-blend-mode:lighten;max-width:118px;" alt="">
-            <span class="eco-node-label">Events · Floors 2–3</span>
-          </div>
-
-          <!-- Nature's Bazaar — upper right -->
-          <div class="eco-hub-node" style="top:110px;left:345px;">
-            <img id="eco-logo-nb" style="height:62px;width:auto;mix-blend-mode:lighten;max-width:118px;" alt="">
-            <span class="eco-node-label">Grocery · Floor 1</span>
-          </div>
-
-          <!-- Top Level — lower right -->
-          <div class="eco-hub-node" style="top:355px;left:285px;">
-            <img id="eco-logo-tl" style="height:62px;width:auto;mix-blend-mode:lighten;max-width:118px;" alt="">
-            <span class="eco-node-label">Wellness · Floor 4</span>
-          </div>
-
-          <!-- Desi Dragon — lower left -->
-          <div class="eco-hub-node" style="top:355px;left:85px;">
-            <img id="eco-logo-dd" style="height:62px;width:auto;mix-blend-mode:lighten;max-width:118px;" alt="">
-            <span class="eco-node-label">Restaurant · Cellar</span>
-          </div>
-
-          <!-- Pearl & Leaf — upper left -->
-          <div class="eco-hub-node" style="top:110px;left:25px;">
-            <img id="eco-logo-pl" style="height:62px;width:auto;max-width:118px;" alt="">
-            <span class="eco-node-label">Beverages · Floor 1</span>
-          </div>
-        </div>
-
-        <script>
-        document.addEventListener('DOMContentLoaded', function(){
-  var map = {'dm':'DM Plaza','mh':'Meridian Hill','nb':'Nature','tl':'Top Level','dd':'Desi Dragon','pl':'Pearl'};
-  var imgs = Array.from(document.querySelectorAll('img[alt][src^="data:image"]'));
-
-  Object.keys(map).forEach(function(id){
-    var key = map[id];
-    var found = imgs.find(function(i){ return i.alt && i.alt.indexOf(key) !== -1 && i.id !== 'eco-logo-'+id; });
-    if(found){ var el = document.getElementById('eco-logo-'+id); if(el) el.src = found.src; }
-  });
-
-  // Populate mobile eco logo imgs by data-key
-  document.querySelectorAll('.eco-m-logo[data-key]').forEach(function(img){
-    var key = img.dataset.key;
-    var found = imgs.find(function(i){ return i.alt && i.alt.indexOf(key) !== -1 && !i.classList.contains('eco-m-logo'); });
-    if(found) img.src = found.src;
-  });
-});
-        </script>
-
-        <!-- Mobile eco diagram (replaces hub on small screens) -->
-        <div class="eco-mobile-wrap">
-          <div class="eco-mobile-center-node">
-            <img class="eco-m-logo" data-key="DM Plaza" style="height:64px;width:auto;mix-blend-mode:lighten;" alt="DM Plaza">
-          </div>
-          <div class="eco-mobile-nodes-grid">
-            <div class="eco-mobile-node">
-              <img class="eco-m-logo" data-key="Meridian Hill" style="height:46px;width:auto;mix-blend-mode:lighten;max-width:110px;" alt="">
-              <span class="eco-node-label">Events · Floors 2–3</span>
-            </div>
-            <div class="eco-mobile-node">
-              <img class="eco-m-logo" data-key="Nature" style="height:46px;width:auto;mix-blend-mode:lighten;max-width:110px;" alt="">
-              <span class="eco-node-label">Grocery · Floor 1</span>
-            </div>
-            <div class="eco-mobile-node">
-              <img class="eco-m-logo" data-key="Desi Dragon" style="height:46px;width:auto;mix-blend-mode:lighten;max-width:110px;" alt="">
-              <span class="eco-node-label">Restaurant · Cellar</span>
-            </div>
-            <div class="eco-mobile-node">
-              <img class="eco-m-logo" data-key="Pearl" style="height:46px;width:auto;max-width:110px;" alt="">
-              <span class="eco-node-label">Beverages · Floor 1</span>
-            </div>
-            <div class="eco-mobile-node full-width">
-              <img class="eco-m-logo" data-key="Top Level" style="height:46px;width:auto;mix-blend-mode:lighten;max-width:150px;" alt="">
-              <span class="eco-node-label">Wellness · Floor 4</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
+<!-- EVENTS -->
+<section class="ecosystem" id="ecosystem" aria-labelledby="events-heading">
+  <div class="container eco-inner">
+    <div>
+      <h2 id="events-heading">Events at Meridian Hill</h2>
+      <p>Meridian Hill is planning two event floors and a covered patio for gatherings in Jamaica, Queens.</p>
+    </div>
+    <div>
+      <p>Catering from Desi Dragon is planned. Menus, pricing and availability are still being worked out.</p>
+      <p>Share your occasion, guest count and preferred date with the venue. Sending an inquiry does not reserve a date.</p>
+      <a class="bts-ig-cta" href="https://www.meridianhillnyc.com/#connect">Ask about an event</a>
     </div>
   </div>
 </section>
-
-
-<!-- DHANMONDI --><!-- VISION -->
-<section class="vision" id="vision">
-  <div class="container">
-    <div class="vision-inner">
-      <div class="vision-text">
-        <div class="section-eyebrow">Why we built this</div>
-        <h2>Not five businesses.<br><em>One system.</em></h2>
-        <p>DM Plaza brings five planned businesses under one roof on Hillside Avenue.</p>
-        <p style="margin-top:14px;">Built by a Bangladeshi family. Built for this community. Built to last.</p>
-      </div>
-      <div class="vision-pillars">
-        <div class="vpillar">
-          <div class="vpillar-num">01</div>
-          <div class="vpillar-title">Dining and shopping</div>
-          <div class="vpillar-desc">Plans pair the first-floor market with a tea counter and a restaurant downstairs.</div>
-        </div>
-        <div class="vpillar">
-          <div class="vpillar-num">02</div>
-          <div class="vpillar-title">Integrated operations</div>
-          <div class="vpillar-desc">Nature's Bazaar supplies Desi Dragon. Desi Dragon caters Meridian Hill. The dumbwaiter connects every floor.</div>
-        </div>
-        <div class="vpillar">
-          <div class="vpillar-num">03</div>
-          <div class="vpillar-title">Community rooted</div>
-          <div class="vpillar-desc">25 years of serving Queens through Saireen Medical Group. DM Plaza extends that commitment to the whole block.</div>
-        </div>
-        <div class="vpillar">
-          <div class="vpillar-num">04</div>
-          <div class="vpillar-title">Tech-enabled</div>
-          <div class="vpillar-desc">Automation, AI, and shared systems running beneath every business. Built to scale and replicate.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
 
 <!-- PARTNERS -->
 <section class="partners" id="partners">
@@ -1400,71 +1211,15 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
         <span class="partner-open-dot"></span>
         <span class="partner-open-text">Now accepting partnership &amp; vendor inquiries · Opening date to be announced</span>
       </div>
-      <div class="section-eyebrow">Vendor &amp; Partner Inquiries</div>
-      <h2>Partner With<br><em>The Ecosystem.</em></h2>
+      <h2>Partner with DM Plaza</h2>
+      <p>Have an idea for the neighborhood? Tell us about your group and the project. If you supply food, drinks or event services, send a vendor inquiry with your product or service and contact details.</p>
       <div class="partner-cta">
-        <a href="mailto:info@dhanmondiplaza.com?subject=Partnership Inquiry — DM Plaza" class="bts-ig-cta">Explore Partnership Opportunities</a>
-        <a href="mailto:info@dhanmondiplaza.com?subject=Vendor Inquiry — DM Plaza" class="bts-ig-cta">Vendor Inquiries</a>
-      </div>
-      <p>DM Plaza is selectively building relationships with food brands, beverage brands, specialty retail vendors, event vendors, creators, and community collaborators aligned with the long-term vision of the ecosystem.</p>
-      <p style="margin-top:12px;">Partnerships are designed for mutual, long-term growth — not one-off placements. If you're building something in Queens, we want to talk.</p>
-    </div>
-
-    <!-- Partner categories -->
-    <div class="section-eyebrow" style="margin-bottom:20px;">Who we work with</div>
-    <div class="partner-cats">
-      <div class="partner-cat"><div class="partner-cat-name">Food &amp; Beverage Brands</div></div>
-      <div class="partner-cat"><div class="partner-cat-name">Specialty Retail</div></div>
-      <div class="partner-cat"><div class="partner-cat-name">Dessert &amp; Pastry</div></div>
-      <div class="partner-cat"><div class="partner-cat-name">Wellness Products</div></div>
-      <div class="partner-cat"><div class="partner-cat-name">Event Vendors</div></div>
-      <div class="partner-cat"><div class="partner-cat-name">Florists &amp; Decorators</div></div>
-      <div class="partner-cat"><div class="partner-cat-name">DJs &amp; Performers</div></div>
-      <div class="partner-cat"><div class="partner-cat-name">Photographers &amp; Content</div></div>
-      <div class="partner-cat"><div class="partner-cat-name">Cake &amp; Confections</div></div>
-      <div class="partner-cat"><div class="partner-cat-name">Henna &amp; Beauty Artists</div></div>
-      <div class="partner-cat"><div class="partner-cat-name">Pop-ups &amp; Activations</div></div>
-      <div class="partner-cat"><div class="partner-cat-name">Community Collaborators</div></div>
-    </div>
-
-    <!-- Benefits -->
-    <div class="section-eyebrow" style="margin-bottom:20px;">What partners get</div>
-    <div class="partner-benefits">
-      <div class="pbenefit">
-        <div class="pbenefit-num">01</div>
-        <div class="pbenefit-title">Cross-traffic exposure</div>
-        <div class="pbenefit-desc">Explore partnerships with the plaza’s dining, retail and event businesses.</div>
-      </div>
-      <div class="pbenefit">
-        <div class="pbenefit-num">02</div>
-        <div class="pbenefit-title">Event-driven placement</div>
-        <div class="pbenefit-desc">Meridian Hill hosts recurring events across weddings, cultural celebrations, and community nights — each one a natural activation opportunity.</div>
-      </div>
-      <div class="pbenefit">
-        <div class="pbenefit-num">03</div>
-        <div class="pbenefit-title">Retail integration</div>
-        <div class="pbenefit-desc">Nature's Bazaar offers shelf placement for food, beverage, and specialty products aligned with our South Asian and Queens-centric community.</div>
-      </div>
-      <div class="pbenefit">
-        <div class="pbenefit-num">04</div>
-        <div class="pbenefit-title">Content amplification</div>
-        <div class="pbenefit-desc">Vendor spotlights, event coverage, and social media amplification through @dhanmondiplaza — building long-term brand visibility in the community.</div>
-      </div>
-      <div class="pbenefit">
-        <div class="pbenefit-num">05</div>
-        <div class="pbenefit-title">Tastings &amp; pop-ups</div>
-        <div class="pbenefit-desc">Structured opportunities to bring your product directly to DM Plaza customers through curated tastings, demos, and pop-up activations.</div>
-      </div>
-      <div class="pbenefit">
-        <div class="pbenefit-num">06</div>
-        <div class="pbenefit-title">Long-term growth</div>
-        <div class="pbenefit-desc">We are building a destination, not a rental. Vendors who grow with DM Plaza grow alongside the entire ecosystem — with increasing traffic and visibility over time.</div>
+        <a href="mailto:info@dhanmondiplaza.com?subject=Partnership Inquiry — DM Plaza" class="bts-ig-cta">Email a partnership idea</a>
+        <a href="mailto:info@dhanmondiplaza.com?subject=Vendor Inquiry — DM Plaza" class="bts-ig-cta">Email a vendor inquiry</a>
       </div>
     </div>
-
   </div>
 </section>
-
 
 <!-- BTS -->
 <section class="bts" id="buildout">
@@ -1659,7 +1414,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
       <div class="footer-brand"><img loading="lazy" height="409" width="614" src="/brand-images/da8b7be43e7f.webp" alt="DM Plaza" style="height:78px;width:auto;display:block;"></div>
       <div class="footer-links">
         <a href="#businesses">Businesses</a>
-        <a href="#ecosystem">Ecosystem</a>
+        <a href="#ecosystem">Events</a>
         <a href="#partners">Partners</a>
         <a href="#location">Visit</a>
         <a href="/careers">Careers</a>
@@ -1790,7 +1545,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   <button type="button" class="menu-close" aria-label="Close navigation menu">Close ×</button>
   <nav class="mobile-nav" aria-label="Mobile navigation">
     <a href="#floor-directory" class="mobile-nav-link">Businesses</a>
-    <a href="#ecosystem" class="mobile-nav-link">Ecosystem</a>
+    <a href="#ecosystem" class="mobile-nav-link">Events</a>
     <a href="#partners" class="mobile-nav-link">Partners</a>
     <a href="#location" class="mobile-nav-link">Visit</a>
     <a href="/careers" class="mobile-nav-link">Careers</a>
