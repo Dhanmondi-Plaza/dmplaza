@@ -365,6 +365,19 @@
   .footer-links button{font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);background:none;border:0;padding:0;cursor:pointer}
   .footer-links button:hover{color:var(--gold)}
   .footer-links :focus-visible,.cookie-choice :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+  .floor-directory{padding:clamp(36px,6vw,82px) 0;border-top:1px solid var(--border-light);scroll-margin-top:140px}
+  .floor-directory-inner{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,6vw,92px);align-items:start}
+  .floor-directory h2{margin:0}
+  .floor-directory dl{margin:0;border-top:1px solid var(--border-light)}
+  .floor-directory dl>div{display:grid;grid-template-columns:minmax(95px,26%) 1fr;align-items:center;gap:12px;padding:5px 14px;border-bottom:1px solid var(--border-light)}
+  .floor-directory dl>div:hover,.floor-directory dl>div:focus-within{background:var(--gold-pale)}
+  .floor-directory dt{color:var(--gold-light);font-size:13px}
+  .floor-directory dd{display:flex;flex-wrap:wrap;column-gap:22px;margin:0}
+  .floor-directory a{display:inline-flex;align-items:center;min-height:44px;color:var(--cream);font-size:clamp(15px,1.55vw,20px);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+  .floor-directory a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  @media(max-width:767px){.floor-directory-inner{grid-template-columns:1fr;gap:22px}.floor-directory dl>div{padding-inline:8px;align-items:baseline}}
+  @media(prefers-reduced-motion:no-preference){.floor-directory dl>div{transition:background-color .18s ease}}
   .cookie-choice{position:static;margin:24px auto;max-width:min(430px,calc(100vw - 36px));padding:20px;background:#181611;color:#f0ead8;border:1px solid #8b7040;border-radius:8px;font-family:'Outfit',sans-serif}
   .cookie-choice[hidden]{display:none}.cookie-choice h2{font:500 20px 'Cormorant Garamond',serif;margin:0 0 8px}.cookie-choice p{font-size:13px;line-height:1.55;margin:0 0 14px;color:#e6decb}.cookie-choice a{color:#e9c986}
   .cookie-actions{display:flex;gap:10px;flex-wrap:wrap}.cookie-actions button{flex:1;min-height:44px;padding:8px 12px;border:1px solid #c9a050;border-radius:3px;background:transparent;color:#f0ead8;cursor:pointer}.cookie-actions button:last-child{background:#c9a050;color:#141310}
@@ -877,6 +890,15 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
     }
   };
   for (const [lang,entries] of Object.entries(signupText)) Object.assign(window.SITE_TRANSLATIONS[lang],entries);
+  Object.assign(window.SITE_TRANSLATIONS.bn, {
+    'Explore by floor':'তলা অনুযায়ী দেখুন','4th floor':'৪র্থ তলা','Floors 2–3':'২য়–৩য় তলা','1st floor':'১ম তলা','Cellar level':'বেসমেন্ট'
+  });
+  Object.assign(window.SITE_TRANSLATIONS.es, {
+    'Explore by floor':'Explora por piso','4th floor':'4.º piso','Floors 2–3':'Pisos 2 y 3','1st floor':'1.er piso','Cellar level':'Sótano'
+  });
+  Object.assign(window.SITE_TRANSLATIONS['zh-CN'], {
+    'Explore by floor':'按楼层浏览','4th floor':'四楼','Floors 2–3':'二至三楼','1st floor':'一楼','Cellar level':'地下层'
+  });
   const allowed = ['en','bn','es','zh-CN'];
   let saved = 'en';
   try { saved = localStorage.getItem('dm-language') || 'en'; } catch {}
@@ -997,12 +1019,39 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
     </h1>
 <p class="hero-desc fade-up">A restaurant. A grocery. Bubble tea. An event space. Urgent care. <strong>Built by a Bangladeshi family, for the community that made this neighborhood.</strong></p>
     <div class="hero-actions fade-up">
-      <a href="#businesses" class="btn-gold">Explore Our Businesses</a>
+      <a href="#floor-directory" class="btn-gold">Explore Our Businesses</a>
       <a href="#partners" class="btn-outline">Partner With Us</a>
     </div>
   </div>
 </section>
 
+
+<section class="floor-directory" id="floor-directory" aria-labelledby="floor-directory-title">
+  <div class="container floor-directory-inner">
+    <h2 id="floor-directory-title">Explore by floor</h2>
+    <dl>
+      <div>
+        <dt>4th floor</dt>
+        <dd><a href="https://www.toplevelurgentcare.com/">Top Level Urgent Care</a></dd>
+      </div>
+      <div>
+        <dt>Floors 2–3</dt>
+        <dd><a href="https://www.meridianhillnyc.com/">Meridian Hill</a></dd>
+      </div>
+      <div>
+        <dt>1st floor</dt>
+        <dd>
+          <a href="https://www.naturesbazaarnyc.com/">Nature’s Bazaar</a>
+          <a href="https://www.pearlandleafnyc.com/">Pearl &amp; Leaf</a>
+        </dd>
+      </div>
+      <div>
+        <dt>Cellar level</dt>
+        <dd><a href="https://www.desidragonnyc.com/">Desi Dragon</a></dd>
+      </div>
+    </dl>
+  </div>
+</section>
 
 <!-- STATS -->
 <section class="stats-strip">
