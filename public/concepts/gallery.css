@@ -1,0 +1,96 @@
+.concept-gallery {
+  padding: 0; background: #141a16; color: #f9efd9;
+  --gutter: clamp(24px, 5.4vw, 106px);
+}
+.concept-intro {
+  display: flex; align-items: end; justify-content: space-between; gap: 36px;
+  padding: clamp(42px, 7vw, 94px) var(--gutter); background: #18231e;
+}
+.concept-intro h2, .concept-copy h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500;
+  color: inherit; text-transform: none; text-wrap: balance;
+}
+.concept-intro h2 { font-size: clamp(46px, 6vw, 94px); line-height: .96; letter-spacing: -.05em; margin: 0; }
+.concept-intro p { font-size: clamp(16px, 1.2vw, 21px); max-width: 34ch; line-height: 1.5; margin: 0; }
+/* DM Plaza master colors and fonts sheet. On-light colors also identify the directory links. */
+[data-brand="desi-dragon"] {
+  --brand-surface: #980b09; --brand-ink: #fff; --brand-heading: #dd9f47;
+  --brand-rule: var(--brand-heading); --brand-on-light: var(--brand-surface);
+}
+[data-brand="natures-bazaar"] {
+  --brand-surface: #f6f6f6; --brand-ink: #284a1d; --brand-heading: #325118;
+  --brand-rule: var(--brand-heading); --brand-on-light: #1c320b;
+}
+[data-brand="pearl-and-leaf"] {
+  --brand-surface: #fcf5ee; --brand-ink: #41492a; --brand-heading: #d16c3c;
+  --brand-rule: var(--brand-heading); --brand-on-light: var(--brand-ink);
+}
+[data-brand="meridian-hill"] {
+  --brand-surface: #111; --brand-ink: #fff; --brand-heading: #e6c47a;
+  --brand-rule: #75503d; --brand-on-light: var(--brand-rule);
+}
+[data-brand="top-level"] {
+  --brand-surface: #fff; --brand-ink: #5a6526; --brand-heading: #d13030;
+  --brand-rule: var(--brand-heading); --brand-on-light: var(--brand-ink);
+}
+.concept-scene {
+  display: grid; grid-template-columns: 58fr 42fr; color: var(--brand-ink); background: var(--brand-surface);
+  scroll-margin-top: 65px;
+}
+.concept-scene:nth-of-type(even) { grid-template-columns: 42fr 58fr; }
+.concept-scene:nth-of-type(even) .concept-frame { grid-column: 2; grid-row: 1; }
+.concept-scene:nth-of-type(even) .concept-copy { grid-column: 1; grid-row: 1; }
+.concept-frame {
+  position: relative; isolation: isolate; overflow: hidden; margin: 0; min-width: 0;
+  min-height: clamp(450px, 74svh, 850px);
+}
+.concept-frame img {
+  position: absolute; display: block; inset: 0; height: 100%; width: 100%; object-fit: cover;
+}
+.concept-frame figcaption {
+  position: absolute; z-index: 1; inset: auto 15px 15px auto; padding: 4px 8px;
+  font: 400 12px/1.45 Outfit, sans-serif; color: #fff8e9; background: #101610d9;
+}
+.concept-copy {
+  align-self: center; min-width: 0; padding: clamp(40px, 5vw, 96px) var(--gutter);
+}
+.concept-floor { font: 500 clamp(14px, 1.1vw, 18px)/1.4 Outfit, sans-serif; margin: 0 0 20px; color: inherit; }
+.concept-copy h3 {
+  color: var(--brand-heading);
+  font-size: clamp(54px, 6.5vw, 116px); line-height: .91; letter-spacing: -.054em;
+  margin: 0 0 clamp(18px, 2.4vw, 40px);
+}
+.concept-copy .biz-desc { max-width: 35ch; margin: 0; font: 400 clamp(16px, 1.2vw, 21px)/1.55 Outfit, sans-serif; color: inherit; }
+.concept-logo { display: block; width: auto; height: auto; max-width: min(100%, 330px); max-height: clamp(90px, 10vw, 148px); }
+[data-brand="desi-dragon"] .concept-logo { background: #000; padding: 10px 16px; }
+.concept-copy .biz-site-link {
+  display: inline-flex; align-items: center; min-height: 44px; gap: 12px; margin-top: 12px;
+  padding: 0; background: transparent; border: 0; text-transform: none; letter-spacing: normal;
+  text-decoration: underline; text-underline-offset: 5px; color: inherit; font: 550 16px/1.45 Outfit, sans-serif;
+}
+.concept-copy .biz-site-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.concept-details {
+  display: flex; flex-wrap: wrap; gap: 5px 18px; margin: clamp(20px, 3vw, 50px) 0 0;
+  padding: 12px 0 0; border-top: 1px solid var(--brand-rule);
+  list-style: none; font: 400 14px/1.5 Outfit, sans-serif;
+}
+.job-tags .jtag[data-brand] { color: var(--brand-ink); background: var(--brand-surface); border-color: var(--brand-rule); }
+@media (max-width: 700px) {
+  .concept-intro { display: block; padding-block: 38px; }
+  .concept-intro p { margin-top: 14px; }
+  .concept-scene, .concept-scene:nth-of-type(even) { display: flex; flex-direction: column; }
+  .concept-frame { min-height: 0; height: clamp(260px, 49svh, 480px); }
+  .concept-copy { align-self: stretch; padding-block: 27px 34px; }
+  .concept-floor { margin-bottom: 11px; }
+  .concept-copy h3 { font-size: clamp(48px, 13.5vw, 76px); margin-bottom: 12px; }
+  .concept-copy .biz-site-link { margin-top: 6px; }
+  .concept-details { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 580px) {
+  .arrival-live .arrival-image img {
+    top: -7%; height: 114%; transform: translateY(var(--hero-depth, 0%));
+  }
+  .concept-gallery.has-parallax .concept-frame img {
+    top: -14%; height: 128%; transform: translate3d(0, var(--photo-depth, 0px), 0);
+  }
+}
