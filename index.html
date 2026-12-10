@@ -445,13 +445,14 @@
   .biz-stat.accent{border-color:rgba(201,160,80,0.3);color:var(--gold)}
 
   /* ── ECOSYSTEM SECTION ── */
-  .ecosystem{padding:100px 0;border-top:1px solid var(--border-light)}
+  .ecosystem{padding:clamp(48px,7vw,100px) 0;border-top:1px solid var(--border-light)}
+  #events-heading{text-wrap:balance}
   .eco-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
   .eco-inner p{font-size:16px;line-height:1.75;color:var(--light);margin-top:16px}
   .eco-inner .bts-ig-cta{min-height:44px}
 
   /* ── PARTNERS SECTION ── */
-  .partners{padding:100px 0;border-top:1px solid var(--border-light);background:var(--dark2)}
+  .partners{padding:clamp(48px,7vw,100px) 0;border-top:1px solid var(--border-light);background:var(--dark2)}
   .partner-intro{max-width:640px}
   .partner-intro p{font-size:15px;font-weight:300;line-height:1.8;color:var(--mid);margin-top:14px}
   .partner-cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0}
