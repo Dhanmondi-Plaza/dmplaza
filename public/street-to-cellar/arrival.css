@@ -59,6 +59,11 @@ html, body { overflow-x: clip; }
 .arrival-controls a[aria-current="step"] { color: #ffdb93; }
 .arrival-directory { gap: 9px; }
 .arrival-directory span { font-size: 22px; }
+.arrival-static-directory {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 8px;
+  color: #ffdb93; font: 500 16px/1.4 Outfit, sans-serif; text-underline-offset: 4px;
+}
+.arrival-live .arrival-static-directory, .arrival:not(.arrival-live) .arrival-directory { display: none; }
 .arrival-waypoint { height: 0; scroll-margin: 0; }
 #cellar.arrival-cellar { scroll-margin-top: 65px; }
 .arrival-live { height: 200svh; }
@@ -97,4 +102,9 @@ html[lang="bn"] .arrival .arrival-title, html[lang="zh-CN"] .arrival .arrival-ti
 }
 @media (prefers-reduced-motion: reduce), (max-height: 579px) {
   .arrival-shot { min-height: min(760px, 88svh); padding-bottom: 52px; }
+}
+@media (max-height: 480px) {
+  .arrival-shot { padding-top: 78px; padding-bottom: 20px; }
+  .arrival-place { margin-bottom: 10px; }
+  .arrival h1.arrival-title, .arrival h2.arrival-title { font-size: clamp(54px, 15svh, 72px); margin-bottom: 12px; }
 }
