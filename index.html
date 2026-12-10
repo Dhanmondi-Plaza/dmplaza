@@ -922,10 +922,42 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
     "Pearl & Leaf is developing a tea and dessert counter inside Nature’s Bazaar.": "Pearl & Leaf 正在筹备位于 Nature’s Bazaar 内的茶饮甜品柜台。",
     "Meridian Hill is exploring weddings, birthdays and community gatherings. Final capacity depends on the layout and approvals.": "Meridian Hill 正在考虑承办婚礼、生日聚会和社区活动。最终可容纳人数取决于场地布局和审批结果。"
   });
-  const heroIntro = 'We’re planning a restaurant, a grocery, bubble tea, an event space and an urgent care location.';
-  Object.assign(window.SITE_TRANSLATIONS.bn, {[heroIntro]: 'আমরা এখানে একটি রেস্তোরাঁ, একটি মুদিদোকান, বাবল টি, একটি অনুষ্ঠানস্থল এবং একটি জরুরি চিকিৎসাকেন্দ্র চালুর পরিকল্পনা করছি।'});
-  Object.assign(window.SITE_TRANSLATIONS.es, {[heroIntro]: 'Planeamos abrir un restaurante, una tienda de alimentos, un local de té de burbujas, un espacio para eventos y un centro de atención médica inmediata.'});
-  Object.assign(window.SITE_TRANSLATIONS['zh-CN'], {[heroIntro]: '我们计划在这里开设餐厅、食品杂货店、珍珠奶茶店、活动场地和急症诊所。'});
+  Object.assign(window.SITE_TRANSLATIONS["bn"], {
+    "Hillside": "হিলসাইড",
+    "Avenue.": "অ্যাভিনিউ।",
+    "Jamaica, Queens": "জ্যামাইকা, কুইন্স",
+    "A Bangladeshi family is building DM Plaza on this Queens block. Opening date to be announced.": "কুইন্সের এই রাস্তায় একটি বাংলাদেশি পরিবার গড়ে তুলছে DM Plaza। উদ্বোধনের তারিখ পরে জানানো হবে।",
+    "Cellar level · Indo-Chinese dining": "বেসমেন্ট · ইন্দো-চাইনিজ খাবার",
+    "Downstairs, a kitchen is taking shape around wok-fired cooking and Bangladeshi roots.": "নিচতলায় গড়ে উঠছে এক রান্নাঘর, যেখানে কড়াইয়ের আঁচে মিশবে বাংলাদেশের স্বাদ।",
+    "Concept imagery": "ধারণাচিত্র",
+    "Street level": "রাস্তার স্তর",
+    "Cellar": "বেসমেন্ট",
+    "Explore the plaza": "প্লাজা ঘুরে দেখুন"
+  });
+  Object.assign(window.SITE_TRANSLATIONS["es"], {
+    "Hillside": "Hillside",
+    "Avenue.": "Avenue.",
+    "Jamaica, Queens": "Jamaica, Queens",
+    "A Bangladeshi family is building DM Plaza on this Queens block. Opening date to be announced.": "Una familia bangladesí está construyendo DM Plaza en esta cuadra de Queens. La fecha de apertura se anunciará más adelante.",
+    "Cellar level · Indo-Chinese dining": "Sótano · Cocina indochina",
+    "Downstairs, a kitchen is taking shape around wok-fired cooking and Bangladeshi roots.": "En el sótano toma forma una cocina de wok con raíces bangladesíes.",
+    "Concept imagery": "Imágenes conceptuales",
+    "Street level": "Calle",
+    "Cellar": "Sótano",
+    "Explore the plaza": "Explora la plaza"
+  });
+  Object.assign(window.SITE_TRANSLATIONS["zh-CN"], {
+    "Hillside": "希尔赛德",
+    "Avenue.": "大道。",
+    "Jamaica, Queens": "皇后区牙买加",
+    "A Bangladeshi family is building DM Plaza on this Queens block. Opening date to be announced.": "一个孟加拉裔家庭正在皇后区的这条街上筹建 DM Plaza，开业日期待定。",
+    "Cellar level · Indo-Chinese dining": "地下一层 · 印式中餐",
+    "Downstairs, a kitchen is taking shape around wok-fired cooking and Bangladeshi roots.": "楼下的厨房正在筹备，将以旺火炒锅烹出源自孟加拉的风味。",
+    "Concept imagery": "概念图像",
+    "Street level": "街面",
+    "Cellar": "地下一层",
+    "Explore the plaza": "探索广场"
+  });
   const allowed = ['en','bn','es','zh-CN'];
   let saved = 'en';
   try { saved = localStorage.getItem('dm-language') || 'en'; } catch {}
@@ -941,15 +973,13 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
     const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
-      if (!node.parentElement || node.parentElement.closest('script,style,textarea,h1,[data-language-ui]')) continue;
+      if (!node.parentElement || node.parentElement.closest('script,style,textarea,[data-language-ui]')) continue;
       if (!originals.has(node)) originals.set(node,node.nodeValue);
       const original = originals.get(node);
       if (!normalize(original)) continue;
       const translated = window.siteT(normalize(original));
       node.nodeValue = original.match(/^\s*/)[0] + translated + original.match(/\s*$/)[0];
     }
-    const heading=document.querySelector('h1');
-    if(heading&&window.SITE_HEADLINES)heading.innerHTML=window.SITE_HEADLINES[language];
     document.querySelectorAll('[placeholder],[aria-label],[title],img[alt],meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(el => {
       if(el.closest('[data-language-ui]')) return;
       if(!attributes.has(el)) {
@@ -999,14 +1029,17 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
     apply();
   });
 })();
-</script></head>
+</script>
+<link rel="stylesheet" href="/street-to-cellar/arrival.css">
+<script defer src="/street-to-cellar/arrival.js"></script>
+</head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <nav class="site-nav" aria-label="Main navigation">
-  <a href="index.html" class="nav-brand">
-    <img loading="lazy" height="409" width="614" src="/brand-images/da8b7be43e7f.webp" alt="DM Plaza" style="height:78px;width:auto;max-width:240px;display:block;object-fit:contain;align-self:flex-start;">
-    <span>167-14 Hillside Ave · Jamaica, Queens</span>
+  <a href="#street" class="nav-brand arrival-brand" aria-label="DM Plaza">
+    <i class="arrival-mark" aria-hidden="true"><img src="/brand-images/da8b7be43e7f.webp" width="614" height="409" alt=""></i>
+    <b>DM Plaza</b>
   </a>
   <div class="nav-links">
     <a href="#floor-directory">Businesses</a>
@@ -1034,23 +1067,34 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
 </nav>
 
 <main id="main-content" tabindex="-1">
-<section class="hero">
-  <div class="hero-grid-bg"></div>
-  <div class="hero-glow"></div>
-  <div class="container">
-    <div class="hero-eyebrow">167-14 Hillside Ave · Jamaica, Queens · <span>Opening date to be announced</span></div>
-<h1 class="fade-up" style="margin-top:8px;">
-      Five concepts.<br>
-      <em>One ecosystem.</em>
-    </h1>
-<p class="hero-desc">We’re planning a restaurant, a grocery, bubble tea, an event space and an urgent care location. <strong>Built by a Bangladeshi family, for the community that made this neighborhood.</strong></p>
-    <div class="hero-actions">
-      <a href="#floor-directory" class="btn-gold">Explore Our Businesses</a>
-      <a href="#partners" class="btn-outline">Partner With Us</a>
-    </div>
+<div class="arrival" id="street">
+  <div class="arrival-stage">
+    <section class="arrival-shot arrival-street" aria-labelledby="street-title">
+      <picture class="arrival-image"><source media="(max-width: 650px)" srcset="/street-to-cellar/hillside-portrait.webp"><img src="/street-to-cellar/hillside.webp" width="1536" height="1024" fetchpriority="high" alt=""></picture>
+      <div class="arrival-copy">
+        <p class="arrival-place">Jamaica, Queens</p>
+        <h1 class="arrival-title" id="street-title"><span>Hillside</span> <span>Avenue.</span></h1>
+        <p class="arrival-deck">A Bangladeshi family is building DM Plaza on this Queens block. Opening date to be announced.</p>
+      </div>
+    </section>
+    <section class="arrival-shot arrival-cellar" id="cellar" aria-labelledby="cellar-title">
+      <picture class="arrival-image"><source media="(max-width: 650px)" srcset="/street-to-cellar/wok-portrait.webp"><img src="/street-to-cellar/wok.webp" width="1536" height="1024" alt="" loading="lazy"></picture>
+      <div class="arrival-copy">
+        <p class="arrival-place">Cellar level · Indo-Chinese dining</p>
+        <h2 class="arrival-title" id="cellar-title"><span>Desi</span> <span>Dragon.</span></h2>
+        <p class="arrival-deck">Downstairs, a kitchen is taking shape around wok-fired cooking and Bangladeshi roots.</p>
+      </div>
+    </section>
+    <p class="arrival-credit">Concept imagery</p>
+    <nav class="arrival-controls" aria-label="Explore the plaza">
+      <div class="arrival-stops">
+        <a href="#street" data-stop="street">Street level</a><span class="arrival-track" aria-hidden="true"></span><a href="#cellar" data-stop="cellar">Cellar</a>
+      </div>
+      <a href="#floor-directory" class="arrival-directory">Explore by floor <span aria-hidden="true">↓</span></a>
+    </nav>
   </div>
-</section>
-
+  <div class="arrival-waypoint" aria-hidden="true"></div>
+</div>
 
 <section class="floor-directory" id="floor-directory" aria-labelledby="floor-directory-title">
   <div class="container floor-directory-inner">
