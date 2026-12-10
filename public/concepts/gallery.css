@@ -75,6 +75,10 @@
   list-style: none; font: 400 14px/1.5 Outfit, sans-serif;
 }
 .job-tags .jtag[data-brand] { color: var(--brand-ink); background: var(--brand-surface); border-color: var(--brand-rule); }
+.gallery-directory { display:inline-flex; align-items:center; gap:.65em; min-height:44px; color:inherit; text-underline-offset:5px; }
+#floor-directory a span { margin-inline-start:.5em; }
+#floor-directory a { text-decoration:none; }
+#floor-directory a:hover, #floor-directory a:focus-visible { text-decoration:underline; }
 @media (max-width: 700px) {
   .concept-intro { display: block; padding-block: 38px; }
   .concept-intro p { margin-top: 14px; }

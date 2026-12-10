@@ -1068,7 +1068,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   </a>
   <div class="nav-links">
     <a href="#floor-directory">Businesses</a>
-    <a href="#ecosystem">Events</a>
+
     <a href="#partners">Partners</a>
     <a href="/careers">Careers</a>
     <a href="/account">Account</a>
@@ -1095,7 +1095,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
 <div class="arrival" id="street">
   <div class="arrival-stage">
     <section class="arrival-shot arrival-street" aria-labelledby="street-title">
-      <picture class="arrival-image"><source media="(max-width: 650px)" srcset="/street-to-cellar/hillside-portrait.webp"><img src="/street-to-cellar/hillside.webp" width="1536" height="1024" fetchpriority="high" alt=""></picture>
+      <picture class="arrival-image"><img src="/street-to-cellar/plaza-facade.webp" width="640" height="547" fetchpriority="high" alt=""></picture>
       <div class="arrival-copy">
         <p class="arrival-place">Jamaica, Queens</p>
         <h1 class="arrival-title" id="street-title"><span>Dhanmondi</span> <span>Plaza</span></h1>
@@ -1128,22 +1128,22 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
     <dl>
       <div>
         <dt>4th floor</dt>
-        <dd><a href="#urgent-care-status" data-brand="top-level">Top Level Urgent Care · Planned</a></dd>
+        <dd><a href="#concept-top-level" data-brand="top-level">Top Level Urgent Care · Planned <span aria-hidden="true">↓</span></a></dd>
       </div>
       <div>
         <dt>Floors 2–3</dt>
-        <dd><a href="https://www.meridianhillnyc.com/" data-brand="meridian-hill">Meridian Hill</a></dd>
+        <dd><a href="#concept-meridian-hill" data-brand="meridian-hill">Meridian Hill <span aria-hidden="true">↓</span></a></dd>
       </div>
       <div>
         <dt>1st floor</dt>
         <dd>
-          <a href="https://www.naturesbazaarnyc.com/" data-brand="natures-bazaar">Nature’s Bazaar</a>
-          <a href="https://www.pearlandleafnyc.com/" data-brand="pearl-and-leaf">Pearl &amp; Leaf</a>
+          <a href="#concept-natures-bazaar" data-brand="natures-bazaar">Nature’s Bazaar <span aria-hidden="true">↓</span></a>
+          <a href="#concept-pearl-and-leaf" data-brand="pearl-and-leaf">Pearl &amp; Leaf <span aria-hidden="true">↓</span></a>
         </dd>
       </div>
       <div>
         <dt>Cellar level</dt>
-        <dd><a href="https://www.desidragonnyc.com/" data-brand="desi-dragon">Desi Dragon</a></dd>
+        <dd><a href="#concept-desi-dragon" data-brand="desi-dragon">Desi Dragon <span aria-hidden="true">↓</span></a></dd>
       </div>
     </dl>
   </div>
@@ -1153,7 +1153,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
 <section class="concept-gallery" id="businesses" aria-labelledby="concept-heading">
   <header class="concept-intro">
     <h2 id="concept-heading">Meet the businesses</h2>
-    <p>Explore the businesses planned for DM Plaza, from the cellar to the fourth floor.</p>
+    <a class="gallery-directory" href="#floor-directory">Explore by floor <span aria-hidden="true">↑</span></a>
   </header>
   <article class="concept-scene" id="concept-desi-dragon" data-brand="desi-dragon" aria-labelledby="title-desi-dragon">
     <figure class="concept-frame">
@@ -1210,7 +1210,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
       <p class="concept-floor">Floors 2 &amp; 3 · Private patio</p>
       <h3 id="title-meridian-hill"><img class="concept-logo" src="/concepts/logos/meridian-hill.svg" width="960" height="403" loading="lazy" alt="Meridian Hill"></h3>
       <p class="biz-desc">Meridian Hill is exploring weddings, birthdays and community gatherings. Final capacity depends on the layout and approvals.</p>
-      <a class="biz-site-link" href="https://www.meridianhillnyc.com/">Visit Meridian Hill</a>
+      <a class="biz-site-link" href="https://www.meridianhillnyc.com/#connect">Ask about an event</a>
       <ul class="concept-details">
         <li>5,085 sq ft</li>
         <li>Approximately 150 guests per indoor room; 300 total</li>
@@ -1232,30 +1232,6 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
       </ul>
     </div>
   </article>
-</section>
-
-<!-- STATS -->
-<section class="stats-strip">
-  <div class="container">
-    <div class="stats-inner">
-      <div class="stat-block">
-        <div class="stat-num">17,309</div>
-        <div class="stat-label">Total square feet</div>
-      </div>
-      <div class="stat-block">
-        <div class="stat-num">5</div>
-        <div class="stat-label">Concepts under one roof</div>
-      </div>
-      <div class="stat-block">
-        <div class="stat-num">150</div>
-        <div class="stat-label">Planned guests per Meridian Hill floor</div>
-      </div>
-      <div class="stat-block">
-        <div class="stat-num">5</div>
-        <div class="stat-label">Floors including cellar</div>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section id="vision" style="padding:100px 0;border-top:1px solid var(--border-light);">
@@ -1284,21 +1260,6 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   </div>
 </section>
 
-
-<!-- EVENTS -->
-<section class="ecosystem" id="ecosystem" aria-labelledby="events-heading">
-  <div class="container eco-inner">
-    <div>
-      <h2 id="events-heading">Events at Meridian Hill</h2>
-      <p>Meridian Hill is planning two event floors and a covered patio for gatherings in Jamaica, Queens.</p>
-    </div>
-    <div>
-      <p>Catering from Desi Dragon is planned. Menus, pricing and availability are still being worked out.</p>
-      <p>Share your occasion, guest count and preferred date with the venue. Sending an inquiry does not reserve a date.</p>
-      <a class="bts-ig-cta" href="https://www.meridianhillnyc.com/#connect">Ask about an event</a>
-    </div>
-  </div>
-</section>
 
 <!-- PARTNERS -->
 <section class="partners" id="partners">
@@ -1465,7 +1426,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
       <div class="footer-brand"><img loading="lazy" height="409" width="614" src="/brand-images/da8b7be43e7f.webp" alt="DM Plaza" style="height:78px;width:auto;display:block;"></div>
       <div class="footer-links">
         <a href="#businesses">Businesses</a>
-        <a href="#ecosystem">Events</a>
+
         <a href="#partners">Partners</a>
         <a href="#location">Visit</a>
         <a href="/careers">Careers</a>
@@ -1605,7 +1566,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   <button type="button" class="menu-close" aria-label="Close navigation menu">Close ×</button>
   <nav class="mobile-nav" aria-label="Mobile navigation">
     <a href="#floor-directory" class="mobile-nav-link">Businesses</a>
-    <a href="#ecosystem" class="mobile-nav-link">Events</a>
+
     <a href="#partners" class="mobile-nav-link">Partners</a>
     <a href="#location" class="mobile-nav-link">Visit</a>
     <a href="/careers" class="mobile-nav-link">Careers</a>
