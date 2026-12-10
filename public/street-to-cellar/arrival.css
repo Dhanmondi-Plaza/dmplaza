@@ -42,6 +42,8 @@ html, body { overflow-x: clip; }
   letter-spacing: -.063em; text-transform: none; max-width: none;
 }
 .arrival-title span { display: block; }
+.arrival .arrival-cellar h2.arrival-title { color: var(--brand-heading); }
+.arrival-cellar .arrival-place::before { background: var(--brand-heading); }
 .arrival-deck { margin: 0; max-width: 35ch; color: #fff8ee; font: 400 clamp(16px, 1.25vw, 21px)/1.4 Outfit, sans-serif; text-wrap: pretty; }
 .arrival-credit {
   position: absolute; top: 88px; right: var(--edge); z-index: 3;
@@ -82,8 +84,8 @@ html, body { overflow-x: clip; }
 #floor-directory dl, #floor-directory dl > div { border-color: #403b2c55; }
 #floor-directory dl > div { padding-block: 9px; }
 #floor-directory dt { color: #60512e; }
-#floor-directory a { color: #2e342d; text-decoration-color: #89806b; }
-#floor-directory a:hover, #floor-directory a:focus-visible { color: #59360a; outline-color: #724215; }
+#floor-directory a { color: var(--brand-on-light); text-decoration-color: currentColor; }
+#floor-directory a:hover, #floor-directory a:focus-visible { text-decoration-thickness: 2px; outline-color: currentColor; }
 @media (max-width: 650px) {
   .site-nav { padding: 7px 20px; min-height: 60px; }
   .site-nav .arrival-brand { font-size: 28px; }

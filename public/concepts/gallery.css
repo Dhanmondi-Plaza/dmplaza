@@ -12,15 +12,31 @@
 }
 .concept-intro h2 { font-size: clamp(46px, 6vw, 94px); line-height: .96; letter-spacing: -.05em; margin: 0; }
 .concept-intro p { font-size: clamp(16px, 1.2vw, 21px); max-width: 34ch; line-height: 1.5; margin: 0; }
+/* DM Plaza master colors and fonts sheet. On-light colors also identify the directory links. */
+[data-brand="desi-dragon"] {
+  --brand-surface: #980b09; --brand-ink: #fff; --brand-heading: #dd9f47;
+  --brand-rule: var(--brand-heading); --brand-on-light: var(--brand-surface);
+}
+[data-brand="natures-bazaar"] {
+  --brand-surface: #f6f6f6; --brand-ink: #284a1d; --brand-heading: #325118;
+  --brand-rule: var(--brand-heading); --brand-on-light: #1c320b;
+}
+[data-brand="pearl-and-leaf"] {
+  --brand-surface: #fcf5ee; --brand-ink: #41492a; --brand-heading: #d16c3c;
+  --brand-rule: var(--brand-heading); --brand-on-light: var(--brand-ink);
+}
+[data-brand="meridian-hill"] {
+  --brand-surface: #111; --brand-ink: #fff; --brand-heading: #e6c47a;
+  --brand-rule: #75503d; --brand-on-light: var(--brand-rule);
+}
+[data-brand="top-level"] {
+  --brand-surface: #fff; --brand-ink: #5a6526; --brand-heading: #d13030;
+  --brand-rule: var(--brand-heading); --brand-on-light: var(--brand-ink);
+}
 .concept-scene {
-  --paper: #41221a; --ink: #fff1de;
-  display: grid; grid-template-columns: 58fr 42fr; color: var(--ink); background: var(--paper);
+  display: grid; grid-template-columns: 58fr 42fr; color: var(--brand-ink); background: var(--brand-surface);
   scroll-margin-top: 65px;
 }
-#concept-natures-bazaar { --paper: #e4eaca; --ink: #202f1f; }
-#concept-pearl-and-leaf { --paper: #e8d8b7; --ink: #39251c; }
-#concept-meridian-hill { --paper: #47212f; --ink: #fff0db; }
-#concept-top-level { --paper: #dce8e5; --ink: #183634; }
 .concept-scene:nth-of-type(even) { grid-template-columns: 42fr 58fr; }
 .concept-scene:nth-of-type(even) .concept-frame { grid-column: 2; grid-row: 1; }
 .concept-scene:nth-of-type(even) .concept-copy { grid-column: 1; grid-row: 1; }
@@ -40,6 +56,7 @@
 }
 .concept-floor { font: 500 clamp(14px, 1.1vw, 18px)/1.4 Outfit, sans-serif; margin: 0 0 20px; color: inherit; }
 .concept-copy h3 {
+  color: var(--brand-heading);
   font-size: clamp(54px, 6.5vw, 116px); line-height: .91; letter-spacing: -.054em;
   margin: 0 0 clamp(18px, 2.4vw, 40px);
 }
@@ -52,9 +69,10 @@
 .concept-copy .biz-site-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .concept-details {
   display: flex; flex-wrap: wrap; gap: 5px 18px; margin: clamp(20px, 3vw, 50px) 0 0;
-  padding: 12px 0 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  padding: 12px 0 0; border-top: 1px solid var(--brand-rule);
   list-style: none; font: 400 14px/1.5 Outfit, sans-serif;
 }
+.job-tags .jtag[data-brand] { color: var(--brand-ink); background: var(--brand-surface); border-color: var(--brand-rule); }
 @media (max-width: 700px) {
   .concept-intro { display: block; padding-block: 38px; }
   .concept-intro p { margin-top: 14px; }
