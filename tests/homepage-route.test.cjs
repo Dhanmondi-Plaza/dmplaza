@@ -19,6 +19,10 @@ test('homepage lead forwards consent and fixed source fields only',async()=>{
   const body={first_name:' Test ',last_name:'Person',email:'test@example.invalid',phone:'7185550100',message:'Hi',interest:'Events',brand:'Wrong',form_name:'Wrong',email_consent:'yes',sms_consent:'no',page_url:'https://www.dhanmondiplaza.com/?source=test#private-reference'};
   const request=payload=>new Request('https://www.dhanmondiplaza.com/api/homepage',{method:'POST',headers:{'x-vercel-forwarded-for':'192.0.2.1',origin:'https://www.dhanmondiplaza.com','content-type':'application/json'},body:JSON.stringify(payload)});
   try{
+    process.env.VERCEL_ENV='preview';
+    assert.equal((await POST(request(body))).status,503);
+    assert.equal(sent,undefined);
+    delete process.env.VERCEL_ENV;
     assert.equal((await POST(request(body))).status,200);
     assert.equal(sent.first_name,'Test');
     assert.equal(sent.brand,'DM Plaza');

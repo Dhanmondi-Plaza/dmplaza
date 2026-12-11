@@ -1671,7 +1671,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
     document.getElementById('cookie-accept').textContent = accept;
   }
   function startAnalytics() {
-    if (document.getElementById('dm-google-analytics')) return;
+    if (document.documentElement.hasAttribute('data-preview') || document.getElementById('dm-google-analytics')) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function(){ window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
@@ -1715,6 +1715,12 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   const error = document.getElementById('dm-error');
   const success = document.getElementById('dm-success');
   const button = form.querySelector('button');
+  if (document.documentElement.hasAttribute('data-preview')) {
+    form.addEventListener('submit', event => event.preventDefault());
+    for (const field of form.elements) field.disabled = true;
+    error.textContent = 'Signup is disabled in this preview.';
+    return;
+  }
   const emailConsent = form.elements.email_consent;
   const smsConsent = form.elements.sms_consent;
   const phone = form.elements.phone;

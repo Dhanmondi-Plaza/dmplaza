@@ -20,6 +20,10 @@ test('Bazaar signup forwards only opted-in channels and fixed source fields',asy
   const base={first_name:' A ',last_name:'B',email:'a@example.invalid',phone:'7185550100',email_consent:'yes',sms_consent:'no',page_url:'https://www.dhanmondiplaza.com/natures-bazaar?source=test#private-reference',brand:'Forged'};
   const request=(body,origin='https://www.dhanmondiplaza.com')=>new Request('https://www.dhanmondiplaza.com/api/lead',{method:'POST',headers:{'x-vercel-forwarded-for':'192.0.2.1',origin,'content-type':'application/json'},body:JSON.stringify(body)});
   try{
+    process.env.VERCEL_ENV='preview';
+    assert.equal((await POST(request(base))).status,503);
+    assert.equal(sent,undefined);
+    delete process.env.VERCEL_ENV;
     assert.equal((await POST(request(base))).status,200);
     assert.equal(sent.first_name,'A');
     assert.equal(sent.brand,'Nature’s Bazaar');
