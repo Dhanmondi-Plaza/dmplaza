@@ -76,7 +76,13 @@ function syncScroll() {
   frame = 0;
   if (!explorer.classList.contains('scrolling')) return;
   const delta = -explorer.getBoundingClientRect().top;
-  show(Math.max(0,Math.min(panels.length-1,Math.round(delta/travel()*(panels.length-1)))));
+  const distance = travel();
+  if (distance <= 0) return;
+  const index = Math.max(0, Math.min(panels.length - 1, Math.round(delta / distance * (panels.length - 1))));
+  show(index);
+  if (delta >= 0 && delta <= distance && controls.some(link => link.hash === location.hash) && location.hash !== controls[index].hash) {
+    history.replaceState(history.state, '', controls[index].hash);
+  }
 }
 function configure() {
   finishReveal();
