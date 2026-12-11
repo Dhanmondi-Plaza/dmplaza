@@ -21,7 +21,7 @@ function moveSelection(previousIndex, index) {
   railMotion = marker.animate([
     {transform:`translateX(${distance}px)`},
     {transform:'translateX(0)'}
-  ], {duration:380, easing:'cubic-bezier(.2,.75,.25,1)'});
+  ], {duration:440, easing:'cubic-bezier(.2,.75,.25,1)'});
 }
 for (const link of controls) {
   const marker = document.createElement('span');
@@ -80,33 +80,33 @@ function show(index, animate = true) {
     previous.classList.add('underlay');
     const direction = Math.sign(index - current);
     const enteringCellar = current === 0 && index === 1;
-    const timing = {duration:enteringCellar ? 820 : 640, easing:'cubic-bezier(.35,0,.2,1)', fill:'both'};
+    const timing = {duration:enteringCellar ? 1020 : 780, easing:'cubic-bezier(.4,0,.25,1)', fill:'both'};
     if (enteringCellar) {
       copyTransitions.push(previous.querySelector('img').animate([
         {transform:'scale(1)'},
-        {transform:'scale(1.30)'}
+        {transform:'scale(1.075)'}
       ], timing));
     }
     // Hand off the typography before the photographs finish crossing.
     const copySelector = '.place-intro, .concept-copy, figcaption';
     for (const element of previous.querySelectorAll(copySelector)) {
-      copyTransitions.push(element.animate([{opacity:1}, {opacity:0, offset:.22}, {opacity:0}], timing));
+      copyTransitions.push(element.animate([{opacity:1}, {opacity:0, offset:.32}, {opacity:0}], timing));
     }
     for (const element of panels[index].querySelectorAll(copySelector)) {
-      copyTransitions.push(element.animate([{opacity:0}, {opacity:0, offset:.52}, {opacity:1}], timing));
+      copyTransitions.push(element.animate([{opacity:0}, {opacity:0, offset:.40}, {opacity:1}], timing));
     }
     departure = previous.animate(enteringCellar ? [
       {opacity:1}, {opacity:.94,offset:.38}, {opacity:0}
     ] : [
       {transform:'translateX(0)', opacity:1},
-      {transform:`translateX(${-6 * direction}%)`, opacity:0}
+      {transform:`translateX(${-3 * direction}%)`, opacity:0}
     ], timing);
     reveal = panels[index].animate(enteringCellar ? [
-      {transform:'translateY(5%)',opacity:0},
-      {transform:'translateY(3%)',opacity:0,offset:.30},
+      {transform:'translateY(2%)',opacity:0},
+      {transform:'translateY(1%)',opacity:.16,offset:.26},
       {transform:'translateY(0)',opacity:1}
     ] : [
-      {transform:`translateX(${12 * direction}%)`, opacity:0},
+      {transform:`translateX(${5 * direction}%)`, opacity:0},
       {transform:'translateX(0)', opacity:1}
     ], timing);
     reveal.onfinish = finishReveal;
