@@ -5,10 +5,13 @@ const panels = [...views.children];
 const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 611px)');
 let current = -1;
 let reveal;
+let departure;
 let underlay;
 let frame;
 
 function finishReveal() {
+  departure?.cancel();
+  departure = undefined;
   reveal?.cancel();
   reveal = undefined;
   if (underlay) {
@@ -18,8 +21,19 @@ function finishReveal() {
   }
 }
 
+function loadSceneImage(panel) {
+  const template = panel?.querySelector('.concept-frame template');
+  if (!template) return;
+  const image = template.content.querySelector('img');
+  const description = image.alt;
+  template.replaceWith(template.content);
+  const translate = () => { image.alt = window.siteT?.(description) ?? description; };
+  translate();
+  document.addEventListener('site-language-change', translate);
+}
 function show(index, animate = true) {
   if (index === current || index < 0 || index >= panels.length) return;
+  loadSceneImage(panels[index]);
   finishReveal();
   const previous = panels[current];
   panels.forEach((panel, i) => {
@@ -33,7 +47,13 @@ function show(index, animate = true) {
     previous.hidden = false;
     previous.classList.add('underlay');
     const edge = index > current ? 'polygon(100% 0,100% 0,100% 100%,110% 100%)' : 'polygon(0 0,-10% 0,0 100%,0 100%)';
-    reveal = panels[index].animate([{clipPath:edge},{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'}], {duration:560,easing:'cubic-bezier(.22,.7,.22,1)'});
+    const timing = {duration:650, easing:'ease-in-out', fill:'both'};
+    departure = previous.animate([{opacity:1}, {opacity:0, offset:0.65}, {opacity:0}], timing);
+    reveal = panels[index].animate([
+      {clipPath:edge, opacity:0},
+      {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)', opacity:0.22, offset:0.55},
+      {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)', opacity:1}
+    ], timing);
     reveal.onfinish = finishReveal;
   }
   current = index;
