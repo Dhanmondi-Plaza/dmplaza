@@ -6,8 +6,8 @@ import {applicationSchema,type Job} from './careers-domain';
 import {validateResume,MAX_RESUME_BYTES} from './careers-validation';
 import {validateAnswers} from './hiring-questions';
 export class PortalError extends Error {constructor(message:string,public status=400){super(message)}}
-export const previewEnabled=()=>process.env.CAREERS_PREVIEW==='true'&&!process.env.VERCEL;
-export const databaseReady=()=>!!(process.env.SUPABASE_URL&&process.env.SUPABASE_PUBLISHABLE_KEY&&process.env.SUPABASE_ORGANIZATION_ID);
+export const previewEnabled=()=>process.env.VERCEL_ENV==='preview'||(process.env.CAREERS_PREVIEW==='true'&&!process.env.VERCEL);
+export const databaseReady=()=>process.env.VERCEL_ENV!=='preview'&&!!(process.env.SUPABASE_URL&&process.env.SUPABASE_PUBLISHABLE_KEY&&process.env.SUPABASE_ORGANIZATION_ID);
 export const intakeReady=()=>databaseReady()&&process.env.CAREERS_APPLICATIONS_ENABLED==='true'&&!!process.env.SUPABASE_SECRET_KEY&&(process.env.CAREERS_RATE_LIMIT_SECRET?.length||0)>=32&&!!process.env.CAREERS_ORIGIN;
 function client(secret=false){if(!databaseReady()||(secret&&!intakeReady()))throw new PortalError('Applications are not open yet. Please check back soon.',503);return createClient(process.env.SUPABASE_URL!,secret?process.env.SUPABASE_SECRET_KEY!:process.env.SUPABASE_PUBLISHABLE_KEY!,{auth:{persistSession:false,autoRefreshToken:false}})}
 export function sameOrigin(req:Request){const origin=req.headers.get('origin');const u=new URL(req.url);if(!process.env.CAREERS_ORIGIN||origin!==process.env.CAREERS_ORIGIN||u.origin!==origin)throw new PortalError('Please submit from the careers page.',403);if(u.protocol!=='https:'&&!(previewEnabled()&&['127.0.0.1','localhost'].includes(u.hostname)))throw new PortalError('Secure connection required.',403)}

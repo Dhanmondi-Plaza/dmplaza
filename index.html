@@ -1616,6 +1616,12 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
   const error = document.getElementById('dm-error');
   const success = document.getElementById('dm-success');
   const button = form.querySelector('button');
+  if (document.documentElement.hasAttribute('data-preview')) {
+    form.addEventListener('submit', event => event.preventDefault());
+    for (const field of form.elements) field.disabled = true;
+    error.textContent = 'Signup is disabled in this preview.';
+    return;
+  }
   const emailConsent = form.elements.email_consent;
   const smsConsent = form.elements.sms_consent;
   const phone = form.elements.phone;

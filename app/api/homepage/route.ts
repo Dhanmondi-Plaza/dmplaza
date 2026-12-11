@@ -2,6 +2,7 @@ import {reserveSignupRequest} from '../../../features/signup-rate-limit';
 import {readBoundedBody} from '../../../features/careers-validation';
 
 export async function POST(request:Request){
+  if(process.env.VERCEL_ENV==='preview')return Response.json({error:'Signup is disabled in this preview.'},{status:503});
   const url=new URL(request.url);
   if(request.headers.get('origin')!==url.origin)return Response.json({error:'Submit from the DM Plaza website.'},{status:403});
   if(!request.headers.get('content-type')?.startsWith('application/json'))return Response.json({error:'Invalid submission.'},{status:415});
