@@ -2,33 +2,99 @@ const explorer = document.querySelector('.place-explorer');
 const views = explorer.querySelector('.place-views');
 const controls = [...explorer.querySelectorAll('.place-choices a')];
 const panels = [...views.children];
-function showPlace(id) {
-  const selected = panels.find(panel => panel.id === id);
-  if (!selected) return false;
-  for (const panel of panels) panel.hidden = panel !== selected;
-  for (const link of controls) {
-    if (link.hash === '#' + id) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
+const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 611px)');
+let current = -1;
+let reveal;
+let underlay;
+let frame;
+
+function finishReveal() {
+  reveal?.cancel();
+  reveal = undefined;
+  if (underlay) {
+    underlay.classList.remove('underlay');
+    underlay.hidden = true;
+    underlay = undefined;
   }
-  return true;
 }
-function restorePlace() {
-  if (!showPlace(location.hash.slice(1))) showPlace('building-view');
+
+function show(index, animate = true) {
+  if (index === current || index < 0 || index >= panels.length) return;
+  finishReveal();
+  const previous = panels[current];
+  panels.forEach((panel, i) => {
+    panel.hidden = i !== index;
+    panel.inert = i !== index;
+    if (i === index) controls[i].setAttribute('aria-current', 'true');
+    else controls[i].removeAttribute('aria-current');
+  });
+  if (previous && animate && motion.matches) {
+    underlay = previous;
+    previous.hidden = false;
+    previous.classList.add('underlay');
+    const edge = index > current ? 'polygon(100% 0,100% 0,100% 100%,110% 100%)' : 'polygon(0 0,-10% 0,0 100%,0 100%)';
+    reveal = panels[index].animate([{clipPath:edge},{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'}], {duration:560,easing:'cubic-bezier(.22,.7,.22,1)'});
+    reveal.onfinish = finishReveal;
+  }
+  current = index;
 }
-restorePlace();
+
+function travel() {
+  return explorer.offsetHeight - explorer.querySelector('.place-stage').offsetHeight;
+}
+function choose(index, focusPanel = false, updateHistory = true) {
+  if (index < 0 || index >= panels.length) return;
+  if (explorer.classList.contains('scrolling')) {
+    const top = scrollY + explorer.getBoundingClientRect().top;
+    window.scrollTo({top:top + travel()*index/(panels.length-1),behavior:'instant'});
+  } else if (focusPanel) views.scrollIntoView({block:'start'});
+  show(index);
+  if (updateHistory && location.hash !== controls[index].hash) history.pushState(null,'',controls[index].hash);
+  if (focusPanel) panels[index].focus({preventScroll:true});
+}
+function syncScroll() {
+  frame = 0;
+  if (!explorer.classList.contains('scrolling')) return;
+  const delta = -explorer.getBoundingClientRect().top;
+  show(Math.max(0,Math.min(panels.length-1,Math.round(delta/travel()*(panels.length-1)))));
+}
+function configure() {
+  finishReveal();
+  explorer.classList.toggle('scrolling',motion.matches);
+}
+function restore() {
+  const i = controls.findIndex(a=>a.hash===location.hash);
+  if (i>=0) choose(i,false,false);
+  else if (!location.hash) show(0,false);
+}
+configure();
+show(0,false);
 views.classList.add('is-interactive');
-document.querySelectorAll('.place-choices a, #floor-directory a').forEach(link => {
-  link.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (!showPlace(link.hash.slice(1))) return;
+restore();
+window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(syncScroll);},{passive:true});
+motion.addEventListener('change',configure);
+window.addEventListener('hashchange',restore);
+document.querySelectorAll('.place-choices a, #floor-directory a').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const index=controls.findIndex(a=>a.hash===link.hash);
+    if(index<0)return;
     event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    if (link.closest('#floor-directory')) {
-      const panel = document.getElementById(link.hash.slice(1));
-      panel.focus({preventScroll:true});
-      panel.scrollIntoView({block:'start'});
-    }
+    choose(index,Boolean(link.closest('#floor-directory')));
   });
 });
-window.addEventListener('hashchange', restorePlace);
-window.addEventListener('popstate', restorePlace);
+explorer.querySelector('.place-choices').addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  const index = event.key==='Home'?0:event.key==='End'?panels.length-1:Math.max(0,Math.min(panels.length-1,current+(event.key==='ArrowRight'?1:-1)));
+  choose(index);controls[index].focus({preventScroll:true});
+});
+let start;
+views.addEventListener('touchstart',event=>{start=event.touches.length===1?event.touches[0]:null;},{passive:true});
+views.addEventListener('touchcancel',()=>{start=null;});
+views.addEventListener('touchend',event=>{
+  if(!start)return;
+  const end=event.changedTouches[0], dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+  start=null;
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5)choose(current+Math.sign(-dx));
+},{passive:true});
