@@ -86,3 +86,6 @@ html,body {overflow-x:clip}
  #floor-directory .floor-directory-inner {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}
  #floor-directory dl>div {padding:12px 0}
 }
+
+.place-choices a:has(.selection-mark) { position:relative; border-color:#625947; }
+.place-choices a[aria-current] .selection-mark { position:absolute; bottom:-2px; inset-inline:0; height:2px; background:#f7ca70; pointer-events:none; }

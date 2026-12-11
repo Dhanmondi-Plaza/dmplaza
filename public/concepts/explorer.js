@@ -11,6 +11,24 @@ function labelScene(index) {
   const floor = panels[index].querySelector('.concept-floor')?.textContent;
   sceneLabel.textContent = floor ? place + ' · ' + floor : place;
 }
+let railMotion;
+function moveSelection(previousIndex, index) {
+  railMotion?.cancel();
+  if (previousIndex < 0 || !motion.matches) return;
+  const active = controls[index];
+  const distance = controls[previousIndex].offsetLeft - active.offsetLeft;
+  const marker = active.querySelector('.selection-mark');
+  railMotion = marker.animate([
+    {transform:`translateX(${distance}px)`},
+    {transform:'translateX(0)'}
+  ], {duration:380, easing:'cubic-bezier(.2,.75,.25,1)'});
+}
+for (const link of controls) {
+  const marker = document.createElement('span');
+  marker.className = 'selection-mark';
+  marker.setAttribute('aria-hidden','true');
+  link.append(marker);
+}
 document.addEventListener('site-language-change', () => labelScene(Math.max(0,current)));
 const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 611px)');
 let current = -1;
@@ -93,6 +111,7 @@ function show(index, animate = true) {
     ], timing);
     reveal.onfinish = finishReveal;
   }
+  moveSelection(current, index);
   current = index;
   labelScene(index);
 }
