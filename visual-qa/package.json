@@ -1,0 +1,9 @@
+{
+  "name": "website-visual-qa",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "pngjs": "7.0.0"
+  }
+}

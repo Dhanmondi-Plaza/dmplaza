@@ -7,3 +7,6 @@ public/index.html
 next-env.d.ts
 *.tsbuildinfo
 .vercel
+visual-qa/reference/
+visual-qa/node_modules/
+test-results/
