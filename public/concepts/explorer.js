@@ -2,6 +2,16 @@ const explorer = document.querySelector('.place-explorer');
 const views = explorer.querySelector('.place-views');
 const controls = [...explorer.querySelectorAll('.place-choices a')];
 const panels = [...views.children];
+const sceneLabel = document.createElement('span');
+sceneLabel.className = 'scene-label';
+sceneLabel.setAttribute('aria-hidden','true');
+controls[0].before(sceneLabel);
+function labelScene(index) {
+  const place = controls[index].querySelector('img').alt;
+  const floor = panels[index].querySelector('.concept-floor')?.textContent;
+  sceneLabel.textContent = floor ? place + ' · ' + floor : place;
+}
+document.addEventListener('site-language-change', () => labelScene(Math.max(0,current)));
 const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 611px)');
 let current = -1;
 let reveal;
@@ -51,7 +61,14 @@ function show(index, animate = true) {
     previous.hidden = false;
     previous.classList.add('underlay');
     const direction = Math.sign(index - current);
-    const timing = {duration:640, easing:'cubic-bezier(.35,0,.2,1)', fill:'both'};
+    const enteringCellar = current === 0 && index === 1;
+    const timing = {duration:enteringCellar ? 820 : 640, easing:'cubic-bezier(.35,0,.2,1)', fill:'both'};
+    if (enteringCellar) {
+      copyTransitions.push(previous.querySelector('img').animate([
+        {transform:'scale(1)'},
+        {transform:'scale(1.30)'}
+      ], timing));
+    }
     // Hand off the typography before the photographs finish crossing.
     const copySelector = '.place-intro, .concept-copy, figcaption';
     for (const element of previous.querySelectorAll(copySelector)) {
@@ -60,17 +77,24 @@ function show(index, animate = true) {
     for (const element of panels[index].querySelectorAll(copySelector)) {
       copyTransitions.push(element.animate([{opacity:0}, {opacity:0, offset:.52}, {opacity:1}], timing));
     }
-    departure = previous.animate([
+    departure = previous.animate(enteringCellar ? [
+      {opacity:1}, {opacity:.94,offset:.38}, {opacity:0}
+    ] : [
       {transform:'translateX(0)', opacity:1},
       {transform:`translateX(${-6 * direction}%)`, opacity:0}
     ], timing);
-    reveal = panels[index].animate([
+    reveal = panels[index].animate(enteringCellar ? [
+      {transform:'translateY(5%)',opacity:0},
+      {transform:'translateY(3%)',opacity:0,offset:.30},
+      {transform:'translateY(0)',opacity:1}
+    ] : [
       {transform:`translateX(${12 * direction}%)`, opacity:0},
       {transform:'translateX(0)', opacity:1}
     ], timing);
     reveal.onfinish = finishReveal;
   }
   current = index;
+  labelScene(index);
 }
 
 function travel() {
