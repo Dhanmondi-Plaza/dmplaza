@@ -89,3 +89,11 @@ html,body {overflow-x:clip}
 
 .place-choices a:has(.selection-mark) { position:relative; border-color:#625947; }
 .place-choices a[aria-current] .selection-mark { position:absolute; bottom:-2px; inset-inline:0; height:2px; background:#f7ca70; pointer-events:none; }
+
+.place-views.is-interactive {touch-action:pan-y pinch-zoom}
+#floor-directory {scroll-margin-top:68px}
+.jump-floors {min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+  .jump-floors span {display:inline-block;transition:transform 160ms ease-out}
+  .jump-floors:is(:active,:focus-visible) span {transform:translateY(3px)}
+}

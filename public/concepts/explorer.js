@@ -176,11 +176,57 @@ explorer.querySelector('.place-choices').addEventListener('keydown',event=>{
   choose(index);controls[index].focus({preventScroll:true});
 });
 let start;
-views.addEventListener('touchstart',event=>{start=event.touches.length===1?event.touches[0]:null;},{passive:true});
-views.addEventListener('touchcancel',()=>{start=null;});
-views.addEventListener('touchend',event=>{
-  if(!start)return;
-  const end=event.changedTouches[0], dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
-  start=null;
-  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5)choose(current+Math.sign(-dx));
-},{passive:true});
+let dragged;
+function resetDrag() {
+  if (dragged) dragged.style.removeProperty('translate');
+  dragged = null;
+  start = null;
+}
+views.addEventListener('touchstart', event => {
+  resetDrag();
+  if (event.touches.length === 1) start = event.touches[0];
+}, {passive:true});
+views.addEventListener('touchmove', event => {
+  if (!start || event.touches.length !== 1) return resetDrag();
+  const dx = event.touches[0].clientX - start.clientX;
+  const dy = event.touches[0].clientY - start.clientY;
+  if (Math.abs(dy) > 16 && Math.abs(dy) > Math.abs(dx)) return resetDrag();
+  if (!motion.matches || Math.abs(dx) < 10 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+  dragged = panels[current];
+  dragged.style.translate = Math.max(-16, Math.min(16, dx * .14)) + 'px 0';
+}, {passive:true});
+views.addEventListener('touchcancel', resetDrag, {passive:true});
+views.addEventListener('touchend', event => {
+  if (!start) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
+  const lastOffset = dragged?.style.translate;
+  const oldPanel = panels[current];
+  resetDrag();
+  if (Math.abs(dx) > 42 && Math.abs(dx) > 1.5 * Math.abs(dy)) choose(current - Math.sign(dx));
+  if (lastOffset && motion.matches) oldPanel.animate([{translate:lastOffset},{translate:'0px 0px'}],{duration:160,easing:'ease-out'});
+}, {passive:true});
+
+const directoryTitle = document.querySelector('#floor-directory-title');
+document.querySelector('.jump-floors').addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (location.hash !== '#floor-directory') history.pushState(null, '', '#floor-directory');
+  document.querySelector('#floor-directory').scrollIntoView({behavior:'instant', block:'start'});
+  directoryTitle.setAttribute('tabindex','-1');
+  directoryTitle.focus({preventScroll:true});
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        entry.target.animate([{opacity:.68,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
+          {duration:520,easing:'cubic-bezier(.16,.74,.25,1)'});
+      }
+    }
+  }, {threshold:.15,rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('main section h2, #floor-directory dl > div').forEach(el => observer.observe(el));
+}

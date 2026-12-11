@@ -570,11 +570,11 @@
   justify-content: flex-start;
   align-items: center;
   padding: 100px 32px 40px;
-  transform: translateY(-110%);
-  transition: transform .38s cubic-bezier(.4,0,.2,1);
+  transform-origin: top right;
+
   -webkit-overflow-scrolling: touch;
 }
-  .mobile-menu.is-open { transform: translateY(0); }
+  .mobile-menu[hidden] { display:none; }
 
   .mobile-nav {
     display: flex;
@@ -1700,10 +1700,15 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
   const closeButton = menu.querySelector('.menu-close');
   let background = [];
   let previousOverflow = '';
+  const animateMenu = matchMedia('(prefers-reduced-motion: no-preference)');
+  let menuMotion;
   function close(restoreFocus = true) {
-    if (menu.hidden) return;
-    menu.classList.remove('is-open');
-    menu.hidden = true;
+    if (menu.inert) return;
+    menuMotion?.cancel();
+    if (animateMenu.matches && restoreFocus) {
+      menuMotion = menu.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-12px)'}],{duration:160,easing:'ease-in'});
+      menuMotion.onfinish = () => { if (menu.inert) menu.hidden = true; };
+    } else menu.hidden = true;
     menu.inert = true;
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-label', siteT('Open navigation menu'));
@@ -1716,7 +1721,11 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
     previousOverflow = document.body.style.overflow;
     menu.hidden = false;
     menu.inert = false;
-    menu.classList.add('is-open');
+    menuMotion?.cancel();
+    if (animateMenu.matches) menuMotion = menu.animate([
+      {opacity:0,transform:'translateY(-16px) scale(.99)'},
+      {opacity:1,transform:'none'}
+    ],{duration:280,easing:'cubic-bezier(.16,.8,.24,1)'});
     btn.setAttribute('aria-expanded', 'true');
     btn.setAttribute('aria-label', siteT('Close navigation menu'));
     background = Array.from(document.body.children)
@@ -1726,7 +1735,7 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
     document.body.style.overflow = 'hidden';
     closeButton.focus();
   }
-  btn.addEventListener('click', () => menu.hidden ? open() : close());
+  btn.addEventListener('click', () => menu.inert ? open() : close());
   closeButton.addEventListener('click', () => close());
   menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
     close();
@@ -1740,7 +1749,7 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
     }
   }));
   document.addEventListener('keydown', event => {
-    if (menu.hidden) return;
+    if (menu.inert) return;
     if (event.key === 'Escape' && !menu.querySelector('.lang-picker[open]')) { event.preventDefault(); close(); }
     if (event.key === 'Tab') {
       const items = Array.from(menu.querySelectorAll('button, a[href], summary')).filter(el => el.getClientRects().length);
