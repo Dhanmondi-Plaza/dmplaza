@@ -7,7 +7,7 @@ html, body { overflow-x: clip; }
   font: 600 32px/1 'Cormorant Garamond', Georgia, serif;
 }
 .arrival-mark { width: 32px; height: 33px; position: relative; overflow: hidden; }
-.site-nav .arrival-mark img { position: absolute; width: 150px; height: auto; max-width: none !important; left: -61px; top: -21px; }
+.site-nav .arrival-mark img { position: absolute; width: 63px; height: auto; max-width: none !important; left: -15px; top: 0; }
 .arrival-brand b { font-weight: 600; }
 .arrival-over-image .site-nav { background: linear-gradient(#080c0cf5, #080c0ca8); }
 .site-nav .nav-links a { color: #eee9db; }
