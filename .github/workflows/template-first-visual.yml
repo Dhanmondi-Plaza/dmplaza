@@ -1,0 +1,39 @@
+name: Homepage visual parity
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ENV: preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Materialize the pinned review reference
+        run: |
+          mkdir -p visual-qa/reference
+          git archive 7fad9cb8d3739b858f5409b254fe7f3577bc2200 index.html public | tar -x -C visual-qa/reference
+      - run: npm ci --prefix visual-qa --no-audit --no-fund
+      - working-directory: visual-qa
+        run: npx playwright install --with-deps chromium
+      - run: npx --prefix visual-qa playwright test --config visual-qa/playwright.config.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homepage-visual-qa
+          path: test-results/
