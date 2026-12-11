@@ -1116,6 +1116,10 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   "From Dhanmondi to Jamaica, Queens": "धानमंडी से जमैका, क्वींस तक",
   "Illustration of Dhanmondi Lake blending into a street in Jamaica, Queens.": "एक चित्र जिसमें धानमंडी झील का किनारा जमैका, क्वींस की सड़क से मिलता है।"
 };
+  Object.assign(window.SITE_TRANSLATIONS["bn"], {"Elevator access is available on every floor.": "সব তলায় লিফটের সুবিধা রয়েছে।", "The clinic is planning a spring 2027 opening. The date, services and hours are still to be confirmed.": "ক্লিনিকটি ২০২৭ সালের বসন্তে খোলার পরিকল্পনা রয়েছে। তারিখ, পরিষেবা ও সময় এখনও নিশ্চিত হয়নি।", "Meridian Hill can offer in-house catering for gatherings. Dates, menus and capacity are confirmed individually.": "মেরিডিয়ান হিল অনুষ্ঠানের জন্য নিজস্ব ক্যাটারিং দিতে পারে। তারিখ, মেনু ও ধারণক্ষমতা আলাদাভাবে নিশ্চিত করা হয়।", "Explore Meridian Hill": "মেরিডিয়ান হিল দেখুন"});
+  Object.assign(window.SITE_TRANSLATIONS["es"], {"Elevator access is available on every floor.": "Hay ascensor en todas las plantas.", "The clinic is planning a spring 2027 opening. The date, services and hours are still to be confirmed.": "La clínica prevé abrir en la primavera de 2027. La fecha, los servicios y el horario están por confirmar.", "Meridian Hill can offer in-house catering for gatherings. Dates, menus and capacity are confirmed individually.": "Meridian Hill puede ofrecer catering propio. Las fechas, los menús y el aforo se confirman para cada evento.", "Explore Meridian Hill": "Explorar Meridian Hill"});
+  Object.assign(window.SITE_TRANSLATIONS["zh-CN"], {"Elevator access is available on every floor.": "各楼层均有电梯。", "The clinic is planning a spring 2027 opening. The date, services and hours are still to be confirmed.": "诊所计划于2027年春季开业。具体日期、服务和营业时间待定。", "Meridian Hill can offer in-house catering for gatherings. Dates, menus and capacity are confirmed individually.": "Meridian Hill 可提供场内餐饮。日期、菜单和人数按活动单独确认。", "Explore Meridian Hill": "了解 Meridian Hill"});
+  Object.assign(window.SITE_TRANSLATIONS["hi"], {"Elevator access is available on every floor.": "हर मंज़िल पर लिफ़्ट की सुविधा है।", "The clinic is planning a spring 2027 opening. The date, services and hours are still to be confirmed.": "क्लिनिक 2027 के वसंत में खोलने की योजना है। तारीख, सेवाओं और समय की पुष्टि बाकी है।", "Meridian Hill can offer in-house catering for gatherings. Dates, menus and capacity are confirmed individually.": "मेरिडियन हिल समारोहों के लिए अपनी कैटरिंग दे सकता है। तारीख, मेन्यू और क्षमता की अलग से पुष्टि की जाती है।", "Explore Meridian Hill": "मेरिडियन हिल देखें"});
   const allowed = ['en','bn','es','zh-CN','hi'];
   let saved = 'en';
   try { saved = localStorage.getItem('dm-language') || 'en'; } catch {}
@@ -1343,8 +1347,8 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
     <div class="concept-copy">
       <p class="concept-floor">Floors 2 &amp; 3 · Private patio</p>
       <h3 id="title-meridian-hill"><img class="concept-logo" src="/concepts/logos/meridian-hill.svg" width="960" height="403" loading="lazy" alt="Meridian Hill"></h3>
-      <p class="biz-desc">Meridian Hill is exploring weddings, birthdays and community gatherings. Final capacity depends on the layout and approvals.</p>
-      <a class="biz-site-link" href="https://www.meridianhillnyc.com/#connect">Ask about an event</a>
+      <p class="biz-desc">Meridian Hill can offer in-house catering for gatherings. Dates, menus and capacity are confirmed individually.</p>
+      <a class="biz-site-link" href="https://www.meridianhillnyc.com/">Explore Meridian Hill</a>
       <ul class="concept-details">
         <li>5,085 sq ft</li>
         <li>Approximately 150 guests per indoor room; 300 total</li>
@@ -1473,7 +1477,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
           <div class="loc-value">
             DM Plaza · 167-14 Hillside Ave<br>
             Jamaica, Queens, NY 11432<br>
-            Step-free entrance and elevator access details are still to be confirmed.
+            Elevator access is available on every floor.
           </div>
         </div>
 
@@ -1508,13 +1512,8 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
 
         <section class="loc-item" id="urgent-care-status" aria-labelledby="urgent-care-heading" tabindex="-1">
           <h3 class="loc-label" id="urgent-care-heading">Top Level Urgent Care</h3>
-          <p class="loc-value">This clinic is not open. Walk-in care and evening or weekend hours are under consideration. Services, hours and an opening date have yet to be confirmed.</p>
+          <p class="loc-value">The clinic is planning a spring 2027 opening. The date, services and hours are still to be confirmed.</p>
         </section>
-
-        <div class="loc-item">
-          <div class="loc-label">Parking</div>
-          <div class="loc-value">Parking is planned. Availability, access and valet service have yet to be confirmed.</div>
-        </div>
 
       </div>
     </div>
@@ -1684,7 +1683,8 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
         method: 'POST', body: JSON.stringify({...fields,email_consent:emailConsent.checked?'yes':'no',sms_consent:smsConsent.checked?'yes':'no',page_url:location.href}),
         headers: { 'Content-Type':'application/json', Accept: 'application/json' }, signal: controller.signal
       });
-      if (!response.ok) throw new Error('Submission was not accepted');
+      if (!response.ok || (await response.json()).ok !== true) throw new Error('Submission was not accepted');
+      if (typeof window.gtag === 'function') window.gtag('event','opening_signup_complete',{brand:'dm_plaza'});
       form.hidden = true;
       success.classList.add('show');
       success.focus();
@@ -1790,5 +1790,10 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
 })();
 </script>
 
-</body>
+<script>
+document.querySelectorAll('.biz-site-link').forEach(link => link.addEventListener('click', () => {
+  const destination = link.hash === '#urgent-care-status' ? 'clinic_status' : new URL(link.href).hostname;
+  window.gtag?.('event', 'directory_business_click', {destination});
+}));
+</script></body>
 </html>

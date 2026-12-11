@@ -101,10 +101,10 @@ html, body { overflow-x: clip; }
   .arrival-stops { gap: 8px; }
 }
 html[lang="bn"] .arrival .arrival-title, html[lang="zh-CN"] .arrival .arrival-title {
-  font-family: inherit; font-size: clamp(50px, min(10vw, 14svh), 140px); line-height: 1.07; letter-spacing: -.025em;
+  font-family: inherit; line-height: 1.07; letter-spacing: -.025em;
 }
 @media (max-width: 650px) {
-  html[lang="bn"] .arrival .arrival-title, html[lang="zh-CN"] .arrival .arrival-title { font-size: clamp(50px, 14vw, 75px); }
+
 }
 @media (prefers-reduced-motion: reduce), (max-height: 579px) {
   .arrival-shot { min-height: min(760px, 88svh); padding-bottom: 52px; }
