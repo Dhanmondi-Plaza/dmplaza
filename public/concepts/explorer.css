@@ -14,6 +14,7 @@
 .place-explorer {background:#090909;color:#fbf3e3}
 .place-stage {position:relative;isolation:isolate}
 .place-views {position:relative}
+.place-views.is-interactive {overflow:clip}
 .place-views>* {position:relative;margin:0;isolation:isolate;background:#090909;min-height:100svh;display:grid;align-items:end;scroll-margin-top:64px}
 .place-views [hidden] {display:none}
 .place-views.is-interactive .underlay {display:grid;position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -54,9 +55,9 @@
  .place-choices a {width:calc((100% - 20px)/6);min-width:0}
  .place-panel .concept-logo {max-height:68px}
  .place-views>*::before {background:linear-gradient(0deg,#090909 4%,#090909e8 22%,#09090940 66%,transparent)}
- .place-views>.building-panel {align-content:center;padding:124px 0 74px}
+ .place-views>.building-panel {align-content:center;padding:112px 0 76px}
  .place-views>.building-panel[hidden] {display:none}
- .building-panel>img {position:relative;inset:auto;justify-self:end;width:94%;height:clamp(150px,36svh,380px);object-fit:contain;object-position:right center}
+ .building-panel>img {position:relative;inset:auto;width:100%;height:min(85.47vw,40svh);object-fit:cover;object-position:35% 60%;mask-image:linear-gradient(#000 90%,transparent)}
  .building-panel .place-intro.container {width:100%;padding:16px 22px 0}
  .building-panel .place-intro h1 {margin:5px 0 10px}
 }

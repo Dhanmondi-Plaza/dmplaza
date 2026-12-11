@@ -6,10 +6,13 @@ const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-heig
 let current = -1;
 let reveal;
 let departure;
+let copyTransitions = [];
 let underlay;
 let frame;
 
 function finishReveal() {
+  copyTransitions.forEach(animation => animation.cancel());
+  copyTransitions = [];
   departure?.cancel();
   departure = undefined;
   reveal?.cancel();
@@ -25,6 +28,7 @@ function loadSceneImage(panel) {
   const template = panel?.querySelector('.concept-frame template');
   if (!template) return;
   const image = template.content.querySelector('img');
+  image.loading = 'eager';
   const description = image.alt;
   template.replaceWith(template.content);
   const translate = () => { image.alt = window.siteT?.(description) ?? description; };
@@ -46,13 +50,23 @@ function show(index, animate = true) {
     underlay = previous;
     previous.hidden = false;
     previous.classList.add('underlay');
-    const edge = index > current ? 'polygon(100% 0,100% 0,100% 100%,110% 100%)' : 'polygon(0 0,-10% 0,0 100%,0 100%)';
-    const timing = {duration:650, easing:'ease-in-out', fill:'both'};
-    departure = previous.animate([{opacity:1}, {opacity:0, offset:0.65}, {opacity:0}], timing);
+    const direction = Math.sign(index - current);
+    const timing = {duration:640, easing:'cubic-bezier(.35,0,.2,1)', fill:'both'};
+    // Hand off the typography before the photographs finish crossing.
+    const copySelector = '.place-intro, .concept-copy, figcaption';
+    for (const element of previous.querySelectorAll(copySelector)) {
+      copyTransitions.push(element.animate([{opacity:1}, {opacity:0, offset:.22}, {opacity:0}], timing));
+    }
+    for (const element of panels[index].querySelectorAll(copySelector)) {
+      copyTransitions.push(element.animate([{opacity:0}, {opacity:0, offset:.52}, {opacity:1}], timing));
+    }
+    departure = previous.animate([
+      {transform:'translateX(0)', opacity:1},
+      {transform:`translateX(${-6 * direction}%)`, opacity:0}
+    ], timing);
     reveal = panels[index].animate([
-      {clipPath:edge, opacity:0},
-      {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)', opacity:0.22, offset:0.55},
-      {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)', opacity:1}
+      {transform:`translateX(${12 * direction}%)`, opacity:0},
+      {transform:'translateX(0)', opacity:1}
     ], timing);
     reveal.onfinish = finishReveal;
   }
@@ -97,6 +111,9 @@ configure();
 show(0,false);
 views.classList.add('is-interactive');
 restore();
+// Warm the first restaurant photograph after the opening artwork has loaded.
+if (document.readyState === 'complete') loadSceneImage(panels[1]);
+else window.addEventListener('load', () => loadSceneImage(panels[1]), {once:true});
 window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(syncScroll);},{passive:true});
 motion.addEventListener('change',configure);
 window.addEventListener('hashchange',restore);
