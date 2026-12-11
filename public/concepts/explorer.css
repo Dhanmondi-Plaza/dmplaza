@@ -1,0 +1,60 @@
+.place-explorer {background:#faf5eb;color:#21382d;padding:clamp(86px,9vw,126px) 0 clamp(24px,4vw,64px)}
+.place-intro {display:grid;grid-template-columns:1.1fr 1fr;align-items:end;gap:24px;margin-bottom:24px}
+.place-intro h1 {font:500 clamp(48px,6vw,100px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:-.04em;margin:4px 0 0;color:inherit}
+.place-intro p {font-size:clamp(15px,1.15vw,20px);line-height:1.5;color:inherit;max-width:48ch}
+.place-intro p+p {margin-top:6px}
+.place-choices {position:static;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;height:auto;background:none;border:0;padding:0;margin:0 0 8px;z-index:auto}
+.place-choices a {display:grid;place-items:center;min-width:0;padding:9px 6px;border:1px solid #cecabd;border-bottom:3px solid transparent;background:#fffaf0}
+.place-choices a[aria-current],.place-choices a:hover {border-bottom-color:#28523b;background:#fff}
+.place-choices img {display:block;width:auto;max-width:100%;height:clamp(32px,4vw,58px);object-fit:contain}
+.place-explorer a:focus-visible,.place-panel:focus-visible,.building-panel:focus-visible {outline:3px solid #20669a;outline-offset:2px}
+.place-views [hidden] {display:none!important}
+.place-views>* {scroll-margin-top:76px}
+.building-panel {position:relative;margin:0;background:#e8e0cf;overflow:hidden}
+.building-panel img {display:block;width:100%;height:clamp(270px,45vw,620px);object-fit:cover;object-position:center 63%}
+.building-panel figcaption {position:absolute;bottom:10px;right:10px;background:#26352e;color:white;padding:3px 8px;font-size:12px}
+.place-panel {display:grid;grid-template-columns:1.25fr 1fr;background:#f2ead9;color:#26372e;min-width:0}
+.place-panel .concept-frame {min-height:0;height:clamp(290px,34vw,500px)}
+.place-panel .concept-copy {padding:clamp(20px,3.5vw,64px)}
+.place-panel .concept-copy h3 {margin:10px 0 16px}
+.place-panel .concept-logo {max-width:min(100%,230px);height:auto;max-height:84px;background:transparent;padding:0}
+#floor-directory {padding-block:clamp(26px,4vw,54px)}
+#floor-directory .floor-directory-inner {align-items:center}
+#floor-directory dd a span {display:none}
+:is(#partners,#buildout,#careers,#location) {--dark2:#fffdf7;--light:#2a3c32;--mid:#425348;--cream:#23392e;--gold:#6c4c12;--gold-light:#654710;--border:#9b936f;--border-light:#d1cbbb;color:#26392e;background:#f7f3e9;border-top:1px solid var(--border-light);padding-block:clamp(40px,6vw,80px)}
+:is(#partners,#buildout,#careers,#location) h2 {color:#243a2e;text-align:start;margin:0}
+#partners .partner-intro,#buildout .bts-inner {display:block;max-width:none;margin-bottom:0}
+#partners p,#buildout p,#careers .careers-intro p {max-width:58ch}
+#careers .careers-intro {margin-bottom:24px}
+#careers .job-card,#location .loc-map {background:#fffdf7}
+#location .map-label,#location .loc-label,#careers .job-title {color:#35482e}
+#partners .bts-ig-cta,#buildout .bts-ig-cta {color:#543c0e}
+@media(prefers-reduced-motion:no-preference){.place-views.is-interactive .place-panel:not([hidden]) .concept-frame img{animation:place-enter .36s ease-out both}@keyframes place-enter{from{opacity:.8;transform:scale(1.025)}to{opacity:1;transform:none}}}
+@media(max-width:760px){
+ .place-intro {grid-template-columns:1fr;gap:8px;margin-bottom:14px}
+ .place-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .place-choices img {height:32px}
+ .place-panel {grid-template-columns:1fr}
+ .place-panel .concept-frame {height:clamp(165px,45vw,285px)}
+ .place-panel .concept-logo {max-height:55px}
+ .place-panel .concept-copy {padding:16px 20px}
+}
+.site-nav { padding: 9px clamp(20px, 4vw, 76px); min-height: 66px; background: #111310f2; }
+.site-nav .arrival-brand {
+  display: inline-flex; flex-direction: row; align-items: center; gap: 9px;
+  color: #faf6e8; letter-spacing: -.045em; text-transform: none;
+  font: 600 32px/1 'Cormorant Garamond', Georgia, serif;
+}
+.arrival-mark { width: 32px; height: 33px; position: relative; overflow: hidden; }
+.site-nav .arrival-mark img { position: absolute; width: 63px; height: auto; max-width: none !important; left: -15px; top: 0; }
+.arrival-brand b { font-weight: 600; }
+.arrival-over-image .site-nav { background: linear-gradient(#080c0cf5, #080c0ca8); }
+.site-nav .nav-links a { color: #eee9db; }
+.site-nav .nav-cta { border-radius: 0; }
+@media(max-width:760px){.site-nav{padding:7px 20px;min-height:60px}.site-nav .arrival-brand{font-size:28px}}
+.place-choices a:is([href="#building-view"],[href="#concept-meridian-hill"]) {background:#284336;border-color:#45604d}
+.place-choices a:is([href="#building-view"],[href="#concept-meridian-hill"])[aria-current] {border-bottom-color:#f5be58}
+.place-panel[data-brand="meridian-hill"] .concept-logo {background:#284336;padding:6px 10px}
+#buildout .bts-inner {max-width:1000px;margin-inline:auto}
+#partners .bts-ig-cta,#buildout .bts-ig-cta {background:#284336;color:#fffaf0}
+#careers .section-eyebrow,#location .section-eyebrow {color:#584018;opacity:1}
