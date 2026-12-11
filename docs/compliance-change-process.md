@@ -21,7 +21,7 @@ This is an operating checklist for the current pre-opening homepage and careers 
 
 1. Route website and email-list requests from `info@dhanmondiplaza.com`; route hiring requests from `admin@dhanmondiplaza.com`. Record the request date, type, assigned owner, and completion date in a restricted internal log. Do not copy résumés or sensitive details into that log.
 2. Verify the requester using the submitted email address or another proportionate method. Do not ask for government ID by default.
-3. Identify all relevant records: Formspree signup; the hiring application in DM Plaza OS/Supabase; any uploaded PDFs in the private `hiring-resumes` bucket; and any connected email-sending list. Check whether a provider has additional retrievable data tied to the person.
+3. Identify all relevant records: opening-update and inquiry submissions in HighLevel/LeadConnector, and any historical Formspree records if retained; the hiring application in DM Plaza OS/Supabase; any uploaded PDFs in the private `hiring-resumes` bucket; and any connected email-sending list. Check whether a provider has additional retrievable data tied to the person.
 4. Before deletion, check applicable hiring-record preservation duties, active disputes, and any other legal hold. The applicant notice currently says records may need to be retained for at least one year where applicable. Do not promise immediate erasure of records subject to a hold.
 5. Export, correct, delete, or restrict each eligible record as requested. Check both the application record and its uploaded files; deleting only one is incomplete. Confirm the outcome to the requester without exposing another applicant's information.
 6. Track jurisdiction-specific response periods and rights if DM Plaza becomes subject to CCPA, GDPR, or UK GDPR. Have counsel approve the retention schedule, notice language, and any cross-border transfer terms before claiming compliance with those regimes.
@@ -31,5 +31,5 @@ This is an operating checklist for the current pre-opening homepage and careers 
 - Counsel-approved website terms and transaction-specific refund/cancellation rules.
 - A written applicant retention schedule and a named DM Plaza OS owner for deletion/export requests.
 - An outbound email platform and tested unsubscribe/suppression workflow.
-- A vendor/data-flow register for Vercel, Supabase, Formspree, Google Analytics, Google Fonts, and future brand-site integrations.
+- A vendor/data-flow register for Vercel, Supabase, HighLevel/LeadConnector, any historical Formspree records, Google Analytics, Google Fonts, and future brand-site integrations.
 - Manual WCAG AA review of the homepage, careers pages, and future customer app.

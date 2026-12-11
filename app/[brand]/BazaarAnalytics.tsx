@@ -24,7 +24,7 @@ function startAnalytics(){
   analyticsWindow.dataLayer=analyticsWindow.dataLayer||[];
   analyticsWindow.gtag=function(){analyticsWindow.dataLayer?.push(arguments)};
   analyticsWindow.gtag('js',new Date());
-  analyticsWindow.gtag('config',measurementId);
+  analyticsWindow.gtag('config',measurementId, {page_location: location.origin + location.pathname, page_referrer: document.referrer ? new URL(document.referrer).origin : ''});
   const script=document.createElement('script');
   script.id='bazaar-google-analytics';
   script.async=true;

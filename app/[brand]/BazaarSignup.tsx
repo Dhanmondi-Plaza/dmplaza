@@ -22,7 +22,7 @@ export default function BazaarSignup({lang}:{lang:keyof typeof copy}){
     try{
       const response=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
         first_name:data.get('first_name'),last_name:data.get('last_name'),email:data.get('email'),phone:data.get('phone'),
-        email_consent:emailConsent?'yes':'no',sms_consent:smsConsent?'yes':'no',website:data.get('website'),page_url:location.href
+        email_consent:emailConsent?'yes':'no',sms_consent:smsConsent?'yes':'no',website:data.get('website'),page_url:location.origin + location.pathname
       })});
       if(!response.ok)throw new Error('Signup failed');
       setDone(true);form.reset();

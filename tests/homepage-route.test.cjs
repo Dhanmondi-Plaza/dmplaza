@@ -16,7 +16,7 @@ test('homepage lead forwards consent and fixed source fields only',async()=>{
   const oldEnv={...process.env}; Object.assign(process.env,{VERCEL:'1',SUPABASE_URL:'https://database.invalid',SUPABASE_SECRET_KEY:'test-only-key',SUPABASE_ORGANIZATION_ID:'00000000-0000-4000-8000-000000000001',CAREERS_RATE_LIMIT_SECRET:'test-only-rate-secret-at-least-32-characters'});
   let sent;
   global.fetch=async(_url,options)=>{if(String(_url).includes('/rpc/'))return Response.json(true);sent=JSON.parse(options.body);return new Response('ok',{status:200})};
-  const body={first_name:' Test ',last_name:'Person',email:'test@example.invalid',phone:'7185550100',message:'Hi',interest:'Events',brand:'Wrong',form_name:'Wrong',email_consent:'yes',sms_consent:'no',page_url:'https://www.dhanmondiplaza.com/'};
+  const body={first_name:' Test ',last_name:'Person',email:'test@example.invalid',phone:'7185550100',message:'Hi',interest:'Events',brand:'Wrong',form_name:'Wrong',email_consent:'yes',sms_consent:'no',page_url:'https://www.dhanmondiplaza.com/?source=test#private-reference'};
   const request=payload=>new Request('https://www.dhanmondiplaza.com/api/homepage',{method:'POST',headers:{'x-vercel-forwarded-for':'192.0.2.1',origin:'https://www.dhanmondiplaza.com','content-type':'application/json'},body:JSON.stringify(payload)});
   try{
     assert.equal((await POST(request(body))).status,200);
@@ -24,6 +24,7 @@ test('homepage lead forwards consent and fixed source fields only',async()=>{
     assert.equal(sent.brand,'DM Plaza');
     assert.equal(sent.form_name,'Homepage');
     assert.equal(sent.phone,'');
+    assert.equal(sent.page_url,'https://www.dhanmondiplaza.com/');
     assert.equal(sent.email_consent,'yes');
     assert.equal(sent.sms_consent,'no');
     assert.equal((await POST(request({...body,email_consent:'no',sms_consent:'no'}))).status,400);

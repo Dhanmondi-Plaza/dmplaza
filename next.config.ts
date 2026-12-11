@@ -5,13 +5,14 @@ const config:NextConfig={
   async headers(){return [
     {source:'/:path*',headers:[
       {key:'X-Content-Type-Options',value:'nosniff'},
+      {key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=()'},
       {key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},
       {key:'X-Frame-Options',value:'DENY'},
-      {key:'Content-Security-Policy',value:"object-src 'none'; base-uri 'self'"}
+      {key:'Content-Security-Policy',value:"object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"}
     ]},
     ...['/careers/:path*','/account/:path*'].map(source=>({source,headers:[
       {key:'X-Frame-Options',value:'DENY'},
-      {key:'Content-Security-Policy',value:"object-src 'none'; base-uri 'self'; frame-ancestors 'none'"},
+      {key:'Content-Security-Policy',value:"object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"},
       {key:'Cache-Control',value:'private, no-store'}
     ]}))
   ]}
