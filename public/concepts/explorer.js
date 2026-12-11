@@ -207,15 +207,6 @@ views.addEventListener('touchend', event => {
   if (lastOffset && motion.matches) oldPanel.animate([{translate:lastOffset},{translate:'0px 0px'}],{duration:160,easing:'ease-out'});
 }, {passive:true});
 
-const directoryTitle = document.querySelector('#floor-directory-title');
-document.querySelector('.jump-floors').addEventListener('click', event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  if (location.hash !== '#floor-directory') history.pushState(null, '', '#floor-directory');
-  document.querySelector('#floor-directory').scrollIntoView({behavior:'instant', block:'start'});
-  directoryTitle.setAttribute('tabindex','-1');
-  directoryTitle.focus({preventScroll:true});
-});
 
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {

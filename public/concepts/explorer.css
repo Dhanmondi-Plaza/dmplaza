@@ -39,7 +39,6 @@
 .place-choices a[aria-current] {border-color:#f7ca70}
 .place-choices a:hover {background:#302c24}
 .place-choices img {display:block;width:auto;max-width:100%;height:clamp(28px,3.4vw,48px);object-fit:contain}
-.jump-floors {position:absolute;z-index:2;right:clamp(16px,4vw,80px);top:80px;background:#090909dc;color:#fff3d8;padding:10px 14px;line-height:1.45;text-underline-offset:4px}
 .building-panel figcaption,.place-views .concept-frame figcaption {position:absolute;inset:80px auto auto 20px;font-size:12px;background:#090909ba;color:#fff;padding:3px 8px}
 .place-explorer a:focus-visible {outline:3px solid #ffe196;outline-offset:-3px}
 .building-panel>img {transform-origin:35% 85%}
@@ -92,8 +91,3 @@ html,body {overflow-x:clip}
 
 .place-views.is-interactive {touch-action:pan-y pinch-zoom}
 #floor-directory {scroll-margin-top:68px}
-.jump-floors {min-height:44px}
-@media(prefers-reduced-motion:no-preference){
-  .jump-floors span {display:inline-block;transition:transform 160ms ease-out}
-  .jump-floors:is(:active,:focus-visible) span {transform:translateY(3px)}
-}
