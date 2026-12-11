@@ -1576,7 +1576,7 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
     window.dataLayer = window.dataLayer || [];
     window.gtag = function(){ window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', 'G-ZWC6F61CQ2');
+    window.gtag('config', 'G-ZWC6F61CQ2', {page_location: location.origin + location.pathname, page_referrer: document.referrer ? new URL(document.referrer).origin : ''});
     const script = document.createElement('script');
     script.id = 'dm-google-analytics';
     script.async = true;
@@ -1642,7 +1642,7 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
     try {
       const fields = Object.fromEntries(new FormData(form));
       const response = await fetch(form.action, {
-        method: 'POST', body: JSON.stringify({...fields,email_consent:emailConsent.checked?'yes':'no',sms_consent:smsConsent.checked?'yes':'no',page_url:location.href}),
+        method: 'POST', body: JSON.stringify({...fields,email_consent:emailConsent.checked?'yes':'no',sms_consent:smsConsent.checked?'yes':'no',page_url:location.origin + location.pathname}),
         headers: { 'Content-Type':'application/json', Accept: 'application/json' }, signal: controller.signal
       });
       if (!response.ok || (await response.json()).ok !== true) throw new Error('Submission was not accepted');

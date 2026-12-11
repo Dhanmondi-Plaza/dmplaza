@@ -17,7 +17,7 @@ test('Bazaar signup forwards only opted-in channels and fixed source fields',asy
   const oldEnv={...process.env}; Object.assign(process.env,{VERCEL:'1',SUPABASE_URL:'https://database.invalid',SUPABASE_SECRET_KEY:'test-only-key',SUPABASE_ORGANIZATION_ID:'00000000-0000-4000-8000-000000000001',CAREERS_RATE_LIMIT_SECRET:'test-only-rate-secret-at-least-32-characters'});
   let sent;
   global.fetch=async(_url,options)=>{if(String(_url).includes('/rpc/'))return Response.json(true);sent=JSON.parse(options.body);return new Response('ok',{status:200})};
-  const base={first_name:' A ',last_name:'B',email:'a@example.invalid',phone:'7185550100',email_consent:'yes',sms_consent:'no',page_url:'https://www.dhanmondiplaza.com/natures-bazaar?lang=en',brand:'Forged'};
+  const base={first_name:' A ',last_name:'B',email:'a@example.invalid',phone:'7185550100',email_consent:'yes',sms_consent:'no',page_url:'https://www.dhanmondiplaza.com/natures-bazaar?source=test#private-reference',brand:'Forged'};
   const request=(body,origin='https://www.dhanmondiplaza.com')=>new Request('https://www.dhanmondiplaza.com/api/lead',{method:'POST',headers:{'x-vercel-forwarded-for':'192.0.2.1',origin,'content-type':'application/json'},body:JSON.stringify(body)});
   try{
     assert.equal((await POST(request(base))).status,200);
@@ -25,6 +25,7 @@ test('Bazaar signup forwards only opted-in channels and fixed source fields',asy
     assert.equal(sent.brand,'Nature’s Bazaar');
     assert.equal(sent.form_name,'Opening Updates');
     assert.equal(sent.phone,'');
+    assert.equal(sent.page_url,'https://www.dhanmondiplaza.com/natures-bazaar');
     assert.equal(sent.email_consent,'yes');
     assert.equal(sent.sms_consent,'no');
     assert.equal((await POST(request({...base,email_consent:'no',sms_consent:'no'}))).status,400);

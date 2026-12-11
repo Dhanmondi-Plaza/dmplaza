@@ -24,7 +24,7 @@ export async function POST(request:Request){
     if(limited)return limited;
     const upstream=await fetch(webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       first_name,last_name,email,phone:sms_consent==='yes'?phone:'',brand:'Nature’s Bazaar',form_name:'Opening Updates',
-      email_consent,sms_consent,page_url:page.href
+      email_consent,sms_consent,page_url:page.origin + page.pathname
     }),signal:AbortSignal.timeout(10000)});
     if(!upstream.ok)throw new Error(`GHL returned ${upstream.status}`);
     return Response.json({ok:true});
