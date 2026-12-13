@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import '../../features/careers.css';
 
-export const metadata:Metadata={title:'Website Terms | DM Plaza',description:'Terms for using the DM Plaza website and careers pages.'};
+export const metadata:Metadata={alternates:{canonical:'/terms'},title:'Website Terms | DM Plaza',description:'Terms for using the DM Plaza website and careers pages.'};
 
 export default function Page(){return <div className="careers-shell"><header className="jobs-header"><a href="/" aria-label="DM Plaza home"><img src="/brands/dm-plaza/logo.png" alt="DM Plaza"/></a><nav><a href="/">Home</a><a href="/careers">Careers</a></nav></header><main className="jobs-content"><article className="jobs-privacy"><p className="jobs-eyebrow">DM PLAZA</p><h1>Website terms</h1><p>Last updated October 16, 2026. This website is operated by Dhanmondi Plaza LLC, 167-14 Hillside Ave, Jamaica, NY 11432. Questions can be sent to <a href="mailto:info@dhanmondiplaza.com">info@dhanmondiplaza.com</a>.</p>
 <h2>What this site offers today</h2><p>This is a pre-opening information, account, and careers website. Descriptions of planned businesses, services, spaces, capacity, events, and opening timelines are preliminary and may change. An inquiry does not reserve an event date or guarantee availability, pricing, employment, or a response.</p>

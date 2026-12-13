@@ -14,7 +14,10 @@ const config:NextConfig={
       {key:'X-Frame-Options',value:'DENY'},
       {key:'Content-Security-Policy',value:"object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"},
       {key:'Cache-Control',value:'private, no-store'}
-    ]}))
+    ]})),
+    ...['/account/:path*','/careers/admin/:path*','/careers/preview/:path*','/api/:path*','/careers/api/:path*',
+      ...(process.env.VERCEL_ENV==='preview'||process.env.VERCEL_TARGET_ENV==='staging'?['/:path*']:[])
+    ].map(source=>({source,headers:[{key:'X-Robots-Tag',value:'noindex'}]}))
   ]}
 };
 export default config;

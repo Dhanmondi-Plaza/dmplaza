@@ -59,11 +59,17 @@ const labels={
 
 export const dynamicParams=false;
 export function generateStaticParams(){return ids.map(brand=>({brand}));}
-export async function generateMetadata({params}:{params:Promise<{brand:string}>}):Promise<Metadata>{
-  const {brand}=await params;
+export async function generateMetadata({params,searchParams}:{params:Promise<{brand:string}>;searchParams:Promise<{lang?:string}>}):Promise<Metadata>{
+  const [{brand},{lang}]=await Promise.all([params,searchParams]);
   if(!ids.includes(brand as Brand))return {};
   const site=sites[brand as Brand];
-  return {title:`${site.name} | Coming Soon at DM Plaza`,description:site.copy.en.intro};
+  const locale=languages.includes(lang as Language)?lang as Language:'en';
+  const path=(language:Language)=>language==='en'?'/'+brand:'/'+brand+'?lang='+language;
+  return {
+    title:site.name+' | DM Plaza · '+labels[locale].coming,
+    description:site.copy[locale].intro,
+    alternates:{canonical:path(locale),languages:Object.fromEntries(languages.map(l=>[l,path(l)]))}
+  };
 }
 export default async function Page({params,searchParams}:{params:Promise<{brand:string}>;searchParams:Promise<{lang?:string}>}){
   const [{brand},{lang}]=await Promise.all([params,searchParams]);

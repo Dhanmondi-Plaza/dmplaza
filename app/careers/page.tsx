@@ -1,2 +1,3 @@
 import {CareersList} from '../../features/careers-directory';import {jobs,previewEnabled,databaseReady,intakeReady} from '../../features/careers-server';import {sampleJobs} from '../../features/careers-domain';
+export const metadata={alternates:{canonical:'/careers'},title:'Careers at DM Plaza | Jobs in Jamaica, Queens'};
 export const dynamic='force-dynamic';export default async function Page(){const preview=previewEnabled()&&!databaseReady();try{return <CareersList jobs={preview?sampleJobs:await jobs()} preview={preview} accepting={intakeReady()}/>}catch{return <section className="jobs-card"><h1>Careers at DM Plaza</h1><p>Openings could not be loaded. Please try again shortly.</p><a href="/careers">Try again</a></section>}}
