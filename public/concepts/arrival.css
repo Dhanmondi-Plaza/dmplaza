@@ -121,7 +121,7 @@
  .building-panel figcaption {inset:calc(60px + var(--photo-height) - 30px) 12px auto auto}
 }
 
-.light-toggle {position:absolute;right:16px;top:84px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #f3dbab85;background:#100f0c99;color:#fff1d5;cursor:pointer;font:500 16px/1 Arial,sans-serif}
+.light-toggle {position:absolute;z-index:2;right:16px;top:84px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #f3dbab85;background:#100f0c99;color:#fff1d5;cursor:pointer;font:500 16px/1 Arial,sans-serif}
 .light-toggle[hidden] {display:none}
 @media(max-width:900px) {
  .light-toggle {right:12px;top:76px}
