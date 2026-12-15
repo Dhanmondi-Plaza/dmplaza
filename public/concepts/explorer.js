@@ -132,6 +132,44 @@ if ('IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', schedule);
 }
 
+// Keep the browser in control during a gesture. Settle only a gesture
+// that began at one of the opening scenes, never a link or form focus.
+if (!('onscrollend' in document)) {
+  document.documentElement.classList.add('native-scenes');
+} else {
+  const scenes = [document.querySelector('.plaza-opening'), explorer, document.querySelector('#floor-directory')];
+  const header = document.querySelector('.site-nav');
+  let settledY = scrollY;
+  let gesture = false;
+  window.addEventListener('wheel', e => {
+    gesture = !e.ctrlKey && Math.abs(e.deltaY) > Math.abs(e.deltaX);
+  }, {passive:true});
+  window.addEventListener('touchstart', e => { gesture = e.touches.length === 1; }, {passive:true});
+  window.addEventListener('keydown', e => {
+    gesture = !e.defaultPrevented && ['PageDown','PageUp','ArrowUp','ArrowDown'].includes(e.key) &&
+      !e.target.closest('a,button,select,input,textarea,[contenteditable]');
+  });
+  document.addEventListener('click', () => { gesture = false; }, true);
+  document.addEventListener('scrollend', () => {
+    const delta = scrollY - settledY;
+    settledY = scrollY;
+    const shouldSettle = gesture && motion.matches;
+    gesture = false;
+    if (!shouldSettle || Math.abs(delta) < 32) return;
+    const offsets = scenes.map((scene,i) => scene.getBoundingClientRect().top - (i ? header.offsetHeight : 0));
+    const index = offsets.findIndex(offset => Math.abs(offset + delta) < 16);
+    if (index < 0 || offsets[2] < -16) return;
+    const direction = Math.sign(delta);
+    let target = index + direction;
+    if (!scenes[target]) return;
+    // A long flick can skip a scene. Don't pull visitors back past it.
+    const farther = target + direction;
+    if (Math.abs(offsets[farther]) < Math.abs(offsets[target])) target = farther;
+    if (Math.abs(offsets[target]) > innerHeight || Math.abs(offsets[target]) < 2) return;
+    scenes[target].scrollIntoView({block:'start',behavior:'smooth'});
+  });
+}
+
 function choose(index, focusPanel = false, updateHistory = true) {
   if (index < 0 || index >= panels.length) return;
   pause();

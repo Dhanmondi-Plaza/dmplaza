@@ -2,7 +2,7 @@
 .place-stage {position:relative;isolation:isolate}
 .place-views {position:relative}
 .place-views.is-interactive {overflow:clip}
-.place-views>* {position:relative;margin:0;isolation:isolate;background:#090909;min-height:100svh;display:grid;align-items:end;scroll-margin-top:64px}
+.place-views>* {position:relative;margin:0;isolation:isolate;background:#090909;min-height:min(74svh,820px);display:grid;align-items:end;scroll-margin-top:66px}
 .place-views [hidden] {display:none}
 .place-views.is-interactive .underlay {display:grid;position:absolute;inset:0;z-index:-1;pointer-events:none}
 .place-stage:has(.is-interactive) .place-views {isolation:isolate}
@@ -34,10 +34,7 @@
 .explore-down {display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#f5d798;text-decoration:underline;text-underline-offset:5px}
 .plaza-opening .building-panel .place-intro.container {padding-bottom:clamp(48px,9vh,108px)}
 #floor-directory dd a span {display:none}
-#partners,#buildout,#careers,#location,#notify,#floor-directory,#vision {background:#090909;border-color:#34302c}
-#partners .partner-intro,#buildout .bts-inner {display:block;max-width:1000px;margin-inline:auto}
-#partners p,#buildout p,#careers .careers-intro p {max-width:58ch}
-#careers .careers-intro {margin-bottom:24px}
+#notify,#floor-directory,#vision {background:#090909;border-color:#34302c}
 @media(max-width:700px){
  .place-intro.container,.place-panel .concept-copy {padding:155px 22px 92px}
  .place-intro h1 {font-size:clamp(54px,14vw,88px)}
@@ -58,7 +55,6 @@ html,body {overflow-x:clip}
 }
 @media(min-width:701px){
  .building-panel .place-intro h1 {font-size:clamp(48px,6.6vw,136px)}
- .building-panel .place-intro div:last-child p:last-child {max-width:none}
  #floor-directory {padding-block:clamp(44px,7vw,110px)}
  #floor-directory .floor-directory-inner {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}
  #floor-directory dl>div {padding:12px 0}
@@ -75,15 +71,95 @@ html,body {overflow-x:clip}
 .building-panel>img {height:197%;top:-58%;bottom:auto;object-position:50% 55%;transform-origin:50% 55%}
 .building-panel .place-intro.container {padding-bottom:clamp(120px,15vh,160px)}
 .building-panel .place-intro h1 {max-width:11ch}
-.building-panel .place-intro div:last-child {max-width:44ch;border:0;padding:0}
+.building-panel .place-intro div:nth-child(2) {max-width:44ch;border:0;padding:0}
 .building-panel .place-intro p {font-size:clamp(16px,1.25vw,20px)}
 .place-views>.building-panel::before {background:linear-gradient(90deg,#070707e8,transparent 72%),linear-gradient(0deg,#090909 0%,#0909098a 30%,transparent 72%)}
 @media(max-width:900px){
- .place-views>.building-panel::before {background:linear-gradient(0deg,#090909 4%,#090909e8 30%,#09090980 60%,transparent 85%)}
+ .place-views>.building-panel::before {background:linear-gradient(0deg,#090909 4%,#090909e8 30%,#09090998 65%,transparent 90%)}
  .building-panel .place-intro.container {padding:140px 22px 108px}
  .building-panel .place-intro h1 {max-width:none;font-size:clamp(40px,10.5vw,70px)}
 }
 .floor-intro p,.origin-copy p {font:300 17px/1.75 Outfit,sans-serif;color:var(--mid);margin-top:16px}
 .floor-intro p {max-width:42ch}
 .origin-copy p:first-child {margin-top:0}
-.bengali-name,.origin-copy .signature {font:500 clamp(25px,2.2vw,34px)/1.3 'Cormorant Garamond',serif;color:var(--cream);margin-top:22px}
+
+/* A glimpse of the next scene, with room to grow for translated text. */
+.plaza-opening .building-panel {min-height:min(81svh,920px)}
+.plaza-opening .building-panel .place-intro.container {padding-block:124px clamp(26px,5svh,60px)}
+.building-panel .place-intro p+p {margin-top:12px}
+.building-panel .place-intro p:last-child {color:#f1d598;font-size:15px}
+.place-panel .concept-copy {padding-block:110px clamp(96px,12svh,130px)}
+#businesses,#floor-directory,#location,#urgent-care-status,#opportunities>a,#vision {scroll-margin-top:66px}
+@media(prefers-reduced-motion:no-preference) and (min-height:600px) {
+ html.native-scenes {scroll-snap-type:y proximity}
+ .plaza-opening,#businesses,#floor-directory {scroll-snap-align:start;scroll-snap-stop:always}
+}
+#vision,#location {border-block-start:1px solid #34302c;padding-block:clamp(40px,6vw,84px)}
+#vision .dhanmondi-inner {grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,68px)}
+.origin-copy p,.floor-intro p {color:#c2b8a6;font-size:16px;line-height:1.68}
+#opportunities {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);padding-bottom:clamp(40px,6vw,80px)}
+#opportunities a {display:grid;grid-template-columns:1fr auto;align-content:start;gap:18px 8px;color:var(--cream);text-decoration:none}
+#opportunities img {grid-column:1/-1;display:block;width:100%;height:auto;aspect-ratio:1.65;object-fit:cover}
+#opportunities h2 {font-size:clamp(26px,2.55vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0}
+#opportunities p,#location p {color:#c2b8a6;line-height:1.55;font-size:16px;margin-top:8px;font-weight:400}
+#opportunities span {font:400 24px/1.25 Arial,sans-serif;color:#edc579}
+#opportunities a:hover h2 {color:#edc579}
+#opportunities a:focus-visible,#location a:focus-visible {outline:2px solid #edc579;outline-offset:4px}
+#location {background:#121210}
+.visit-layout {display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,68px)}
+#location .visit-layout>div:first-child p,#opportunities p {text-wrap:balance}
+#location h2 {font-size:clamp(34px,4.1vw,48px);letter-spacing:-.025em}
+#location .directions {display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#dfb564;color:#14120f;padding:12px 18px;font-weight:500;min-height:48px;margin-top:22px;text-decoration:none;text-align:center}
+#location .directions:hover {background:#f3ce85}
+.visit-details>div,.visit-details>section {padding:16px 0;border-top:1px solid #39352e}
+.visit-details>div:first-child {padding-top:0;border:none}
+.visit-details>section {padding-bottom:0}
+#location h3 {font:500 13px/1.4 Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e0bc7d;margin:0}
+#location .train {display:inline-grid;place-items:center;border-radius:50%;height:26px;width:26px;background:#ff763a;color:#15120e;font-weight:600;margin-right:6px}
+.bus-links {display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bus-links a {display:grid;place-items:center;min-width:48px;min-height:44px;padding:0 10px;color:var(--cream);border:1px solid #726246;text-decoration:none}
+.bus-links a:hover {border-color:#edc579}
+@media(max-width:800px){
+ #vision .dhanmondi-inner,.visit-layout {grid-template-columns:1fr;gap:20px}
+ #opportunities {grid-template-columns:1fr;gap:0}
+ #opportunities a {grid-template-columns:clamp(76px,22vw,145px) 1fr auto;align-items:center;padding:16px 0;border-top:1px solid #39352e;gap:clamp(12px,3vw,24px)}
+ #opportunities img {grid-column:auto;aspect-ratio:1;max-height:104px}
+ #opportunities p {font-size:15px;line-height:1.4;margin-top:5px}
+ #opportunities h2 {font-size:clamp(23px,5.6vw,30px)}
+ #opportunities span {font-size:20px}
+ #opportunities {padding-bottom:20px}
+ #location .directions {margin-block:18px 8px}
+ .visit-details>div:first-child {padding-top:16px;border-top:1px solid #39352e}
+ .visit-details>div {display:grid;grid-template-columns:29% 1fr;gap:12px;align-items:center}
+ #location .visit-details>div p,.visit-details .bus-links {margin:0}
+ #location h3 {font-size:12px;letter-spacing:.07em}
+ .bus-links {gap:6px}
+ .bus-links a {min-width:44px;padding:0 6px}
+ #notify {padding-block:42px}
+ .nform-field :is(input,textarea,select) {font-size:16px}
+}
+@media(max-width:700px){
+ .plaza-opening .building-panel {min-height:min(81svh,1040px)}
+ .place-stage .place-views>* {min-height:min(74svh,960px)}
+ .plaza-opening .building-panel .place-intro.container {padding-block:122px 26px}
+ .building-panel .place-intro h1 {font-size:clamp(37px,10.5vw,54px)}
+ .place-panel .concept-copy {padding-block:126px 90px}
+ .place-panel .biz-site-link {display:inline-flex;align-items:center;min-height:44px}
+ .place-choices {gap:2px;padding:6px}
+ .place-choices a {padding:3px}
+ .place-choices img {height:34px}
+ .floor-directory dd {column-gap:14px}
+ .floor-directory dl>div {padding-block:6px}
+ #vision .section-eyebrow {margin-bottom:14px}
+ .place-views>*,#businesses,#floor-directory,#location,#urgent-care-status,#opportunities>a,#vision {scroll-margin-top:60px}
+ #location .directions {width:100%}
+ #location .visit-details>div {padding-block:14px}
+}
+@media(max-width:374px){
+ .container {padding-inline:18px}
+ .plaza-opening .building-panel .place-intro.container {padding-top:154px}
+ .place-panel .concept-copy {padding-top:144px}
+ .visit-details>div {grid-template-columns:1fr;gap:8px}
+ #opportunities a {grid-template-columns:64px 1fr auto;gap:10px}
+ .place-choices {padding-inline:3px}
+}

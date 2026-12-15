@@ -12,3 +12,7 @@ The shared catalog covers the existing homepage and gallery, but has no partner 
 The catalog does not include a shared Next.js variant of the static header or a loading transition. The subpage header reuses the homepage type, mark, destinations, responsive breakpoints and language preference. The root layout mounts it across local subpages. Navigation progress and the delayed logo use CSS and browser events. Reduced motion skips transition animations.
 
 The building remains independent above the five-brand stage. Playback runs at eight-second intervals with the original 780 ms reveal. It stops for direct selections, page visibility changes and reduced motion. Preview paths are /, /#businesses, /partners and /careers on the existing local preview. Source is 2ae7bf2 plus this internal revision. No new dependencies or baseline approvals.
+
+## Mobile and Visit review
+
+The catalog has the current gallery and homepage, but no compact three-link or pre-opening location section. Reuse the existing partners, buildout and careers destinations, floor-directory typography, event concept, plaza facade and wok assets. Internal DM Plaza reuse only. The revision follows 33ca27c. It adds no dependencies. A vertical gesture starting at the opening, gallery or directory settles after scrolling ends. Native proximity snapping is the fallback. Reduced motion uses ordinary scrolling. Local review at http://127.0.0.1:4199/#location and /#opportunities. Owner review pending.
