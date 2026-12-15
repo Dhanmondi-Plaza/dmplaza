@@ -65,7 +65,7 @@ function readFilters(){
     sort:['priority','title','pay'].includes(sort)?sort:'priority',
   };
 }
-function jobUrl(job:Job,preview:boolean){return '/careers/'+encodeURIComponent(job.slug)+(preview?'?preview=1':'')}
+function jobUrl(job:Job,preview:boolean){return (preview?'https://www.dhanmondiplaza.com':'')+'/careers/'+encodeURIComponent(job.slug)}
 
 export function CareersList({jobs,preview,accepting}:{jobs:Job[];preview:boolean;accepting:boolean}){
   const [filters,setFilters]=useState<Filters>(defaults);
@@ -139,12 +139,12 @@ export function CareersList({jobs,preview,accepting}:{jobs:Job[];preview:boolean
       <p className="directory-kicker">Careers at DM Plaza</p>
       <h1 id="careers-title">Build something <em>with us.</em></h1>
       <p className="directory-intro">Join the team bringing food, culture, community, and hospitality together in Jamaica, Queens.</p>
-      <p className="directory-count"><strong>{activeJobs.length}</strong> open {activeJobs.length===1?'position':'positions'} across <strong>{hiringBrands}</strong> {hiringBrands===1?'brand':'brands'}</p>
+      <p className="directory-count"><strong>{activeJobs.length}</strong> {preview?'featured':'open'} {activeJobs.length===1?'position':'positions'} across <strong>{hiringBrands}</strong> {hiringBrands===1?'brand':'brands'}</p>
     </section>
-    {preview&&<p className="jobs-notice">Local preview · Approved JD drafts. Applications are not being collected yet.</p>}
+    {preview&&<p className="jobs-notice">See the complete list and apply on the <a href="https://www.dhanmondiplaza.com/careers" style={{color:"inherit",textDecoration:"underline"}}>live careers page ↗</a>.</p>}
     {featured.length>0&&<section className="directory-featured" aria-labelledby="featured-title">
       <div className="directory-heading"><div><p className="directory-kicker">Where we’re hiring now</p><h2 id="featured-title">Featured Opportunities</h2></div></div>
-      <div className="featured-grid">{featured.map(job=><a key={job.id} className={'featured-card brand-'+brandClass(job.brand)} href={jobUrl(job,preview)} aria-label={'View position: '+job.title+' at '+displayBrand(job.brand)}>
+      <div className="featured-grid">{featured.map(job=><a key={job.id} className={'featured-card brand-'+brandClass(job.brand)} href={jobUrl(job,preview)}>
         <span className="featured-brand">{displayBrand(job.brand)}</span>
         <h3>{job.title}</h3>
         <span className="featured-detail">{job.employment_type} <span aria-hidden="true">·</span> {job.location}</span>
@@ -166,7 +166,7 @@ export function CareersList({jobs,preview,accepting}:{jobs:Job[];preview:boolean
           <label>Sort by<select value={filters.sort} onChange={event=>update('sort',event.target.value)}><option value="priority">Hiring Priority</option><option value="title">Job Title A–Z</option><option value="pay" disabled={!canSortPay}>Compensation: high to low{canSortPay?'':' (mixed pay types)'}</option></select></label>
         </div>
         <div className="results-toolbar"><p aria-live="polite" aria-atomic="true"><strong>{results.length}</strong> matching {results.length===1?'position':'positions'}</p>{hasFilters&&<button type="button" className="directory-reset" onClick={()=>setFilters(defaults)}>Reset Filters</button>}</div>
-        {results.length>0?<div className="job-rows">{results.map(job=><a className={'job-row brand-'+brandClass(job.brand)} key={job.id} href={jobUrl(job,preview)} aria-label={'View position: '+job.title+' at '+displayBrand(job.brand)}>
+        {results.length>0?<div className="job-rows">{results.map(job=><a className={'job-row brand-'+brandClass(job.brand)} key={job.id} href={jobUrl(job,preview)}>
           <span className="job-row-title"><span className="job-row-mobile-brand">{displayBrand(job.brand)}</span><strong>{job.title}</strong><small>{job.location}</small></span>
           <span className="job-row-team"><strong>{displayBrand(job.brand)}</strong><small>{department(job)}</small></span>
           <span className="job-row-type">{job.employment_type}</span>

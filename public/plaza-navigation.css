@@ -1,0 +1,44 @@
+.site-nav { padding: 9px clamp(20px, 4vw, 76px); min-height: 66px; background: #111310f2; }
+.site-nav .arrival-brand {
+  display: inline-flex; flex-direction: row; align-items: center; gap: 9px;
+  color: #faf6e8; letter-spacing: -.045em; text-transform: none;
+  font: 600 32px/1 'Cormorant Garamond', Georgia, serif;
+}
+.arrival-mark { width: 32px; height: 33px; position: relative; overflow: hidden; }
+.site-nav .arrival-mark img { position: absolute; width: 63px; height: auto; max-width: none !important; left: -15px; top: 0; }
+.arrival-brand b { font-weight: 600; }
+.arrival-over-image .site-nav { background: linear-gradient(#080c0cf5, #080c0ca8); }
+.site-nav .nav-links a { color: #eee9db; }
+.site-nav .nav-cta { border-radius: 0; }
+@media(max-width:760px){.site-nav{padding:7px 20px;min-height:60px}.site-nav .arrival-brand{font-size:28px}}
+@keyframes plaza-rise {from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes plaza-progress {from{transform:scaleX(.04)}to{transform:scaleX(.94)}}
+@media(prefers-reduced-motion:no-preference){
+ .plaza-body>main,.plaza-body>.careers-shell,#main-content {animation:plaza-rise .4s cubic-bezier(.16,.74,.25,1)}
+ html.plaza-pending body::after {content:"";position:fixed;inset:0;z-index:49;pointer-events:none;background:#10110f url('/bio/dm-plaza/logo.png') center/144px auto no-repeat;animation:plaza-cover .25s .18s both}
+ @keyframes plaza-cover {from{opacity:0}to{opacity:1}}
+ html.plaza-pending .site-nav::after,.plaza-loading::after {content:"";position:absolute;inset:auto 0 0;height:3px;background:#edc579;transform-origin:left;animation:plaza-progress 1.8s ease-out both}
+}
+.plaza-loading {position:relative;display:grid;min-height:65vh;place-items:center;background:#111310;color:#edc579;font:500 36px Georgia,serif}
+.plaza-body {background:#10110f;padding-top:66px}
+html:has(.plaza-body){scroll-padding-top:76px}
+.plaza-nav,.plaza-nav * {box-sizing:border-box}
+.site-nav.plaza-nav {position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;background:#111310f2;backdrop-filter:blur(16px);border-bottom:1px solid #c9a05012;color:#f0ead8;font:400 14px Outfit,'DM Sans',sans-serif;gap:12px}
+.plaza-nav a,.plaza-nav button,.plaza-nav .nav-right,.plaza-nav .nav-links {display:flex;align-items:center;gap:8px;color:inherit}
+.plaza-nav a,.plaza-nav button {min-height:44px;justify-content:center}
+.plaza-nav .nav-links {gap:clamp(8px,1vw,20px)}
+.plaza-nav .nav-links a {padding:0 4px;letter-spacing:.04em;text-transform:uppercase}
+.plaza-nav .nav-links a:is(:hover,[aria-current]) {color:#edc579}
+.plaza-nav .nav-cta {background:#c9a050;color:#090909;padding:9px 16px;text-transform:uppercase;letter-spacing:.06em;font-size:13px;font-weight:500}
+.plaza-nav .nav-ig,.plaza-nav .plaza-toggle {border:1px solid #c9a05038;min-width:44px}
+.plaza-nav .plaza-toggle {display:none;background:none;padding:0 12px;font-size:15px}
+.plaza-nav .desktop-language {min-height:44px;width:120px;padding:0 10px;background:#141310;border:1px solid #7b653f;border-radius:4px;color:#f0ead8;font:500 12px Outfit,Arial,sans-serif}
+#plaza-links {display:contents}
+@media(max-width:1279px){.plaza-nav .nav-ig,.plaza-nav .nav-cta {display:none}}
+@media(max-width:959px){
+ .plaza-nav .plaza-toggle {display:flex}
+ #plaza-links {display:none}
+ #plaza-links[data-open=true] {display:grid;position:absolute;inset:100% 0 auto;background:#111310;padding:20px;max-height:calc(100dvh - 66px);overflow:auto;justify-items:center;gap:18px}
+ .plaza-nav .nav-links {flex-direction:column}
+}
+@media(max-width:760px){.plaza-body {padding-top:60px}}

@@ -24,10 +24,11 @@ const opportunities = [
 export default function Partners() {
   return <main className="partnership">
     <div className="partner-wrap">
-      <nav aria-label="Plaza"><a href="/#partners">← DM Plaza</a><a href="#contact">Get in touch ↓</a></nav>
+
       <h1>Partner with<br/><em>the ecosystem.</em></h1>
       <p>We’re looking for food and beverage brands, specialty retailers, event vendors, artists and community groups to help shape DM Plaza on Hillside Avenue.</p>
       <p>If you’re building something in Queens, we’d like to hear what a lasting partnership could look like.</p>
+      <a href="#contact">Get in touch ↓</a>
       <section>
         <h2>Who we work with</h2>
         <ul>{partners.map(name => <li key={name}>{name}</li>)}</ul>

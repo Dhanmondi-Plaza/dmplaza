@@ -1,16 +1,7 @@
-const explorer = document.querySelector('.place-explorer');
+const explorer = document.querySelector('.place-stage');
 const views = explorer.querySelector('.place-views');
 const controls = [...explorer.querySelectorAll('.place-choices a')];
 const panels = [...views.children];
-const sceneLabel = document.createElement('span');
-sceneLabel.className = 'scene-label';
-sceneLabel.setAttribute('aria-hidden','true');
-controls[0].before(sceneLabel);
-function labelScene(index) {
-  const place = controls[index].querySelector('img').alt;
-  const floor = panels[index].querySelector('.concept-floor')?.textContent;
-  sceneLabel.textContent = floor ? place + ' · ' + floor : place;
-}
 let railMotion;
 function moveSelection(previousIndex, index) {
   railMotion?.cancel();
@@ -29,7 +20,6 @@ for (const link of controls) {
   marker.setAttribute('aria-hidden','true');
   link.append(marker);
 }
-document.addEventListener('site-language-change', () => labelScene(Math.max(0,current)));
 const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 611px)');
 let current = -1;
 let reveal;
@@ -78,14 +68,7 @@ function show(index, animate = true) {
     previous.hidden = false;
     previous.classList.add('underlay');
     const direction = Math.sign(index - current);
-    const enteringCellar = current === 0 && index === 1;
-    const timing = {duration:enteringCellar ? 1020 : 780, easing:'cubic-bezier(.4,0,.25,1)', fill:'both'};
-    if (enteringCellar) {
-      copyTransitions.push(previous.querySelector('img').animate([
-        {transform:'scale(1)'},
-        {transform:'scale(1.075)'}
-      ], timing));
-    }
+    const timing = {duration:780, easing:'cubic-bezier(.4,0,.25,1)', fill:'both'};
     // Hand off the typography before the photographs finish crossing.
     const copySelector = '.place-intro, .concept-copy, figcaption';
     for (const element of previous.querySelectorAll(copySelector)) {
@@ -94,17 +77,11 @@ function show(index, animate = true) {
     for (const element of panels[index].querySelectorAll(copySelector)) {
       copyTransitions.push(element.animate([{opacity:0}, {opacity:0, offset:.40}, {opacity:1}], timing));
     }
-    departure = previous.animate(enteringCellar ? [
-      {opacity:1}, {opacity:.94,offset:.38}, {opacity:0}
-    ] : [
+    departure = previous.animate([
       {transform:'translateX(0)', opacity:1},
       {transform:`translateX(${-3 * direction}%)`, opacity:0}
     ], timing);
-    reveal = panels[index].animate(enteringCellar ? [
-      {transform:'translateY(2%)',opacity:0},
-      {transform:'translateY(1%)',opacity:.16,offset:.26},
-      {transform:'translateY(0)',opacity:1}
-    ] : [
+    reveal = panels[index].animate([
       {transform:`translateX(${5 * direction}%)`, opacity:0},
       {transform:'translateX(0)', opacity:1}
     ], timing);
@@ -112,28 +89,70 @@ function show(index, animate = true) {
   }
   moveSelection(current, index);
   current = index;
-  labelScene(index);
+
+}
+
+// Rotate only the visible brand gallery. Never move the document or its history.
+const toggle = explorer.querySelector('.rotation');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let playing = !reduced.matches;
+let visible = false;
+let timer;
+function schedule() {
+  clearTimeout(timer);
+  toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+  toggle.title = toggle.getAttribute('aria-label');
+  toggle.textContent = playing ? 'Ⅱ' : '▶';
+  if (!playing || !visible || document.hidden) return;
+  timer = setTimeout(() => {
+    show((current + 1) % panels.length);
+    schedule();
+  }, 8000);
+}
+function pause() {
+  playing = false;
+  schedule();
+}
+if ('IntersectionObserver' in window) {
+  toggle.hidden = false;
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .5;
+    schedule();
+  }, {threshold:[0,.5]}).observe(views);
+  toggle.addEventListener('click', () => {
+    playing = !playing;
+    schedule();
+  });
+  explorer.addEventListener('focusin', event => { if (event.target !== toggle) pause(); });
+  explorer.querySelector('.place-choices').addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') clearTimeout(timer);
+  });
+  explorer.querySelector('.place-choices').addEventListener('pointerleave', schedule);
+  reduced.addEventListener('change', pause);
+  document.addEventListener('visibilitychange', schedule);
 }
 
 function choose(index, focusPanel = false, updateHistory = true) {
   if (index < 0 || index >= panels.length) return;
-  if (focusPanel) views.scrollIntoView({block:'start'});
+  pause();
+  if (focusPanel) explorer.scrollIntoView({block:'start'});
   show(index);
   if (updateHistory && location.hash !== controls[index].hash) history.pushState(null,'',controls[index].hash);
   if (focusPanel) panels[index].focus({preventScroll:true});
 }
 function restore() {
   const i = controls.findIndex(a=>a.hash===location.hash);
-  if (i>=0) choose(i,false,false);
+  if (i>=0) {
+    pause();
+    show(i,false);
+    explorer.scrollIntoView({block:'start',behavior:'instant'});
+  }
   else if (!location.hash) show(0,false);
 }
 
 show(0,false);
 views.classList.add('is-interactive');
 restore();
-// Warm the first restaurant photograph after the opening artwork has loaded.
-if (document.readyState === 'complete') loadSceneImage(panels[1]);
-else window.addEventListener('load', () => loadSceneImage(panels[1]), {once:true});
 motion.addEventListener('change',finishReveal);
 // One panel per horizontal trackpad gesture. Vertical scrolling stays native.
 let horizontal = 0, lastWheel = -Infinity, switched = false;
@@ -163,6 +182,7 @@ document.querySelectorAll('.place-choices a, #floor-directory a').forEach(link=>
   });
 });
 explorer.querySelector('.place-choices').addEventListener('keydown',event=>{
+  if(event.target === toggle) return;
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
   event.preventDefault();
   const index = event.key==='Home'?0:event.key==='End'?panels.length-1:Math.max(0,Math.min(panels.length-1,current+(event.key==='ArrowRight'?1:-1)));

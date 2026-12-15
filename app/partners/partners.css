@@ -1,6 +1,6 @@
 .partnership {background:#1c1b19;color:#f4eddb;min-height:100vh;font:400 16px/1.75 var(--font-body),sans-serif}
-.partner-wrap {width:min(90%,1160px);margin:auto;padding-bottom:80px}
-.partnership nav,.partner-mail {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px}
+.partner-wrap {width:min(90%,1160px);margin:auto;padding:20px 0 80px}
+.partner-mail {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px}
 .partnership a {color:#edc579;padding-block:10px}
 .partnership a:hover {text-decoration:underline}
 .partnership h1,.partnership span {font:500 clamp(48px,6vw,78px)/1.03 var(--font-heading),serif;margin:32px 0 22px}

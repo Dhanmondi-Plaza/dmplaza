@@ -73,7 +73,6 @@ export default function Account({url,keyValue}:{url:string;keyValue:string}){
   }
 
   return <main className="account-page"><div className="account-wrap">
-    <header className="account-header"><a href="/" aria-label="DM Plaza home"><img src="/brands/dm-plaza/logo.png" alt="DM Plaza"/></a></header>
     <section className="account-card" aria-labelledby="account-title">
       <h1 id="account-title">Your account</h1>
       {loading?<p role="status">Loading your account…</p>:!client?<p role="alert">Accounts are temporarily unavailable. Please try again later.</p>:user?<>
