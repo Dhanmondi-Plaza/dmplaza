@@ -162,3 +162,15 @@
 #location .walk-stops strong {color:#fff6df;font-weight:500}
 #location .walk-stops p:nth-child(3) {margin-top:12px}
 #location .walk-stops .bus-links {margin-top:14px}
+
+/* Keep the logo and its introduction on one centerline, clear of the facade. */
+.plaza-opening .place-intro {text-align:center}
+.plaza-opening .building-panel .place-intro > div {width:100%;max-width:min(36vw,455px)}
+.plaza-opening #street-title.hero-wordmark {margin-inline:auto}
+.plaza-opening .place-intro p {margin-inline:auto;text-wrap:balance}
+@media(max-width:900px) {
+ .plaza-opening .building-panel .place-intro > div {max-width:46ch;margin-inline:auto}
+}
+@media(min-width:901px) {
+ .plaza-opening .building-panel .place-intro.container {width:calc(min(36vw,455px) + 14vw);margin-inline:0;box-sizing:border-box}
+}
