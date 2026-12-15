@@ -10,7 +10,7 @@ async function get(path, hidden=false) {
 }
 assert.ok((await get('/robots.txt')).includes('Sitemap: '+origin+'/sitemap.xml'));
 const urls = [...(await get('/sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-assert.equal(new Set(urls).size, 9);
+assert.equal(new Set(urls).size, 10);
 for (const url of urls) {
   assert.equal(new URL(url).origin, origin);
   const path = new URL(url).pathname;

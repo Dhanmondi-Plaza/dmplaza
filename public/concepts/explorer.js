@@ -36,7 +36,6 @@ let reveal;
 let departure;
 let copyTransitions = [];
 let underlay;
-let frame;
 
 function finishReveal() {
   copyTransitions.forEach(animation => animation.cancel());
@@ -116,49 +115,43 @@ function show(index, animate = true) {
   labelScene(index);
 }
 
-function travel() {
-  return explorer.offsetHeight - explorer.querySelector('.place-stage').offsetHeight;
-}
 function choose(index, focusPanel = false, updateHistory = true) {
   if (index < 0 || index >= panels.length) return;
-  if (explorer.classList.contains('scrolling')) {
-    const top = scrollY + explorer.getBoundingClientRect().top;
-    window.scrollTo({top:top + travel()*index/(panels.length-1),behavior:'instant'});
-  } else if (focusPanel) views.scrollIntoView({block:'start'});
+  if (focusPanel) views.scrollIntoView({block:'start'});
   show(index);
   if (updateHistory && location.hash !== controls[index].hash) history.pushState(null,'',controls[index].hash);
   if (focusPanel) panels[index].focus({preventScroll:true});
-}
-function syncScroll() {
-  frame = 0;
-  if (!explorer.classList.contains('scrolling')) return;
-  const delta = -explorer.getBoundingClientRect().top;
-  const distance = travel();
-  if (distance <= 0) return;
-  const index = Math.max(0, Math.min(panels.length - 1, Math.round(delta / distance * (panels.length - 1))));
-  show(index);
-  if (delta >= 0 && delta <= distance && controls.some(link => link.hash === location.hash) && location.hash !== controls[index].hash) {
-    history.replaceState(history.state, '', controls[index].hash);
-  }
-}
-function configure() {
-  finishReveal();
-  explorer.classList.toggle('scrolling',motion.matches);
 }
 function restore() {
   const i = controls.findIndex(a=>a.hash===location.hash);
   if (i>=0) choose(i,false,false);
   else if (!location.hash) show(0,false);
 }
-configure();
+
 show(0,false);
 views.classList.add('is-interactive');
 restore();
 // Warm the first restaurant photograph after the opening artwork has loaded.
 if (document.readyState === 'complete') loadSceneImage(panels[1]);
 else window.addEventListener('load', () => loadSceneImage(panels[1]), {once:true});
-window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(syncScroll);},{passive:true});
-motion.addEventListener('change',configure);
+motion.addEventListener('change',finishReveal);
+// One panel per horizontal trackpad gesture. Vertical scrolling stays native.
+let horizontal = 0, lastWheel = -Infinity, switched = false;
+views.addEventListener('wheel', event => {
+  if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+  if (event.cancelable) event.preventDefault();
+  if (event.timeStamp - lastWheel > 180) {
+    horizontal = 0;
+    switched = false;
+  }
+  lastWheel = event.timeStamp;
+  if (switched) return;
+  horizontal += event.deltaX * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? views.clientWidth : 1);
+  if (Math.abs(horizontal) >= 42) {
+    switched = true;
+    choose(current + Math.sign(horizontal));
+  }
+}, {passive:false});
 window.addEventListener('hashchange',restore);
 document.querySelectorAll('.place-choices a, #floor-directory a').forEach(link=>{
   link.addEventListener('click',event=>{

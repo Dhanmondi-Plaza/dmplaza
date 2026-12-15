@@ -403,48 +403,6 @@
   .careers-intro{max-width:540px;margin-bottom:64px}
   .careers-intro p{font-size:15px;font-weight:300;line-height:1.75;color:var(--mid);margin-top:14px}
 
-  .job-list{display:flex;flex-direction:column;gap:2px}
-
-  .job-card{color:var(--gold);text-decoration:none;background:var(--dark2);border:1px solid var(--border-light);overflow:hidden;transition:border-color .2s}
-  .job-card:hover .job-title,.job-card:focus-visible .job-title{text-decoration:underline;text-underline-offset:4px}
-  .job-card:hover{border-color:var(--border)}
-
-  .job-header{display:flex;align-items:center;justify-content:space-between;padding:28px 32px;cursor:pointer;gap:20px}
-  .job-header::-webkit-details-marker{display:none}
-
-  .job-meta{flex:1}
-  .job-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--cream);letter-spacing:-.01em;margin-bottom:8px}
-  .job-tags{display:flex;gap:8px;flex-wrap:wrap}
-  .jtag{font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border);color:var(--mid);padding:3px 10px;border-radius:2px}
-  .jtag.gold{border-color:rgba(201,160,80,0.4);color:var(--gold)}
-
-  .job-toggle{width:32px;height:32px;border:1px solid var(--border);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,border-color .2s}
-  .job-toggle svg{transition:transform .3s;color:var(--gold)}
-  details[open] .job-toggle{background:var(--gold-pale);border-color:rgba(201,160,80,.4)}
-  details[open] .job-toggle svg{transform:rotate(45deg)}
-
-  .job-body{padding:0 32px 32px}
-  .job-divider{height:1px;background:var(--border-light);margin-bottom:28px}
-
-  .job-section{margin-bottom:24px}
-  .job-section-label{font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;opacity:.8}
-  .job-section p{font-size:15px;font-weight:300;line-height:1.75;color:var(--mid)}
-
-  .job-list-items{list-style:none;display:flex;flex-direction:column;gap:6px}
-  .job-list-items li{font-size:15px;font-weight:300;color:var(--mid);line-height:1.6;display:flex;gap:10px}
-  .job-list-items li::before{content:'—';color:var(--gold);opacity:.6;flex-shrink:0}
-
-  .job-apply{margin-top:28px;padding-top:24px;border-top:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  .job-apply-note{font-size:13px;font-weight:300;color:var(--mid);line-height:1.6;flex:1}
-  .job-apply-note strong{color:var(--cream);font-weight:400}
-  .job-apply-btn{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:12px 24px;border-radius:2px;text-decoration:none;white-space:nowrap;transition:opacity .2s}
-  .job-apply-btn:hover{opacity:.85}
-  .job-apply-btn::after{content:'→'}
-
-  .careers-note{margin-top:48px;padding:24px 32px;border:1px solid var(--border-light);background:var(--dark2)}
-  .careers-note p{font-size:13px;font-weight:300;color:var(--mid);line-height:1.75}
-  .careers-note a{color:var(--gold);text-decoration:none}
-
   @media(max-width:768px){
     .site-nav{padding:16px 24px}
     .nav-links{display:none}
@@ -554,7 +512,6 @@
 
   /* ── BUTTON AUTO-SIZING (never full-width unless in a 1-col stack) ── */
   .btn-gold, .btn-outline { display:inline-flex; width:auto; }
-  .job-apply-btn { display:inline-flex; width:auto; }
   .bts-ig-cta { display:inline-flex; width:auto; }
   .mobile-nav-cta { display:inline-block; width:auto; }
 
@@ -676,15 +633,12 @@
     .hero-actions { flex-direction: column; align-items: center; }
 
     /* job apply stacks vertically */
-    .job-apply { flex-direction: column; align-items: flex-start; gap: 16px; }
-    .job-apply-btn { align-self: flex-start; }
 
     /* partner cta stacks and centers */
     .partner-cta { flex-direction: column; align-items: center; gap: 12px; }
     .partner-cta .bts-ig-cta { width: 100%; max-width: 320px; justify-content: center; margin-top: 0; }
 
     /* careers note wraps properly */
-    .careers-note { padding: 20px; }
 
     /* notify form full width on mobile */
     .nform { max-width: 100%; }
@@ -1181,12 +1135,26 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   const requested = new URLSearchParams(location.search).get('lang');
   let language = allowed.includes(requested) ? requested : (allowed.includes(saved) ? saved : 'en');
   const normalize = s => String(s).replace(/\s+/g,' ').trim();
+  const originTitles = {
+    bn: ['ঢাকার একটি পাড়া।', 'কুইন্সে নতুন রূপে।'],
+    es: ['Un barrio de Daca.', 'Reinventado en Queens.'],
+    hi: ['ढाका का एक मोहल्ला।', 'क्वींस में नए रूप में।'],
+    'zh-CN': ['达卡的一个街区，', '在皇后区焕发新生。']
+  };
   const dictionaries = window.SITE_TRANSLATIONS;
   window.siteT = s => language === 'en' ? s : (dictionaries[language]?.[normalize(s)] ?? s);
   const originals = new WeakMap();
   const attributes = new WeakMap();
   function apply() {
     document.documentElement.lang = language;
+    const localizedTitle = originTitles[language];
+    document.querySelector('#vision h2').hidden = !!localizedTitle;
+    const translatedTitle = document.querySelector('#vision .translated-title');
+    translatedTitle.hidden = !localizedTitle;
+    if (localizedTitle) {
+      translatedTitle.querySelector('span').textContent = localizedTitle[0];
+      translatedTitle.querySelector('em').textContent = localizedTitle[1];
+    }
     const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
@@ -1256,6 +1224,25 @@ Object.assign(window.SITE_TRANSLATIONS["hi"] ||= {}, {"A quick stop on Hillside 
 Object.assign(window.SITE_TRANSLATIONS["es"] ||= {}, {"A quick stop on Hillside could turn into a whole night out. Pick up fresh groceries and a milk tea, bring friends together over Indo-Chinese plates, or head upstairs for entertainment and celebrations worth dressing up for. It’s all coming together under one roof in Jamaica, Queens.": "Una parada rápida en Hillside podría convertirse en toda una noche fuera. Llévate productos frescos y un té con leche, comparte platos indochinos con amigos o sube a disfrutar de espectáculos y celebraciones para las que vale la pena arreglarse. Todo está tomando forma bajo un mismo techo en Jamaica, Queens.", "A bold new table is taking shape. Follow the sizzle downstairs. At Desi Dragon, we’re building a halal Indo-Chinese kitchen with Bangladeshi roots, where the scent of garlic and chili hits first and the best bites get passed around the table.": "Abajo está tomando forma una nueva mesa llena de sabor. Sigue el chisporroteo hasta Desi Dragon, donde estamos preparando una cocina halal indochina de raíces bangladesíes. Lo primero que te llegará será el aroma del ajo y el chile, y los mejores bocados se compartirán en la mesa."});
 Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillside could turn into a whole night out. Pick up fresh groceries and a milk tea, bring friends together over Indo-Chinese plates, or head upstairs for entertainment and celebrations worth dressing up for. It’s all coming together under one roof in Jamaica, Queens.": "在希尔赛德大道小停片刻，也许就会在这里度过整个夜晚。买些新鲜食材，带上一杯奶茶，和朋友分享印度中式菜肴，或盛装上楼参加演出和庆典。在皇后区牙买加，这一切正在同一屋檐下成形。", "A bold new table is taking shape. Follow the sizzle downstairs. At Desi Dragon, we’re building a halal Indo-Chinese kitchen with Bangladeshi roots, where the scent of garlic and chili hits first and the best bites get passed around the table.": "循着滋滋的炒菜声下楼，一桌浓郁的新滋味正在酝酿。Desi Dragon 正在打造一家植根于孟加拉国饮食文化的清真印度中式厨房。先闻到的是蒜香和辣椒香，桌上最美味的几口，大家一起分享。"});
 </script>
+<script>
+Object.assign(window.SITE_TRANSLATIONS["bn"], {
+  "Pick up milk tea at Pearl & Leaf while you shop at Nature’s Bazaar. Upstairs, a family planning a walima at Meridian Hill could choose a menu from Desi Dragon in the cellar.": "Nature’s Bazaar-এ কেনাকাটার সময় Pearl & Leaf থেকে দুধ চা নিন। ওপরতলায় Meridian Hill-এ ওয়ালিমার আয়োজন করলে নিচতলার Desi Dragon থেকে খাবারের মেনু বেছে নেওয়ার সুযোগ থাকতে পারে।",
+  "From junior cooks to event coordinators, explore the teams coming together on Hillside Avenue.": "জুনিয়র কুক থেকে ইভেন্ট কোঅর্ডিনেটর, হিলসাইড অ্যাভিনিউয়ের বিভিন্ন দলে কাজের সুযোগ দেখুন।",
+  "dhan": "ধান"
+});
+Object.assign(window.SITE_TRANSLATIONS["es"], {
+  "Pick up milk tea at Pearl & Leaf while you shop at Nature’s Bazaar. Upstairs, a family planning a walima at Meridian Hill could choose a menu from Desi Dragon in the cellar.": "Mientras compras en Nature’s Bazaar, pasa por un té con leche en Pearl & Leaf. Una familia que organiza su walima en Meridian Hill podría elegir un menú de Desi Dragon, en el sótano.",
+  "From junior cooks to event coordinators, explore the teams coming together on Hillside Avenue.": "Desde ayudantes de cocina hasta coordinadores de eventos, conoce los equipos que se están formando en Hillside Avenue."
+});
+Object.assign(window.SITE_TRANSLATIONS["zh-CN"], {
+  "Pick up milk tea at Pearl & Leaf while you shop at Nature’s Bazaar. Upstairs, a family planning a walima at Meridian Hill could choose a menu from Desi Dragon in the cellar.": "在 Nature’s Bazaar 买菜时，顺便到 Pearl & Leaf 买杯奶茶。在楼上 Meridian Hill 筹备婚宴的家庭，也有机会选用地下一层 Desi Dragon 的菜单。",
+  "From junior cooks to event coordinators, explore the teams coming together on Hillside Avenue.": "从初级厨师到活动协调员，了解希尔赛德大道上各团队的招聘机会。"
+});
+Object.assign(window.SITE_TRANSLATIONS["hi"], {
+  "Pick up milk tea at Pearl & Leaf while you shop at Nature’s Bazaar. Upstairs, a family planning a walima at Meridian Hill could choose a menu from Desi Dragon in the cellar.": "Nature’s Bazaar में खरीदारी करते समय Pearl & Leaf से दूध वाली चाय लें। ऊपर Meridian Hill में वलीमे की तैयारी कर रहा परिवार बेसमेंट के Desi Dragon का मेन्यू चुन सकता है।",
+  "From junior cooks to event coordinators, explore the teams coming together on Hillside Avenue.": "जूनियर कुक से लेकर इवेंट कोऑर्डिनेटर तक, हिलसाइड एवेन्यू पर बन रही टीमों में काम के अवसर देखें।"
+});
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1268,8 +1255,8 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
   <div class="nav-links">
     <a href="#floor-directory">Businesses</a>
 
-    <a href="#partners">Partners</a>
-    <a href="/careers">Careers</a>
+    <a href="/partners">Partners</a>
+    <a href="https://www.dhanmondiplaza.com/careers">Careers</a>
     <a href="/account">Account</a>
     <a href="#location">Visit</a> 
   </div>
@@ -1281,7 +1268,7 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
       </svg>
     </a>
-    <a href="#partners" class="nav-cta">Partner With Us</a>
+    <a href="/partners" class="nav-cta">Partner With Us</a>
     <select id="site-language" class="desktop-language" data-language-ui aria-label="Language / ভাষা / Idioma / 语言 / भाषा"><option value="en">English</option><option value="bn">বাংলা</option><option value="es">Español</option><option value="zh-CN">简体中文</option><option value="hi" lang="hi">हिंदी</option></select>
     <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
       <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke-width="1.5"><path d="M1 3.5h16M1 9h16M1 14.5h16"/></svg>
@@ -1294,7 +1281,7 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
 <section class="place-explorer" id="street" aria-labelledby="street-title">
 
 <div class="place-stage" id="businesses"><nav class="place-choices" aria-label="Explore the plaza"><a href="#building-view" aria-controls="building-view"><img src="/bio/dm-plaza/logo.png" alt="Dhanmondi Plaza"></a><a href="#concept-desi-dragon" aria-controls="concept-desi-dragon"><img src="/bio/desi-dragon/logo.png" width="631" height="159" loading="lazy" alt="Desi Dragon"></a><a href="#concept-natures-bazaar" aria-controls="concept-natures-bazaar"><img src="/bio/natures-bazaar/logo.png" width="870" height="490" loading="lazy" alt="Nature’s Bazaar"></a><a href="#concept-pearl-and-leaf" aria-controls="concept-pearl-and-leaf"><img src="/bio/pearl-and-leaf/logo.png" width="797" height="564" loading="lazy" alt="Pearl &amp; Leaf"></a><a href="#concept-meridian-hill" aria-controls="concept-meridian-hill"><img src="/bio/meridian-hill/logo.png" width="960" height="403" loading="lazy" alt="Meridian Hill"></a><a href="#concept-top-level" aria-controls="concept-top-level"><img src="/bio/top-level-urgent-care/logo.png" width="670" height="165" loading="lazy" alt="Top Level Urgent Care"></a><kbd data-slot="kbd-group" aria-hidden="true"><kbd data-slot="kbd">←</kbd><kbd data-slot="kbd">→</kbd></kbd></nav>
-<div class="place-views"><figure class="building-panel" id="building-view" tabindex="-1"><img src="/street-to-cellar/plaza-facade.webp" alt="Dhanmondi Plaza" width="640" height="547" fetchpriority="high"><figcaption>Concept imagery</figcaption><header class="place-intro container"><div><p>Jamaica, Queens</p><h1 id="street-title">Dhanmondi Plaza</h1></div>
+<div class="place-views"><figure class="building-panel" id="building-view" tabindex="-1"><img src="/concepts/hillside.png" alt="Dhanmondi Plaza" width="1086" height="1448" fetchpriority="high"><figcaption>Concept imagery</figcaption><header class="place-intro container"><div><p>Jamaica, Queens</p><h1 id="street-title">Dhanmondi Plaza</h1></div>
 <div><p>A quick stop on Hillside could turn into a whole night out. Pick up fresh groceries and a milk tea, bring friends together over Indo-Chinese plates, or head upstairs for entertainment and celebrations worth dressing up for. It’s all coming together under one roof in Jamaica, Queens.</p><p>Building opening planned for January–March 2027.</p></div></header></figure><article class="place-panel" tabindex="-1" id="concept-desi-dragon" data-brand="desi-dragon" aria-labelledby="title-desi-dragon">
     <figure class="concept-frame">
       <template><img src="/concepts/desi-dragon-1440.webp" srcset="/concepts/desi-dragon-720.webp 720w, /concepts/desi-dragon-1440.webp 1440w" sizes="100vw" width="1440" height="960" loading="lazy" decoding="async" alt="Flour-dusted hands folding a dumpling beside a bamboo steamer."></template><noscript><img src="/concepts/desi-dragon-1440.webp" srcset="/concepts/desi-dragon-720.webp 720w, /concepts/desi-dragon-1440.webp 1440w" sizes="100vw" width="1440" height="960" loading="lazy" decoding="async" alt="Flour-dusted hands folding a dumpling beside a bamboo steamer."></noscript>
@@ -1352,13 +1339,17 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
       <p class="concept-floor">4th floor</p>
       <h3 id="title-top-level"><img class="concept-logo" src="/bio/top-level-urgent-care/logo.png" width="670" height="165" loading="lazy" alt="Top Level Urgent Care"></h3>
       <p class="biz-desc">Top Level Urgent Care is planned for the fourth floor. The clinic has not opened.</p>
-      <a class="biz-site-link" href="https://www.toplevelurgentcare.com/">Check clinic opening details</a>
+      <a class="biz-site-link" href="https://www.dhanmondiplaza.com/#urgent-care-status">Check clinic opening details</a>
       
     </div>
   </article></div></div>
 </section><section class="floor-directory" id="floor-directory" aria-labelledby="floor-directory-title">
   <div class="container floor-directory-inner">
-    <h2 id="floor-directory-title">Explore by floor</h2>
+    <div class="floor-intro">
+      <div class="section-eyebrow">Explore by floor</div>
+      <h2 id="floor-directory-title">Five businesses.<br><em>One ecosystem.</em></h2>
+      <p>Pick up milk tea at Pearl &amp; Leaf while you shop at Nature’s Bazaar. Upstairs, a family planning a walima at Meridian Hill could choose a menu from Desi Dragon in the cellar.</p>
+    </div>
     <dl>
       <div>
         <dt>4th floor</dt>
@@ -1393,37 +1384,25 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
 
       <div>
         <div class="section-eyebrow">Why Dhanmondi</div>
-        <h2>From Dhanmondi to Queens</h2>
+        <h2>A neighborhood<br>in <em>Dhaka.</em><br>Reinvented in <em>Queens.</em></h2>
+        <h2 hidden class="translated-title" translate="no"><span></span><br><em></em></h2>
+        <p class="bengali-name" lang="bn" translate="no">ধানমন্ডি</p>
       </div>
-
-      <div>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;font-style:italic;color:var(--cream);line-height:1.3;margin-bottom:28px;">ধানমন্ডি</p>
-
-        <p style="font-size:15px;font-weight:300;line-height:1.85;color:var(--mid);margin-bottom:16px;">DM Plaza is short for Dhanmondi Plaza. Our family chose the name for the neighborhood in Dhaka known for its lakeside cafés, galleries and markets.</p>
-
-        <p style="font-size:15px;font-weight:300;line-height:1.85;color:var(--mid);">On Hillside Avenue, that idea takes a different shape. A grocery and tea counter share the first floor. Downstairs, Desi Dragon is developing its first dishes.</p>
-
-
+      <div class="origin-copy">
+        <p>Dhanmondi — from <em>dhan</em> (paddy, grain) and <em>mandi</em> (market) — is one of Dhaka's most beloved neighborhoods. Tree-lined streets, lakeside cafés, art galleries, and the kinds of conversations that shaped modern Bangladesh. It became a gathering place for intellectuals, artists, and families who built the country's cultural identity.</p>
+        <p>Naming this plaza after Dhanmondi is a deliberate act of memory — and of ambition. We're bringing its spirit to Hillside Avenue: the idea that a neighborhood can be a destination, that commerce and culture can share a building, and that a community deserves something built with care and intention.</p>
+        <p class="signature"><em>Jamaica, Queens is our Dhanmondi.</em></p>
       </div>
-
     </div>
   </div>
 </section>
 
-
-<!-- PARTNERS -->
 <section class="partners" id="partners">
-  <div class="container">
-
-    <div class="partner-intro">
-      <h2>Partnerships and suppliers</h2>
-      <p>Pitch a neighborhood project or tell us what you supply. Include your name, how to reach you and which business you want to work with.</p>
-      <div class="partner-cta">
-        <a href="mailto:info@dhanmondiplaza.com?subject=Partnership Inquiry — DM Plaza" class="bts-ig-cta">Email a partnership idea</a>
-        <a href="mailto:info@dhanmondiplaza.com?subject=Vendor Inquiry — DM Plaza" class="bts-ig-cta">Email a vendor inquiry</a>
-      </div>
-    </div>
-  </div>
+  <div class="container"><div class="partner-intro">
+    <h2>Partner with DM Plaza</h2>
+    <p>Pitch a neighborhood project or tell us what you supply. Include your name, how to reach you and which business you want to work with.</p>
+    <a class="bts-ig-cta" href="/partners">Partner With Us <span aria-hidden="true">→</span></a>
+  </div></div>
 </section>
 
 <!-- BTS -->
@@ -1449,15 +1428,9 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
     <div class="careers-intro">
       <div class="section-eyebrow">Join the team</div>
       <h2>Careers at Dhanmondi Plaza</h2>
-      <p>Explore current openings in Jamaica, Queens. Each role has a full description and application details on our careers page.</p>
+      <p>From junior cooks to event coordinators, explore the teams coming together on Hillside Avenue.</p>
     </div>
-    <div class="job-list">
-      <a class="job-card" href="/careers/junior-cook"><div class="job-header"><div class="job-meta"><div class="job-title">Junior Cook</div><div class="job-tags"><span class="jtag" data-brand="desi-dragon">Desi Dragon</span><span class="jtag">$19–$24/hour</span></div></div><span aria-hidden="true">→</span></div></a>
-      <a class="job-card" href="/careers/maintenance-team-member"><div class="job-header"><div class="job-meta"><div class="job-title">Maintenance Team Member</div><div class="job-tags"><span class="jtag gold">DM Plaza</span><span class="jtag">$22–$30/hour</span></div></div><span aria-hidden="true">→</span></div></a>
-      <a class="job-card" href="/careers/lead-barista"><div class="job-header"><div class="job-meta"><div class="job-title">Lead Barista</div><div class="job-tags"><span class="jtag" data-brand="pearl-and-leaf">Pearl &amp; Leaf</span><span class="jtag">$25–$29/hour + tips</span></div></div><span aria-hidden="true">→</span></div></a>
-    </div>
-    <details><summary>More featured roles</summary><div class="job-list"><a class="job-card" href="/careers/dishwasher-kitchen-steward"><div class="job-header"><div class="job-meta"><div class="job-title">Dishwasher / Kitchen Steward</div><div class="job-tags"><span class="jtag gold">Desi Dragon</span><span class="jtag">$18–$21/hour</span></div></div><span aria-hidden="true">→</span></div></a><a class="job-card" href="/careers/mocktail-bartender-beverage-specialist"><div class="job-header"><div class="job-meta"><div class="job-title">Mocktail Bartender / Beverage Specialist</div><div class="job-tags"><span class="jtag gold">Desi Dragon</span><span class="jtag">$22–$28/hour</span></div></div><span aria-hidden="true">→</span></div></a><a class="job-card" href="/careers/executive-chef-practical-assessment-judge"><div class="job-header"><div class="job-meta"><div class="job-title">Executive Chef Practical Assessment Judge</div><div class="job-tags"><span class="jtag gold">Desi Dragon</span><span class="jtag">$75–$150/hour · one day</span></div></div><span aria-hidden="true">→</span></div></a><a class="job-card" href="/careers/executive-chef"><div class="job-header"><div class="job-meta"><div class="job-title">Executive Chef</div><div class="job-tags"><span class="jtag gold">Desi Dragon</span><span class="jtag">$95k–$115k/year + bonus</span></div></div><span aria-hidden="true">→</span></div></a></div></details>
-    <div class="careers-note"><p><a href="/careers">View all current openings →</a></p></div>
+    <a class="bts-ig-cta" href="https://www.dhanmondiplaza.com/careers">View all current openings →</a>
   </div>
 </section>
 
@@ -1573,9 +1546,9 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
       <div class="footer-links">
         <a href="#businesses">Businesses</a>
 
-        <a href="#partners">Partners</a>
+        <a href="/partners">Partners</a>
         <a href="#location">Visit</a>
-        <a href="/careers">Careers</a>
+        <a href="https://www.dhanmondiplaza.com/careers">Careers</a>
         <a href="/privacy">Privacy &amp; cookies</a>
         <a href="/terms">Website terms</a>
         <button type="button" id="cookie-settings">Cookie settings</button>
@@ -1721,9 +1694,9 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
   <nav class="mobile-nav" aria-label="Mobile navigation">
     <a href="#floor-directory" class="mobile-nav-link">Businesses</a>
 
-    <a href="#partners" class="mobile-nav-link">Partners</a>
+    <a href="/partners" class="mobile-nav-link">Partners</a>
     <a href="#location" class="mobile-nav-link">Visit</a>
-    <a href="/careers" class="mobile-nav-link">Careers</a>
+    <a href="https://www.dhanmondiplaza.com/careers" class="mobile-nav-link">Careers</a>
     <a href="/account" class="mobile-nav-link">Account</a>
   </nav>
   <aside class="languagebar" data-language-ui aria-label="Language / ভাষা / Idioma / 语言 / भाषा"><details class="lang-picker"><summary><span class="lang-current-flag"><svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#fff"/><path stroke="#b22234" stroke-width="1.55" d="M0 .8h30M0 3.85h30M0 6.9h30M0 9.95h30M0 13h30M0 16.05h30M0 19.1h30"/><rect width="13" height="10.8" fill="#3c3b6e"/><path fill="#fff" d="M2 2h1v1H2zm4 0h1v1H6zm4 0h1v1h-1zM4 4h1v1H4zm4 0h1v1H8zM2 6h1v1H2zm4 0h1v1H6zm4 0h1v1h-1zM4 8h1v1H4zm4 0h1v1H8z"/></svg></span><span class="lang-trigger-copy"><span class="lang-kicker">LANGUAGE</span><span class="lang-current-name">English</span></span><svg class="lang-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg></summary><div class="lang-options" role="group" aria-label="Choose language"><button type="button" class="lang-option" data-lang="en" aria-pressed="true"><svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#fff"/><path stroke="#b22234" stroke-width="1.55" d="M0 .8h30M0 3.85h30M0 6.9h30M0 9.95h30M0 13h30M0 16.05h30M0 19.1h30"/><rect width="13" height="10.8" fill="#3c3b6e"/><path fill="#fff" d="M2 2h1v1H2zm4 0h1v1H6zm4 0h1v1h-1zM4 4h1v1H4zm4 0h1v1H8zM2 6h1v1H2zm4 0h1v1H6zm4 0h1v1h-1zM4 8h1v1H4zm4 0h1v1H8z"/></svg><span><span class="lang-native" lang="en">English</span><span class="lang-subtitle">English</span></span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" data-lang="bn" aria-pressed="false"><svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#006a4e"/><circle cx="13.5" cy="10" r="6" fill="#f42a41"/></svg><span><span class="lang-native" lang="bn">বাংলা</span><span class="lang-subtitle">Bengali</span></span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" data-lang="es" aria-pressed="false"><svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/><path d="M8 8h4v4c0 3-4 3-4 0z" fill="#aa151b"/><path d="M8 7h4M7 9v4m6-4v4" stroke="#f7e8a3" stroke-width=".7"/></svg><span><span class="lang-native" lang="es">Español</span><span class="lang-subtitle">Spanish</span></span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" data-lang="zh-CN" aria-pressed="false"><svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#de2910"/><path fill="#ffde00" d="m6 3 1.1 3.3h3.5L7.8 8.4l1.1 3.3L6 9.7l-2.9 2 1.1-3.3L1.4 6.3h3.5z"/><g fill="#ffde00"><circle cx="12" cy="3" r="1"/><circle cx="15" cy="5.5" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="12" cy="12" r="1"/></g></svg><span><span class="lang-native" lang="zh-CN">简体中文</span><span class="lang-subtitle">Chinese · Simplified</span></span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" data-lang="hi" aria-pressed="false"><svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true"><path fill="#f93" d="M0 0h30v7H0z"/><path fill="white" d="M0 7h30v6H0z"/><path fill="#138808" d="M0 13h30v7H0z"/><circle cx="15" cy="10" r="2.4" fill="none" stroke="#000080"/></svg><span><span class="lang-native" lang="hi">हिंदी</span><span class="lang-subtitle">Hindi</span></span><span class="lang-check" aria-hidden="true">✓</span></button></div></details></aside>
@@ -1736,7 +1709,7 @@ Object.assign(window.SITE_TRANSLATIONS["zh-CN"] ||= {}, {"A quick stop on Hillsi
       </svg>
       @dhanmondiplaza
     </a>
-    <a href="#partners" class="mobile-cta-btn">Partner With Us</a>
+    <a href="/partners" class="mobile-cta-btn">Partner With Us</a>
   </div>
 </div>
 
