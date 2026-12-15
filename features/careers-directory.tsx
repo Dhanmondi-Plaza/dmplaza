@@ -135,9 +135,9 @@ export function CareersList({jobs,preview,accepting}:{jobs:Job[];preview:boolean
   };
 
   return <div className="careers-directory">
-    <section className="directory-hero" aria-labelledby="careers-title">
+    <section className="directory-hero plaza-masthead" aria-labelledby="careers-title">
       <p className="directory-kicker">Careers at DM Plaza</p>
-      <h1 id="careers-title">Build something <em>with us.</em></h1>
+      <h1 id="careers-title">Build something<br/><em>with us.</em></h1>
       <p className="directory-intro">Join the team bringing food, culture, community, and hospitality together in Jamaica, Queens.</p>
       <p className="directory-count"><strong>{activeJobs.length}</strong> {preview?'featured':'open'} {activeJobs.length===1?'position':'positions'} across <strong>{hiringBrands}</strong> {hiringBrands===1?'brand':'brands'}</p>
     </section>

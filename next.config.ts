@@ -1,5 +1,6 @@
 import type {NextConfig} from 'next';
 const config:NextConfig={
+  devIndicators:false,
   poweredByHeader:false,
   async rewrites(){return {beforeFiles:[{source:'/',destination:'/index.html'}]}},
   async headers(){return [

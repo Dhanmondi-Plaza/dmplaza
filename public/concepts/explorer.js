@@ -98,16 +98,51 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let playing = !reduced.matches;
 let visible = false;
 let timer;
+let started;
+let remaining = 8000;
+let timedPanel;
+let hovering = false;
 function schedule() {
-  clearTimeout(timer);
+  if (timer) {
+    clearTimeout(timer);
+    remaining = Math.max(0,remaining - (performance.now() - started));
+    timer = undefined;
+  }
+  if (timedPanel !== current) {
+    remaining = 8000;
+    timedPanel = current;
+  }
   toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
   toggle.title = toggle.getAttribute('aria-label');
   toggle.textContent = playing ? 'Ⅱ' : '▶';
-  if (!playing || !visible || document.hidden) return;
+  const running = playing && !hovering && visible && !document.hidden;
+  explorer.classList.toggle('running', running);
+  if (!running) return;
+  if (!navigator.connection?.saveData && !reduced.matches) {
+    const panel = panels[current];
+    const stills = {
+      'desi-dragon':'/street-to-cellar/wok.webp',
+      'natures-bazaar':'/bio/natures-bazaar/hero.webp',
+      'pearl-and-leaf':'/bio/pearl-and-leaf/hero.webp',
+      'meridian-hill':'/bio/meridian-hill/hero.webp'
+    };
+    const src = stills[panel.dataset.brand];
+    const frame = panel.querySelector('.concept-frame');
+    if (src && !frame.querySelector('.second-shot')) {
+      const shot = new Image();
+      shot.alt = '';
+      shot.className = 'second-shot';
+      shot.decoding = 'async';
+      shot.fetchPriority = 'low';
+      shot.src = src;
+      frame.append(shot);
+    }
+  }
+  started = performance.now();
   timer = setTimeout(() => {
     show((current + 1) % panels.length);
     schedule();
-  }, 8000);
+  }, remaining);
 }
 function pause() {
   playing = false;
@@ -121,13 +156,14 @@ if ('IntersectionObserver' in window) {
   }, {threshold:[0,.5]}).observe(views);
   toggle.addEventListener('click', () => {
     playing = !playing;
+    hovering = false;
     schedule();
   });
   explorer.addEventListener('focusin', event => { if (event.target !== toggle) pause(); });
   explorer.querySelector('.place-choices').addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') clearTimeout(timer);
+    if (event.pointerType === 'mouse') {hovering = true; schedule();}
   });
-  explorer.querySelector('.place-choices').addEventListener('pointerleave', schedule);
+  explorer.querySelector('.place-choices').addEventListener('pointerleave', () => {hovering = false; schedule();});
   reduced.addEventListener('change', pause);
   document.addEventListener('visibilitychange', schedule);
 }

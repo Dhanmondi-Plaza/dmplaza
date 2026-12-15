@@ -1,0 +1,27 @@
+.partnership .plaza-masthead {--scene:url('/bio/meridian-hill/hero.webp')}
+.careers-shell .jobs-content:has(.careers-directory) {max-width:none;padding:0 0 60px}
+.careers-shell .careers-directory {max-width:none;--scene:url('/street-to-cellar/wok.webp')}
+.careers-directory>:not(.plaza-masthead) {width:min(90%,1160px);margin-inline:auto}
+.careers-directory .jobs-notice {margin-block:28px}
+.plaza-body .plaza-masthead {
+  box-sizing:border-box;max-width:none;padding:clamp(44px,5vw,84px) max(5%,(100% - 1160px)/2);
+  position:relative;isolation:isolate;background:#100f0c;
+  color:#fff7e8;font:400 16px/1.6 var(--font-body),sans-serif;
+}
+.plaza-masthead::before {
+  content:"";position:absolute;inset:0 0 0 30%;z-index:-1;
+  background:var(--scene) center/cover;
+  mask-image:linear-gradient(90deg,transparent,#0005 29%,#000 78%);
+}
+.plaza-body .plaza-masthead h1 {font:500 clamp(52px,5.6vw,84px)/.94 var(--font-heading),serif;color:inherit;margin:22px 0!important;letter-spacing:-.035em}
+.plaza-body .plaza-masthead em {color:#e4b965}
+.plaza-body .plaza-masthead p {color:#f2eadc;max-width:min(43vw,50ch);font-size:17px;margin:14px 0}
+.plaza-body .plaza-masthead .directory-kicker {display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.16em;color:#edca88;font-size:12px;font-weight:500;margin:0}
+.plaza-masthead .directory-kicker::before {content:'';width:28px;height:1px;background:currentColor}
+.plaza-body .plaza-masthead .directory-count,.plaza-body .plaza-masthead a {display:inline-block;background:transparent;border:0;border-bottom:1px solid #e8be72;border-radius:0;color:#ffe1a8;font-size:16px;margin:0;padding:10px 0}
+@media(max-width:720px){
+ .plaza-body .plaza-masthead {padding:130px 5.6vw 30px}
+ .plaza-masthead::before {inset:0 0 auto;height:255px;mask-image:linear-gradient(#000,#0006 54%,transparent)}
+ .plaza-body .plaza-masthead h1 {font-size:clamp(42px,12vw,64px);margin:16px 0!important}
+ .plaza-body .plaza-masthead p {max-width:none;font-size:16px}
+}

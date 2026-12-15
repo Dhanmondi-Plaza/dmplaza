@@ -1,0 +1,91 @@
+/* Keep a clear sightline to the facade, with the lettering on its own side. */
+.plaza-opening .building-panel {background:#100f0c;min-height:min(80svh,940px)}
+.building-panel>img {filter:saturate(.82) contrast(1.04);object-position:50% 55%}
+.place-views>.building-panel::before {background:linear-gradient(90deg,#100f0c 1%,#100f0cf5 19%,#100f0c94 39%,transparent 67%),linear-gradient(0deg,#0e0d0b9c,transparent 45%)}
+.plaza-opening .building-panel .place-intro.container {align-self:center;padding:118px 7vw 52px}
+.plaza-opening #street-title {font:500 clamp(70px,7.3vw,142px)/.88 'Cormorant Garamond',Georgia,serif;letter-spacing:-.047em;max-width:10ch;margin:24px 0}
+.building-panel .place-intro div:first-child p,.place-panel .concept-floor {display:flex;align-items:center;gap:13px;color:#f4d098;text-transform:uppercase;font:500 12px/1.5 Outfit,sans-serif;letter-spacing:.17em}
+.building-panel .place-intro div:first-child p::before,.place-panel .concept-floor::before {content:"";width:28px;height:1px;background:currentColor}
+.building-panel .place-intro div:nth-child(2) {max-width:min(36vw,455px)}
+.building-panel .place-intro div:nth-child(2) p {font:400 clamp(16px,1.23vw,21px)/1.5 Outfit,sans-serif;color:#fff9ed;max-width:none;text-wrap:pretty}
+.building-panel .place-intro div:nth-child(2) p+p {margin-top:8px}
+.building-panel .place-intro div:nth-child(2) p:last-child {font-size:15px;color:#eed29f;margin-top:18px}
+.plaza-opening .explore-down,.place-panel .biz-site-link {display:inline-flex;align-items:center;min-height:46px;font:500 16px/1.3 Outfit,sans-serif;text-decoration:none;color:#fff8eb;border-bottom:1px solid #e8be72;padding:0;margin-top:18px}
+.plaza-opening .explore-down:hover,.place-panel .biz-site-link:hover {color:#f5d498}
+.place-views .concept-frame figcaption,.building-panel figcaption {inset:auto 18px 16px auto;background:#14100caa;font:400 11px/1.4 Outfit,sans-serif;letter-spacing:.04em;padding:4px 8px;color:#f3e9d8}
+.place-views .concept-frame figcaption {bottom:88px;z-index:2}
+.place-panel .concept-copy {padding-block:72px 114px}
+.place-panel .concept-floor {margin-bottom:16px}
+.place-panel .biz-desc {font-size:clamp(16px,1.32vw,21px);line-height:1.55;text-wrap:pretty}
+.place-panel .concept-frame {overflow:hidden}
+.place-panel .concept-frame img {filter:saturate(.88) contrast(1.04)}
+.place-panel .concept-frame .second-shot {position:absolute;inset:0;opacity:0}
+.place-choices .rotation {border:1px solid #ffda9466;border-radius:50%;color:#ffe1a9;margin-inline-start:8px}
+.place-stage:has(.is-interactive) .place-choices {background:linear-gradient(transparent,#090909ed 60%);padding-block:10px 14px}
+.place-choices a[aria-current] {border-bottom-color:#7b6542}
+.place-choices a:not([aria-current]) img {opacity:.8}
+.place-choices a:hover img,.place-choices a:focus-visible img {opacity:1}
+@media(min-width:901px){
+ .building-panel>img {left:auto;right:0;width:77%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+}
+@media(max-width:900px){
+ .place-views>.building-panel::before {background:linear-gradient(0deg,#0c0b09 0%,#0c0b09e6 24%,#0c0b09a1 53%,transparent 82%)}
+ .plaza-opening .building-panel .place-intro.container {align-self:end;padding:142px clamp(20px,5.6vw,46px) 32px}
+ .plaza-opening #street-title {max-width:none;font-size:clamp(38px,10.6vw,82px);line-height:1;margin:12px 0 16px}
+ .building-panel .place-intro div:nth-child(2) {max-width:46ch}
+ .building-panel .place-intro div:nth-child(2) p:last-child {margin-top:12px;font-size:14px}
+ .building-panel .place-intro div:first-child p,.place-panel .concept-floor {font-size:11px;letter-spacing:.13em}
+ .building-panel figcaption,.place-views .concept-frame figcaption {inset:14px 14px auto auto}
+ .building-panel figcaption {top:76px}
+ .place-panel .concept-copy {padding:106px 5.6vw 96px}
+ .place-panel .concept-copy .biz-desc {font-size:16px}
+ .place-stage .place-choices {padding-inline:8px;gap:3px}
+ .place-choices .rotation {margin:0}
+ .place-panel .biz-site-link,.plaza-opening .explore-down {margin-top:10px}
+}
+@media(max-height:800px) and (min-width:901px){
+ .plaza-opening #street-title {font-size:clamp(58px,8.4vh,76px);margin:14px 0}
+ .plaza-opening .building-panel .place-intro.container {padding-block:96px 30px}
+ .building-panel .place-intro div:nth-child(2) p {font-size:16px}
+}
+@media(max-width:360px){
+ .place-stage .place-choices {padding-inline:4px;gap:1px}
+}
+@keyframes approach {from {transform:scale(1.045)} to {transform:scale(1)}}
+@keyframes arrive {from {opacity:0;translate:0 12px} to {opacity:1;translate:0 0}}
+@keyframes drift {from {transform:scale(1.01)} to {transform:scale(1.095)}}
+@keyframes dissolve {0%,38% {opacity:0;transform:scale(1.085)} 58% {opacity:1} 100% {opacity:1;transform:scale(1.01)}}
+@keyframes elapsed {from {scale:0 1} to {scale:1 1}}
+@media(prefers-reduced-motion:no-preference){
+ .building-panel>img {animation:approach 4.6s cubic-bezier(.2,.63,.29,1) both}
+ .building-panel .place-intro div {animation:arrive .65s ease-out both}
+ .building-panel .place-intro div+div {animation-delay:.11s}
+ .place-stage .concept-frame img {animation:drift 8s ease-in-out both paused}
+ .place-stage .concept-frame .second-shot {animation-name:dissolve}
+ .place-stage.running .place-panel:not([hidden]):not(.underlay) .concept-frame img {animation-play-state:running}
+ .place-stage .place-choices a[aria-current] .selection-mark {transform-origin:left;animation:elapsed 8s linear both paused}
+ .place-stage.running .place-choices a[aria-current] .selection-mark {animation-play-state:running}
+ .place-stage:not(.running) .place-choices a[aria-current] {border-bottom-color:#efc775}
+}
+.floor-guide button {display:grid;width:100%;align-items:center;grid-template-columns:clamp(110px,12vw,176px) 1fr auto;gap:4%;background:transparent;color:#b6a78f;font:inherit;text-align:left;border:0;padding:0;cursor:pointer}
+.floor-guide button svg {width:100%;color:#857355;background:#141210}
+.floor-guide button span {padding-block:6px}
+.floor-guide button small {display:block;font-size:13px;line-height:1.35}
+.floor-guide button strong {display:block;font:500 clamp(15px,1.26vw,20px)/1.3 Outfit,sans-serif;color:#eee5d5}
+.floor-guide button::after {content:'+';font-size:21px}
+.floor-guide button[aria-pressed=true]::after {content:'↓'}
+.floor-guide button[aria-pressed=true],.floor-guide button:hover {background:linear-gradient(90deg,#372916,transparent);color:#ffd682}
+.floor-guide button[aria-pressed=true] svg,.floor-guide button:hover svg {color:#ffe1a4;background:#523b1e}
+.floor-guide button:focus-visible {outline:2px solid #ffd682;position:relative}
+#floor-directory .floor-guide dl {margin-top:16px}
+#floor-directory .floor-guide dl>div {display:block;border:0;padding:12px 0;background:none}
+#floor-directory .floor-guide dl>div[hidden],.floor-guide dt {display:none}
+.floor-guide dd p {font:400 16px/1.55 Outfit,sans-serif;color:#ded3bf;width:100%}
+#floor-directory .floor-guide dd a {color:#f1ce8d;min-height:44px}
+#floor-directory .floor-guide dd a::after {content:' ↗';margin-left:6px}
+@media(prefers-reduced-motion:no-preference){.floor-guide svg {transition:color .35s,background .35s}}
+@media(max-width:480px){.floor-guide button {grid-template-columns:100px 1fr auto;gap:10px}}
+@media(max-width:767px){
+ #floor-directory:has(.floor-guide) .floor-intro p:first-of-type {display:none}
+ #floor-directory .floor-intro .explore-down {margin-top:10px}
+}

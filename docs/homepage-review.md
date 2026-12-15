@@ -16,3 +16,7 @@ The building remains independent above the five-brand stage. Playback runs at ei
 ## Mobile and Visit review
 
 The catalog has the current gallery and homepage, but no compact three-link or pre-opening location section. Reuse the existing partners, buildout and careers destinations, floor-directory typography, event concept, plaza facade and wok assets. Internal DM Plaza reuse only. The revision follows 33ca27c. It adds no dependencies. A vertical gesture starting at the opening, gallery or directory settles after scrolling ends. Native proximity snapping is the fallback. Reduced motion uses ordinary scrolling. Local review at http://127.0.0.1:4199/#location and /#opportunities. Owner review pending.
+
+## P0 and P1 preview
+
+The shared catalog and 9274100 supply the homepage, gallery, motion timing, directory links and public-page layouts. There is no reusable cutaway or timed photo sequence in the catalog. Use an illustrative section based on the public floor assignments only, plus the existing images and native browser animation. No private plan data or new libraries. Internal DM Plaza use, owner review pending. Preview on http://127.0.0.1:4201/ with /#businesses, /#floor-directory, /partners and /careers. Gallery uses the eight-second interval, existing manual controls and reduced-motion preference. Restore 9274100 by switching back to the original preview at http://127.0.0.1:4199/.

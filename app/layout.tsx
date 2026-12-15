@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import PlazaHeader from './plaza-header';
 import './fonts.css';
 import './base.css';
+import './masthead.css';
 
 export const metadata:Metadata={metadataBase:new URL('https://www.dhanmondiplaza.com'),icons:{icon:[{url:'/favicon-large.svg',type:'image/svg+xml',sizes:'any'}],apple:'/apple-touch-icon.png'}};
 
