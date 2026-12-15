@@ -15,9 +15,9 @@
 @keyframes plaza-progress {from{transform:scaleX(.04)}to{transform:scaleX(.94)}}
 @media(prefers-reduced-motion:no-preference){
  .plaza-body>main,.plaza-body>.careers-shell,#main-content {animation:plaza-rise .4s cubic-bezier(.16,.74,.25,1)}
- html.plaza-pending body::after {content:"";position:fixed;inset:0;z-index:49;pointer-events:none;background:#10110f url('/bio/dm-plaza/logo.png') center/144px auto no-repeat;animation:plaza-cover .25s .18s both}
+ html.plaza-pending body::after {content:"";position:fixed;inset:0;z-index:49;pointer-events:none;background:#10110f url('/bio/dm-plaza/logo.png') center/144px auto no-repeat;animation:plaza-cover .24s .48s both}
  @keyframes plaza-cover {from{opacity:0}to{opacity:1}}
- html.plaza-pending .site-nav::after,.plaza-loading::after {content:"";position:absolute;inset:auto 0 0;height:3px;background:#edc579;transform-origin:left;animation:plaza-progress 1.8s ease-out both}
+ html.plaza-pending .site-nav::after,.plaza-loading::after {content:"";position:absolute;inset:auto 0 0;height:3px;background:#edc579;transform-origin:left;animation:plaza-progress 1.8s .12s ease-out both}
 }
 .plaza-loading {position:relative;display:grid;min-height:65vh;place-items:center;background:#111310;color:#edc579;font:500 36px Georgia,serif}
 .plaza-body {background:#10110f;padding-top:66px}
@@ -42,3 +42,32 @@ html:has(.plaza-body){scroll-padding-top:76px}
  .plaza-nav .nav-links {flex-direction:column}
 }
 @media(max-width:760px){.plaza-body {padding-top:60px}}
+
+/* Shared interaction timing. Keep text anchors stable and give buttons tactile feedback. */
+:root {--plaza-ease:cubic-bezier(.2,.7,.25,1);--plaza-feedback:180ms;--plaza-enter:280ms}
+:is(button,a[href],select):focus-visible {outline:2px solid #eac172;outline-offset:3px;box-shadow:0 0 0 3px #14120e}
+button:disabled {cursor:default}
+form[aria-busy=true] button[type=submit] {cursor:progress}
+@media(prefers-reduced-motion:no-preference) {
+ :is(button,select,a[href]) {
+   transition-property:color,background-color,border-color,box-shadow,filter,scale,translate,opacity,transform;
+   transition-duration:var(--plaza-feedback);transition-timing-function:var(--plaza-ease);
+ }
+ :is(button:enabled,.nav-cta,.mobile-cta-btn,.biz-site-link,.explore-down,.featured-card,.job-row,.partner-mail a):active {scale:.975;transition-duration:90ms}
+ .mobile-menu:not([hidden]),#plaza-links[data-open=true] {animation:plaza-rise var(--plaza-enter) var(--plaza-ease) both}
+ .job-row-arrow,#opportunities span {transition:translate var(--plaza-feedback) var(--plaza-ease)}
+ form[aria-busy=true] button[type=submit]::after {content:'';display:inline-block;width:.85em;height:.85em;margin-left:.7em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:plaza-spin .8s linear infinite}
+ @keyframes plaza-spin {to{rotate:1turn}}
+}
+@media(hover:hover) and (pointer:fine) {
+ :is(button:enabled,.nav-cta,.mobile-cta-btn,.biz-site-link,.explore-down,.partner-mail a):hover {filter:brightness(1.14)}
+ .site-nav .nav-links a:hover {color:#edc579}
+ .light-toggle:hover {background:#17130feb;border-color:#edc579}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .job-row:hover .job-row-arrow,#opportunities a:hover span {translate:3px 0}
+}
+@media(prefers-reduced-motion:reduce) {
+ :is(button,select,a[href]) {transition:none!important}
+ html.plaza-pending .site-nav {border-bottom:2px solid #edc579}
+}

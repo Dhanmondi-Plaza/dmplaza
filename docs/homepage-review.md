@@ -20,3 +20,11 @@ The catalog has the current gallery and homepage, but no compact three-link or p
 ## P0 and P1 preview
 
 The shared catalog and 9274100 supply the homepage, gallery, motion timing, directory links and public-page layouts. There is no reusable cutaway or timed photo sequence in the catalog. Use an illustrative section based on the public floor assignments only, plus the existing images and native browser animation. No private plan data or new libraries. Internal DM Plaza use, owner review pending. Preview on http://127.0.0.1:4201/ with /#businesses, /#floor-directory, /partners and /careers. Gallery uses the eight-second interval, existing manual controls and reduced-motion preference. Restore 9274100 by switching back to the original preview at http://127.0.0.1:4199/.
+
+## Mobile framing and shared motion
+
+The shared library has no responsive lighting layer. Reuse the internal Hillside lighting study over the existing poster, with its 1086 × 1448 coordinates. Reuse the gallery, navigation and page entrance from 9ef2453. No new dependencies. Local review at http://127.0.0.1:4201/ and its Partners and Careers routes. Owner signoff pending.
+
+### Motion guidelines
+
+Use 90 ms for press feedback, 180 ms for color and hover, 280 ms for menu entry and 400 ms for page entry. Keep keyboard focus immediate. Start the header progress line after 120 ms and the branded cover after 480 ms, with no artificial delay to navigation. Clear pending state on page restore. Retain the eight-second business gallery independently of the ten-second daylight, dusk and night phases. Crossfade the lighting over 1.8 seconds. Pause when the page or building is out of view. With reduced motion, show daylight and keep navigation feedback static.

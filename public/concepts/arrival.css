@@ -1,11 +1,22 @@
 /* Keep a clear sightline to the facade, with the lettering on its own side. */
 .plaza-opening .building-panel {background:#100f0c;min-height:min(80svh,940px)}
-.building-panel>img {filter:saturate(.82) contrast(1.04);object-position:50% 55%}
+.frontage {position:absolute;right:0;top:-58%;width:100%;height:197%;z-index:-2;isolation:isolate;transform-origin:50% 55%}
+.frontage :is(.street,.facade) {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frontage .street {filter:saturate(.82) contrast(1.04)}
+.glow,.dusk,.night{opacity:0}
+[data-time=dusk] .street{filter:brightness(.73) sepia(.15) saturate(1.25)}
+[data-time=dusk] .dusk,[data-time=night] .night,[data-time=night] .glow{opacity:1}
+[data-time=dusk] .glow{opacity:.51}
+[data-time=night] .street{filter:brightness(.37) saturate(.63) contrast(1.12)}
+ .frontage[data-time=night]{background:#101c34}
+[data-time=night] .street{opacity:.85}
+@media(prefers-reduced-motion:no-preference){.street,.glow,.dusk,.night,.frontage{transition:filter 1.8s ease,opacity 1.8s ease,background 1.8s ease}}
+
 .place-views>.building-panel::before {background:linear-gradient(90deg,#100f0c 1%,#100f0cf5 19%,#100f0c94 39%,transparent 67%),linear-gradient(0deg,#0e0d0b9c,transparent 45%)}
 .plaza-opening .building-panel .place-intro.container {align-self:center;padding:118px 7vw 52px}
 .plaza-opening #street-title {font:500 clamp(70px,7.3vw,142px)/.88 'Cormorant Garamond',Georgia,serif;letter-spacing:-.047em;max-width:10ch;margin:24px 0}
-.building-panel .place-intro div:first-child p,.place-panel .concept-floor {display:flex;align-items:center;gap:13px;color:#f4d098;text-transform:uppercase;font:500 12px/1.5 Outfit,sans-serif;letter-spacing:.17em}
-.building-panel .place-intro div:first-child p::before,.place-panel .concept-floor::before {content:"";width:28px;height:1px;background:currentColor}
+.place-panel .concept-floor {display:flex;align-items:center;gap:13px;color:#f4d098;text-transform:uppercase;font:500 12px/1.5 Outfit,sans-serif;letter-spacing:.17em}
+.place-panel .concept-floor::before {content:"";width:28px;height:1px;background:currentColor}
 .building-panel .place-intro div:nth-child(2) {max-width:min(36vw,455px)}
 .building-panel .place-intro div:nth-child(2) p {font:400 clamp(16px,1.23vw,21px)/1.5 Outfit,sans-serif;color:#fff9ed;max-width:none;text-wrap:pretty}
 .building-panel .place-intro div:nth-child(2) p+p {margin-top:8px}
@@ -26,7 +37,7 @@
 .place-choices a:not([aria-current]) img {opacity:.8}
 .place-choices a:hover img,.place-choices a:focus-visible img {opacity:1}
 @media(min-width:901px){
- .building-panel>img {left:auto;right:0;width:77%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+ .frontage {width:77%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
 }
 @media(max-width:900px){
  .place-views>.building-panel::before {background:linear-gradient(0deg,#0c0b09 0%,#0c0b09e6 24%,#0c0b09a1 53%,transparent 82%)}
@@ -34,7 +45,7 @@
  .plaza-opening #street-title {max-width:none;font-size:clamp(38px,10.6vw,82px);line-height:1;margin:12px 0 16px}
  .building-panel .place-intro div:nth-child(2) {max-width:46ch}
  .building-panel .place-intro div:nth-child(2) p:last-child {margin-top:12px;font-size:14px}
- .building-panel .place-intro div:first-child p,.place-panel .concept-floor {font-size:11px;letter-spacing:.13em}
+ .place-panel .concept-floor {font-size:11px;letter-spacing:.13em}
  .building-panel figcaption,.place-views .concept-frame figcaption {inset:14px 14px auto auto}
  .building-panel figcaption {top:76px}
  .place-panel .concept-copy {padding:106px 5.6vw 96px}
@@ -57,7 +68,7 @@
 @keyframes dissolve {0%,38% {opacity:0;transform:scale(1.085)} 58% {opacity:1} 100% {opacity:1;transform:scale(1.01)}}
 @keyframes elapsed {from {scale:0 1} to {scale:1 1}}
 @media(prefers-reduced-motion:no-preference){
- .building-panel>img {animation:approach 4.6s cubic-bezier(.2,.63,.29,1) both}
+ .frontage {animation:approach 4.6s cubic-bezier(.2,.63,.29,1) both}
  .building-panel .place-intro div {animation:arrive .65s ease-out both}
  .building-panel .place-intro div+div {animation-delay:.11s}
  .place-stage .concept-frame img {animation:drift 8s ease-in-out both paused}
@@ -88,4 +99,31 @@
 @media(max-width:767px){
  #floor-directory:has(.floor-guide) .floor-intro p:first-of-type {display:none}
  #floor-directory .floor-intro .explore-down {margin-top:10px}
+}
+
+/* Fit roof through sidewalk, avoiding the poster copy above and below. */
+@media(max-width:900px) {
+ .plaza-opening .building-panel {
+   --photo-width:clamp(100vw,54svh,126vw);
+   --photo-height:calc(var(--photo-width)*.70);
+   display:block;min-height:0;padding-top:60px;background:#0d0c0a;
+ }
+ .building-panel .frontage {
+   position:relative;top:auto;right:auto;width:100%;height:var(--photo-height);
+   overflow:hidden;animation:none;mask-image:linear-gradient(#000 87%,transparent);
+ }
+ .frontage :is(.street,.facade) {
+   width:var(--photo-width);height:calc(var(--photo-width)*4/3);
+   left:50%;top:-55.5%;translate:-50% 0;
+ }
+ .place-views>.building-panel::before {background:none}
+ .plaza-opening .building-panel .place-intro.container {padding:6px 5.6vw 24px}
+ .building-panel figcaption {inset:calc(60px + var(--photo-height) - 30px) 12px auto auto}
+}
+
+.light-toggle {position:absolute;right:16px;top:84px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #f3dbab85;background:#100f0c99;color:#fff1d5;cursor:pointer;font:500 16px/1 Arial,sans-serif}
+.light-toggle[hidden] {display:none}
+@media(max-width:900px) {
+ .light-toggle {right:12px;top:76px}
+ .plaza-opening #street-title {margin:4px 0 14px}
 }
