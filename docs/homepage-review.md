@@ -32,3 +32,9 @@ Use 90 ms for press feedback, 180 ms for color and hover, 280 ms for menu entry 
 ## Brand rotation and notices
 
 Reuse the internal c37d9db gallery and controls. The existing caption sat beneath the dark photo gradient on desktop. Position the notice at upper left above the overlay. Keep the eight-second cycle through manual selections, including on narrow landscape displays. Pause on keyboard focus, explicit pause, pointer interaction with the destination link or when off screen. Reduced motion starts paused. No added libraries or external assets. Review at /#businesses.
+
+## Walking estimates and lighting progress
+
+The existing timeline and visit template now use a single Web Animations clock for three ten-second phases and the progress divider. Reduced motion shows a static rule. No new dependencies. Internal reuse from 2be7836. Preview at / and /#location.
+
+Source checks on 15 December 2026 used NYC GeoSearch for 167-14 Hillside Avenue, Jamaica, the NY Open Data MTA station entrance table i9wp-a4ja and the Queens GTFS feed at https://www.mta.info/developers. Approximate straight-line distances from the address point were 31 m to a 169 St entry stair, 109 m to eastbound stop 503984, 191 m to westbound stop 505161 and 231 m to eastbound stop 501903. At roughly 75–80 m per minute, rounded up for paths and crossings, allow about 1, 2 and 3–4 minutes respectively. These estimates are not field measurements.

@@ -153,3 +153,12 @@
 @media(max-width:900px) {
  .building-panel figcaption {max-width:26vw;line-height:1.15;text-align:center}
 }
+.light-progress {display:grid;grid-template-columns:repeat(3,1fr);gap:5px;height:3px;background:linear-gradient(to right,#544835 calc(33.333% - 3px),#080808 0 calc(33.333% + 2px),#544835 0 calc(66.666% - 2px),#080808 0 calc(66.666% + 3px),#544835 0)}
+.light-progress span {background:#f0c670;transform-origin:left;transform:scaleX(0)}
+.light-progress .complete {transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.light-progress {height:1px;background:#8a7244}.light-progress span {display:none}}
+#location .walk-time {font-size:15px;color:#e6c994}
+#location .walk-stops p {margin:2px 0}
+#location .walk-stops strong {color:#fff6df;font-weight:500}
+#location .walk-stops p:nth-child(3) {margin-top:12px}
+#location .walk-stops .bus-links {margin-top:14px}

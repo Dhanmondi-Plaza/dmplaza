@@ -44,18 +44,33 @@ const phases = ['day','dusk','night'];
 let paused = reduced.matches;
 let visible = false;
 let phase = 0;
-let timer;
+// One clock drives both the three-part divider and the lighting.
+const bars = [...document.querySelectorAll('.light-progress span')];
+let progress;
 function schedule() {
-  clearInterval(timer);
   toggle.hidden = reduced.matches;
   toggle.textContent = paused ? '▶' : 'Ⅱ';
   toggle.setAttribute('aria-label',paused ? 'Play lighting animation' : 'Pause lighting animation');
-  if (paused || document.hidden || !visible) return;
+  if (paused || document.hidden || !visible) {
+    progress?.pause();
+    return;
+  }
   if (!frame.querySelector('svg')) frame.insertAdjacentHTML('beforeend', scene);
-  timer = setInterval(() => {
+  if (progress) {
+    progress.play();
+    return;
+  }
+  frame.dataset.time = phases[phase];
+  progress = bars[phase].animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+    {duration:10000,fill:'forwards',easing:'linear'});
+  progress.onfinish = () => {
+    progress.cancel();
+    progress = null;
+    bars[phase].classList.add('complete');
     phase = (phase + 1) % phases.length;
-    frame.dataset.time = phases[phase];
-  }, 10000);
+    if (phase === 0) bars.forEach(bar => bar.classList.remove('complete'));
+    schedule();
+  };
 }
 toggle.addEventListener('click', () => { paused = !paused; schedule(); });
 reduced.addEventListener('change', () => { paused = reduced.matches; schedule(); });
@@ -63,5 +78,5 @@ document.addEventListener('visibilitychange', schedule);
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   schedule();
-}).observe(frame);
+}).observe(frame.closest('.building-panel'));
 })();
