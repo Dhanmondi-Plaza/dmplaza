@@ -1,4 +1,4 @@
-.site-nav { padding: 9px clamp(20px, 4vw, 76px); min-height: 66px; background: #111310f2; }
+.site-nav { padding: 9px clamp(20px, 4vw, 76px); min-height: 66px; background: var(--black,#080808); }
 .site-nav .arrival-brand {
   display: inline-flex; flex-direction: row; align-items: center; gap: 9px;
   color: #faf6e8; letter-spacing: -.045em; text-transform: none;
@@ -15,15 +15,15 @@
 @keyframes plaza-progress {from{transform:scaleX(.04)}to{transform:scaleX(.94)}}
 @media(prefers-reduced-motion:no-preference){
  .plaza-body>main,.plaza-body>.careers-shell,#main-content {animation:plaza-rise .4s cubic-bezier(.16,.74,.25,1)}
- html.plaza-pending body::after {content:"";position:fixed;inset:0;z-index:49;pointer-events:none;background:#10110f url('/bio/dm-plaza/logo.png') center/144px auto no-repeat;animation:plaza-cover .24s .48s both}
+ html.plaza-pending body::after {content:"";position:fixed;inset:0;z-index:49;pointer-events:none;background:var(--black,#080808) url('/bio/dm-plaza/logo.png') center/144px auto no-repeat;animation:plaza-cover .24s .48s both}
  @keyframes plaza-cover {from{opacity:0}to{opacity:1}}
  html.plaza-pending .site-nav::after,.plaza-loading::after {content:"";position:absolute;inset:auto 0 0;height:3px;background:#edc579;transform-origin:left;animation:plaza-progress 1.8s .12s ease-out both}
 }
-.plaza-loading {position:relative;display:grid;min-height:65vh;place-items:center;background:#111310;color:#edc579;font:500 36px Georgia,serif}
+.plaza-loading {position:relative;display:grid;min-height:65vh;place-items:center;background:var(--black,#080808);color:#edc579;font:500 36px Georgia,serif}
 .plaza-body {background:#10110f;padding-top:66px}
 html:has(.plaza-body){scroll-padding-top:76px}
 .plaza-nav,.plaza-nav * {box-sizing:border-box}
-.site-nav.plaza-nav {position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;background:#111310f2;backdrop-filter:blur(16px);border-bottom:1px solid #c9a05012;color:#f0ead8;font:400 14px Outfit,'DM Sans',sans-serif;gap:12px}
+.site-nav.plaza-nav {position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;background:var(--black,#080808);border-bottom:1px solid #c9a05012;color:#f0ead8;font:400 14px Outfit,'DM Sans',sans-serif;gap:12px}
 .plaza-nav a,.plaza-nav button,.plaza-nav .nav-right,.plaza-nav .nav-links {display:flex;align-items:center;gap:8px;color:inherit}
 .plaza-nav a,.plaza-nav button {min-height:44px;justify-content:center}
 .plaza-nav .nav-links {gap:clamp(8px,1vw,20px)}
@@ -38,7 +38,7 @@ html:has(.plaza-body){scroll-padding-top:76px}
 @media(max-width:959px){
  .plaza-nav .plaza-toggle {display:flex}
  #plaza-links {display:none}
- #plaza-links[data-open=true] {display:grid;position:absolute;inset:100% 0 auto;background:#111310;padding:20px;max-height:calc(100dvh - 66px);overflow:auto;justify-items:center;gap:18px}
+ #plaza-links[data-open=true] {display:grid;position:absolute;inset:100% 0 auto;background:var(--black,#080808);padding:20px;max-height:calc(100dvh - 66px);overflow:auto;justify-items:center;gap:18px}
  .plaza-nav .nav-links {flex-direction:column}
 }
 @media(max-width:760px){.plaza-body {padding-top:60px}}

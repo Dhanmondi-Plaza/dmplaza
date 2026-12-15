@@ -1,5 +1,5 @@
 /* Keep a clear sightline to the facade, with the lettering on its own side. */
-.plaza-opening .building-panel {background:#100f0c;min-height:min(80svh,940px)}
+.plaza-opening .building-panel {background:var(--black);min-height:min(80svh,940px)}
 .frontage {position:absolute;right:0;top:-58%;width:100%;height:197%;z-index:-2;isolation:isolate;transform-origin:50% 55%}
 .frontage :is(.street,.facade) {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .frontage .street {filter:saturate(.82) contrast(1.04)}
@@ -12,7 +12,7 @@
 [data-time=night] .street{opacity:.85}
 @media(prefers-reduced-motion:no-preference){.street,.glow,.dusk,.night,.frontage{transition:filter 1.8s ease,opacity 1.8s ease,background 1.8s ease}}
 
-.place-views>.building-panel::before {background:linear-gradient(90deg,#100f0c 1%,#100f0cf5 19%,#100f0c94 39%,transparent 67%),linear-gradient(0deg,#0e0d0b9c,transparent 45%)}
+.place-views>.building-panel::before {background:linear-gradient(90deg,var(--black) 28%,#080808e0 34%,#08080894 42%,transparent 67%),linear-gradient(0deg,#0808089c,transparent 45%)}
 .plaza-opening .building-panel .place-intro.container {align-self:center;padding:118px 7vw 52px}
 .plaza-opening #street-title {font:500 clamp(70px,7.3vw,142px)/.88 'Cormorant Garamond',Georgia,serif;letter-spacing:-.047em;max-width:10ch;margin:24px 0}
 .place-panel .concept-floor {display:flex;align-items:center;gap:13px;color:#f4d098;text-transform:uppercase;font:500 12px/1.5 Outfit,sans-serif;letter-spacing:.17em}
@@ -106,7 +106,7 @@
  .plaza-opening .building-panel {
    --photo-width:clamp(100vw,54svh,126vw);
    --photo-height:calc(var(--photo-width)*.70);
-   display:block;min-height:0;padding-top:60px;background:#0d0c0a;
+   display:block;min-height:0;padding-top:60px;background:var(--black);
  }
  .building-panel .frontage {
    position:relative;top:auto;right:auto;width:100%;height:var(--photo-height);
