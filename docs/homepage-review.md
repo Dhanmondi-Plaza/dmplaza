@@ -28,3 +28,7 @@ The shared library has no responsive lighting layer. Reuse the internal Hillside
 ### Motion guidelines
 
 Use 90 ms for press feedback, 180 ms for color and hover, 280 ms for menu entry and 400 ms for page entry. Keep keyboard focus immediate. Start the header progress line after 120 ms and the branded cover after 480 ms, with no artificial delay to navigation. Clear pending state on page restore. Retain the eight-second business gallery independently of the ten-second daylight, dusk and night phases. Crossfade the lighting over 1.8 seconds. Pause when the page or building is out of view. With reduced motion, show daylight and keep navigation feedback static.
+
+## Brand rotation and notices
+
+Reuse the internal c37d9db gallery and controls. The existing caption sat beneath the dark photo gradient on desktop. Position the notice at upper left above the overlay. Keep the eight-second cycle through manual selections, including on narrow landscape displays. Pause on keyboard focus, explicit pause, pointer interaction with the destination link or when off screen. Reduced motion starts paused. No added libraries or external assets. Review at /#businesses.

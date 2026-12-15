@@ -23,12 +23,15 @@
 .building-panel .place-intro div:nth-child(2) p:last-child {font-size:15px;color:#eed29f;margin-top:18px}
 .plaza-opening .explore-down,.place-panel .biz-site-link {display:inline-flex;align-items:center;min-height:46px;font:500 16px/1.3 Outfit,sans-serif;text-decoration:none;color:#fff8eb;border-bottom:1px solid #e8be72;padding:0;margin-top:18px}
 .plaza-opening .explore-down:hover,.place-panel .biz-site-link:hover {color:#f5d498}
-.place-views .concept-frame figcaption,.building-panel figcaption {inset:auto 18px 16px auto;background:#14100caa;font:400 11px/1.4 Outfit,sans-serif;letter-spacing:.04em;padding:4px 8px;color:#f3e9d8}
-.place-views .concept-frame figcaption {bottom:88px;z-index:2}
+.place-views .concept-frame figcaption,.building-panel figcaption {inset:18px auto auto 22px;background:#080808df;font:500 12px/1.4 Outfit,sans-serif;letter-spacing:.025em;padding:5px 9px;color:#fff8eb}
+.building-panel figcaption {top:84px}
+.place-views .concept-frame figcaption {z-index:2}
 .place-panel .concept-copy {padding-block:72px 114px}
 .place-panel .concept-floor {margin-bottom:16px}
 .place-panel .biz-desc {font-size:clamp(16px,1.32vw,21px);line-height:1.55;text-wrap:pretty}
-.place-panel .concept-frame {overflow:hidden}
+/* Keep the notice above the readability gradient, with both photos below it. */
+.place-views .concept-frame {overflow:hidden;isolation:auto;z-index:auto;pointer-events:none}
+.place-views .concept-frame img {z-index:-2}
 .place-panel .concept-frame img {filter:saturate(.88) contrast(1.04)}
 .place-panel .concept-frame .second-shot {position:absolute;inset:0;opacity:0}
 .place-choices .rotation {border:1px solid #ffda9466;border-radius:50%;color:#ffe1a9;margin-inline-start:8px}
@@ -46,8 +49,7 @@
  .building-panel .place-intro div:nth-child(2) {max-width:46ch}
  .building-panel .place-intro div:nth-child(2) p:last-child {margin-top:12px;font-size:14px}
  .place-panel .concept-floor {font-size:11px;letter-spacing:.13em}
- .building-panel figcaption,.place-views .concept-frame figcaption {inset:14px 14px auto auto}
- .building-panel figcaption {top:76px}
+ .building-panel figcaption,.place-views .concept-frame figcaption {inset:14px auto auto 14px}
  .place-panel .concept-copy {padding:106px 5.6vw 96px}
  .place-panel .concept-copy .biz-desc {font-size:16px}
  .place-stage .place-choices {padding-inline:8px;gap:3px}
@@ -118,7 +120,7 @@
  }
  .place-views>.building-panel::before {background:none}
  .plaza-opening .building-panel .place-intro.container {padding:6px 5.6vw 24px}
- .building-panel figcaption {inset:calc(60px + var(--photo-height) - 30px) 12px auto auto}
+ .building-panel figcaption {top:74px;left:10px;font-size:11px;padding:4px 7px}
 }
 
 .light-toggle {position:absolute;z-index:2;right:16px;top:84px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #f3dbab85;background:#100f0c99;color:#fff1d5;cursor:pointer;font:500 16px/1 Arial,sans-serif}
@@ -138,4 +140,16 @@
 }
 @media(max-width:900px) {
  .plaza-opening #street-title.hero-wordmark {width:clamp(134px,18svh,188px);margin:4px auto 24px}
+}
+
+.place-choices .rotation {display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#100f0dee;color:#ffdc96;border-color:#ba985c}
+.place-choices .rotation[hidden] {display:none}
+.place-choices a[aria-current] .selection-mark {height:3px;background:#ffcf72}
+.place-choices a[aria-current] {background:linear-gradient(transparent 55%,#d8ab471c)}
+@media(min-width:960px) {
+ .place-choices .rotation {padding:0 15px;border-radius:24px;font:500 14px Outfit,sans-serif}
+ .place-choices .rotation::after {content:attr(aria-label)}
+}
+@media(max-width:900px) {
+ .building-panel figcaption {max-width:26vw;line-height:1.15;text-align:center}
 }

@@ -151,19 +151,25 @@ function pause() {
 if ('IntersectionObserver' in window) {
   toggle.hidden = false;
   new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .5;
+    // Landscape phones can show the full logo rail with less than half a panel visible.
+    visible = entry.intersectionRatio >= .3;
     schedule();
-  }, {threshold:[0,.5]}).observe(views);
+  }, {threshold:[0,.3]}).observe(views);
   toggle.addEventListener('click', () => {
     playing = !playing;
     hovering = false;
     schedule();
   });
-  explorer.addEventListener('focusin', event => { if (event.target !== toggle) pause(); });
-  explorer.querySelector('.place-choices').addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') {hovering = true; schedule();}
+  // Stop for keyboard readers. A tap on a logo simply starts that brand's interval.
+  explorer.addEventListener('focusin', event => {
+    if (event.target.matches('a:focus-visible')) pause();
   });
-  explorer.querySelector('.place-choices').addEventListener('pointerleave', () => {hovering = false; schedule();});
+  for (const link of explorer.querySelectorAll('.biz-site-link')) {
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') {hovering = true; schedule();}
+    });
+    link.addEventListener('pointerleave', () => {hovering = false; schedule();});
+  }
   reduced.addEventListener('change', pause);
   document.addEventListener('visibilitychange', schedule);
 }
@@ -208,20 +214,20 @@ if (!('onscrollend' in document)) {
 
 function choose(index, focusPanel = false, updateHistory = true) {
   if (index < 0 || index >= panels.length) return;
-  pause();
   if (focusPanel) explorer.scrollIntoView({block:'start'});
   show(index);
+  schedule();
   if (updateHistory && location.hash !== controls[index].hash) history.pushState(null,'',controls[index].hash);
   if (focusPanel) panels[index].focus({preventScroll:true});
 }
 function restore() {
   const i = controls.findIndex(a=>a.hash===location.hash);
   if (i>=0) {
-    pause();
     show(i,false);
+    schedule();
     explorer.scrollIntoView({block:'start',behavior:'instant'});
   }
-  else if (!location.hash) show(0,false);
+  else if (!location.hash) {show(0,false); schedule();}
 }
 
 show(0,false);
