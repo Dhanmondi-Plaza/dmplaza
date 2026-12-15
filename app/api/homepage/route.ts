@@ -1,3 +1,4 @@
+import {receipt,slug} from '../../../features/bio-store';
 import {reserveSignupRequest} from '../../../features/signup-rate-limit';
 import {readBoundedBody} from '../../../features/careers-validation';
 
@@ -23,11 +24,13 @@ export async function POST(request:Request){
     if(page.origin!==url.origin||!['/','/index.html'].includes(page.pathname))return Response.json({error:'Invalid page.'},{status:400});
     const limited=await reserveSignupRequest(request,'homepage');
     if(limited)return limited;
+    const tags=Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].filter(k=>slug(data[k])).map(k=>[k,data[k]]));
     const upstream=await fetch(webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      first_name,last_name,email,phone:sms_consent==='yes'?phone:'',message,interest,
+      ...tags,first_name,last_name,email,phone:sms_consent==='yes'?phone:'',message,interest,
       brand:'DM Plaza',form_name:'Homepage',email_consent,sms_consent,page_url:page.origin + page.pathname
     }),signal:AbortSignal.timeout(10000)});
     if(!upstream.ok)throw new Error(`GHL returned ${upstream.status}`);
+    await receipt(tags.utm_content==='meridian-hill'?'meridian-hill':'dm-plaza',tags.utm_source,tags.utm_campaign,tags.utm_term).catch(()=>console.warn('Bio reporting unavailable'));
     return Response.json({ok:true});
   }catch(error){
     if(error instanceof SyntaxError||error instanceof Error&&['BODY_TOO_LARGE','EMPTY_BODY'].includes(error.message))
