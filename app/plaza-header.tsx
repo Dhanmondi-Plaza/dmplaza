@@ -25,6 +25,7 @@ export default function PlazaHeader(){
       if(saved && Object.hasOwn(labels,saved)) setLang(saved as Locale);
     } catch {}
   },[path]);
+  if (path?.endsWith('/go') || path?.endsWith('/go/')) return null;
   const copy=labels[lang];
   return <nav className="site-nav plaza-nav" aria-label="Main navigation" lang={lang}
     onKeyDown={event=>{if(event.key==='Escape'){setOpen(false);button.current?.focus()}}}

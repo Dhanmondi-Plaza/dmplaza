@@ -1669,7 +1669,7 @@ Object.assign(window.SITE_TRANSLATIONS["hi"], {
     try {
       const fields = Object.fromEntries(new FormData(form));
       const response = await fetch(form.action, {
-        method: 'POST', body: JSON.stringify({...fields,email_consent:emailConsent.checked?'yes':'no',sms_consent:smsConsent.checked?'yes':'no',page_url:location.origin + location.pathname}),
+        method: 'POST', body: JSON.stringify({...fields,...Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>[k,new URLSearchParams(location.search).get(k)||'']).filter(([,v])=>/^[a-zA-Z0-9_-]{1,64}$/.test(v))),email_consent:emailConsent.checked?'yes':'no',sms_consent:smsConsent.checked?'yes':'no',page_url:location.origin + location.pathname}),
         headers: { 'Content-Type':'application/json', Accept: 'application/json' }, signal: controller.signal
       });
       if (!response.ok || (await response.json()).ok !== true) throw new Error('Submission was not accepted');

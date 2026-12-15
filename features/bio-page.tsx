@@ -1,14 +1,16 @@
 'use client';
 
 import {useEffect, useState} from 'react';
-import {brands, languages, linkUrls, text, type BrandId, type Language} from './bio-data';
+import {brands, languages, text, type BrandId, type Language} from './bio-data';
+import {destination,labels} from './bio-links';
 import './bio-page.css';
 
-export default function BioPage({brandId, initialLanguage}: {brandId: BrandId; initialLanguage: Language}) {
+export default function BioPage({brandId, initialLanguage, featured, campaign, query}: {featured:string;campaign:string;query:string;brandId: BrandId; initialLanguage: Language}) {
   const [language, setLanguage] = useState<Language>(initialLanguage);
   const brand = brands[brandId];
   const hasImage = 'image' in brand && brand.image;
-  const hasMicrosite = ['desi-dragon','pearl-and-leaf','natures-bazaar','meridian-hill'].includes(brandId);
+  const links = [...brand.links].sort((a,b)=>Number(b===featured)-Number(a===featured));
+  const params=new URLSearchParams(query);
   const t = (key: keyof typeof text) => text[key][language];
 
   useEffect(() => {
@@ -30,14 +32,15 @@ export default function BioPage({brandId, initialLanguage}: {brandId: BrandId; i
         <h1 className="bio-sr-only">{brandId==='dm-plaza' ? 'Dhanmondi Plaza' : brand.name}</h1><p className="bio-tag">{brand.tag[language]}</p><p className="bio-opening">{t('opening')}</p>
       </header>
       <section id="bio-content" className="bio-content" aria-label={brand.name}>
-        <p className="bio-intro">{t('note')}</p>
+
         {brandId==='top-level-urgent-care'&&<p className="bio-care">{t('care')}</p>}
         <nav className="bio-links" aria-label={brand.name}>
-          {brand.links.map((key, index) => <a key={key} className={index===0 ? 'bio-primary' : ''} href={key==='explore'&&hasMicrosite?`/${brandId}?lang=${language}`:linkUrls[key]}><span>{key==='explore'&&hasMicrosite?t('microsite'):t(key)}</span><span aria-hidden="true">↗</span></a>)}
+          {links.map((key, index) => <a key={key} className={index===0 ? 'bio-primary' : ''} href={destination(brandId,key,params,campaign)}><span>{language==='en'&&key==='updates'&&labels[brandId]?labels[brandId]:key==='explore'&&brandId!=='dm-plaza'?(language==='en'?'Explore '+brand.name:t('microsite')):t(key)}</span><span aria-hidden="true">↗</span></a>)}
         </nav>
         <footer className="bio-footer">
           {hasImage&&<p>{t('concept')}</p>}
           <a href="/">DM Plaza</a><span aria-hidden="true">·</span><a href="/privacy">{t('privacy')}</a>
+          <label className="bio-language">{t('language')} <select value={language} onChange={e=>setLanguage(e.target.value as Language)}>{languages.map((l,i)=><option key={l} value={l}>{['English','বাংলা','Español','简体中文'][i]}</option>)}</select></label>
         </footer>
       </section>
     </div>
