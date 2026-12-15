@@ -25,3 +25,4 @@
  .plaza-body .plaza-masthead h1 {font-size:clamp(42px,12vw,64px);margin:16px 0!important}
  .plaza-body .plaza-masthead p {max-width:none;font-size:16px}
 }
+@media(max-width:340px){.careers-directory .brand-tabs-scroll {margin-right:0;padding-right:0}}

@@ -127,3 +127,15 @@
  .light-toggle {right:12px;top:76px}
  .plaza-opening #street-title {margin:4px 0 14px}
 }
+/* Position the artwork inside the supplied transparent canvas. */
+.plaza-opening #street-title.hero-wordmark {
+  position:relative;width:clamp(190px,27svh,308px);max-width:100%;
+  aspect-ratio:1.34;margin:0 0 30px;pointer-events:none;
+}
+.hero-wordmark img {
+  position:absolute;left:50%;top:50%;translate:-50% -47%;
+  width:228%;max-width:none;height:auto;
+}
+@media(max-width:900px) {
+ .plaza-opening #street-title.hero-wordmark {width:clamp(134px,18svh,188px);margin:4px auto 24px}
+}
