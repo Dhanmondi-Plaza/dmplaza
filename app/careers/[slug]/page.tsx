@@ -1,3 +1,4 @@
+import {cache} from 'react';
 import {notFound} from 'next/navigation';
 import {ApplicationForm} from '../../../features/careers-ui';
 import {jobs,previewEnabled,databaseReady,intakeReady} from '../../../features/careers-server';
@@ -88,12 +89,28 @@ function splitDescription(description:string){
 
 export const dynamic='force-dynamic';
 
-export default async function Page({params,searchParams}:{params:Promise<{slug:string}>;searchParams:Promise<{preview?:string}>}){
-  const {slug}=await params;
-  const preview=previewEnabled()&&((await searchParams).preview==='1'||!databaseReady());
+type JobPageProps={params:Promise<{slug:string}>;searchParams:Promise<{preview?:string}>};
+
+const findJob=cache(async (slug:string,preview:boolean)=>{
   const list=preview?sampleJobs:await jobs();
   const job=list.find(j=>j.slug===slug);
   if(!job)notFound();
+  return {job,preview};
+});
+
+async function jobDetails({params,searchParams}:JobPageProps){
+  const {slug}=await params;
+  const preview=previewEnabled()&&((await searchParams).preview==='1'||!databaseReady());
+  return findJob(slug,preview);
+}
+
+export async function generateMetadata(props:JobPageProps){
+  const {job}=await jobDetails(props);
+  return {title:job.title+' | DM Plaza'};
+}
+
+export default async function Page(props:JobPageProps){
+  const {job,preview}=await jobDetails(props);
   const accepting=!preview&&intakeReady();
   const description=splitDescription(job.description);
   return <>

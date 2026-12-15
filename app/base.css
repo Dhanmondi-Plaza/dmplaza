@@ -1,1 +1,5 @@
 :root{--font-body:'DM Sans';--font-heading:'Cormorant Garamond';--font-bengali:'Noto Sans Bengali'}body{margin:0}a{text-decoration:none}button,input,textarea,select{font:inherit}
+.missing-page{min-height:90svh;display:grid;justify-items:center;align-content:center;gap:16px;padding:96px 20px;background:#090909;color:#fff9ed;text-align:center}
+.missing-page h1{margin:0;color:inherit;font:500 clamp(38px,6vw,76px)/1.1 var(--font-heading),serif}
+.missing-page p,.missing-page a{margin:0;color:#eed29f;font:500 18px/1.5 var(--font-body),sans-serif}
+.missing-page a{padding:12px;text-decoration:underline;text-underline-offset:5px}
