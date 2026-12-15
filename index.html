@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="image" type="image/webp" href="/concepts/dm-plaza-gold.webp" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DM Plaza | Dining, Groceries &amp; Events in Jamaica, Queens</title>
 <meta name="description" content="Discover Dhanmondi Plaza, planned for 167-14 Hillside Avenue in Jamaica, Queens. Explore dining, bubble tea, groceries and events, and get opening updates.">
@@ -377,7 +378,9 @@
   .cookie-choice{position:fixed;z-index:65;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));margin:0;width:min(430px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 8px 32px #0008;padding:20px;background:#181611;color:#f0ead8;border:1px solid #8b7040;border-radius:8px;font-family:'Outfit',sans-serif}
   .cookie-choice[hidden]{display:none}.cookie-choice h2{font:500 20px 'Cormorant Garamond',serif;margin:0 0 8px}.cookie-choice p{font-size:13px;line-height:1.55;margin:0 0 14px;color:#e6decb}.cookie-choice a{color:#e9c986}
   .cookie-actions{display:flex;gap:10px;flex-wrap:wrap}.cookie-actions button{flex:1;min-height:44px;padding:8px 12px;border:1px solid #c9a050;border-radius:3px;background:transparent;color:#f0ead8;cursor:pointer}.cookie-actions button:last-child{background:#c9a050;color:#141310}
-  @media(max-width:760px){.cookie-choice{left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:calc(100% - 24px);padding:16px}}
+  @media(max-width:1023px){
+    .cookie-choice:not(.reopened){position:relative;inset:auto;margin:16px auto;max-height:none;box-shadow:none;z-index:auto}
+    .cookie-choice{left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:calc(100% - 24px);padding:16px}}
 
   @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
   .fade-up{animation:fadeUp .28s ease-out both}
@@ -549,6 +552,8 @@
   }
   .mobile-ig-link {
     display: inline-flex;
+    min-height: 48px;
+    padding-inline: 10px;
     align-items: center;
     gap: 8px;
     font-size: 11px;
@@ -559,7 +564,7 @@
     text-decoration: none;
     transition: color .2s;
   }
-  .mobile-ig-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; flex-shrink: 0; }
+  .mobile-ig-link svg { width: 20px; height: 20px; stroke: currentColor; fill: none; flex-shrink: 0; }
   .mobile-ig-link:hover { color: var(--gold); }
   .mobile-cta-btn {
     font-size: 11px;
@@ -732,6 +737,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   });
   const signupText = {
     bn: {
+      'Visit Desi Dragon':'ডেসি ড্রাগনের ওয়েবসাইট দেখুন',
       'First name *':'নামের প্রথম অংশ *','Last name':'নামের শেষ অংশ','Email address *':'ইমেইল ঠিকানা *',
       'Mobile number (for text updates)':'মোবাইল নম্বর (এসএমএসের জন্য)','What interests you?':'আপনার আগ্রহ কী?',
       'General updates':'সাধারণ আপডেট','Message (optional)':'বার্তা (ঐচ্ছিক)',
@@ -1319,9 +1325,14 @@ Object.assign(window.SITE_TRANSLATIONS["hi"], {
 <main id="main-content" tabindex="-1">
 <section class="place-explorer" id="street" aria-labelledby="street-title">
 
-<div class="place-views plaza-opening"><figure class="building-panel" id="building-view" tabindex="-1"><div class="frontage"><img class="street" src="/_next/image?url=%2Fconcepts%2Fhillside.png&amp;w=1080&amp;q=75" alt="Dhanmondi Plaza" width="1086" height="1448" fetchpriority="high"></div><button class="light-toggle" type="button" hidden aria-label="Pause lighting animation">Ⅱ</button><figcaption>Concept imagery</figcaption><header class="place-intro container"><div><h1 id="street-title" class="hero-wordmark"><img src="/concepts/dm-plaza-gold.png" width="1536" height="1024" alt="DM Plaza — Dhanmondi Plaza" fetchpriority="high"></h1></div>
+<div class="place-views plaza-opening"><figure class="building-panel" id="building-view" tabindex="-1"><div class="frontage"><img class="street" src="/_next/image?url=%2Fconcepts%2Fhillside.png&amp;w=1080&amp;q=75" alt="Dhanmondi Plaza" width="1086" height="1448" fetchpriority="high"></div><button class="light-toggle" type="button" hidden aria-label="Pause lighting animation">Ⅱ</button><figcaption>Concept imagery</figcaption><header class="place-intro container"><div><h1 id="street-title" class="hero-wordmark"><img src="/concepts/dm-plaza-gold.webp" width="960" height="640" alt="DM Plaza — Dhanmondi Plaza" fetchpriority="high"></h1></div>
 <div><p>A restaurant. A grocery store. Bubble tea. An event space. A planned urgent care clinic.</p><p>Built in Jamaica, Queens, by a Bangladeshi family for our community.</p><p>Building opening planned for January–March 2027.</p></div><a class="explore-down" href="#businesses">Explore the plaza ↓</a></header></figure></div>
 <div class="light-progress" aria-hidden="true"><span></span><span></span><span></span></div>
+<section class="cookie-choice" id="cookie-choice" aria-labelledby="cookie-title" hidden>
+  <h2 id="cookie-title">Your privacy choices</h2>
+  <p id="cookie-description">We use essential storage for your language and privacy choices. With your permission, Google Analytics helps us understand visits. <a href="/privacy#cookies">Privacy &amp; cookies</a></p>
+  <div class="cookie-actions"><button type="button" id="cookie-reject">Reject analytics</button><button type="button" id="cookie-accept">Allow analytics</button></div>
+</section>
 <div class="place-stage" id="businesses"><nav class="place-choices" aria-label="Explore the plaza"><a href="#concept-desi-dragon" aria-controls="concept-desi-dragon"><img src="/bio/desi-dragon/logo.png" width="631" height="159" loading="lazy" alt="Desi Dragon"></a><a href="#concept-natures-bazaar" aria-controls="concept-natures-bazaar"><img src="/bio/natures-bazaar/logo.png" width="870" height="490" loading="lazy" alt="Nature’s Bazaar"></a><a href="#concept-pearl-and-leaf" aria-controls="concept-pearl-and-leaf"><img src="/bio/pearl-and-leaf/logo.png" width="797" height="564" loading="lazy" alt="Pearl &amp; Leaf"></a><a href="#concept-meridian-hill" aria-controls="concept-meridian-hill"><img src="/bio/meridian-hill/logo.png" width="960" height="403" loading="lazy" alt="Meridian Hill"></a><a href="#concept-top-level" aria-controls="concept-top-level"><img src="/bio/top-level-urgent-care/logo.png" width="670" height="165" loading="lazy" alt="Top Level Urgent Care"></a><button type="button" class="rotation" hidden aria-label="Pause slideshow"></button><kbd data-slot="kbd-group" aria-hidden="true"><kbd data-slot="kbd">←</kbd><kbd data-slot="kbd">→</kbd></kbd></nav>
 <div class="place-views"><article class="place-panel" tabindex="-1" id="concept-desi-dragon" data-brand="desi-dragon" aria-labelledby="title-desi-dragon">
     <figure class="concept-frame">
@@ -1568,11 +1579,6 @@ Object.assign(window.SITE_TRANSLATIONS["hi"], {
   </div>
 </footer>
 
-<section class="cookie-choice" id="cookie-choice" aria-labelledby="cookie-title" hidden>
-  <h2 id="cookie-title">Your privacy choices</h2>
-  <p id="cookie-description">We use essential storage for your language and privacy choices. With your permission, Google Analytics helps us understand visits. <a href="/privacy#cookies">Privacy &amp; cookies</a></p>
-  <div class="cookie-actions"><button type="button" id="cookie-reject">Reject analytics</button><button type="button" id="cookie-accept">Allow analytics</button></div>
-</section>
 <script>
 (() => {
   const key = 'dm-analytics-choice';
@@ -1610,6 +1616,7 @@ Object.assign(window.SITE_TRANSLATIONS["hi"], {
   function save(value) {
     try { localStorage.setItem(key, JSON.stringify({value, at: Date.now()})); } catch {}
     banner.hidden = true;
+    if (banner.classList.contains('reopened')) document.getElementById('cookie-settings').focus();
     if (value === 'accepted') { startAnalytics(); return; }
     if (document.getElementById('dm-google-analytics')) {
       document.cookie.split(';').forEach(part => {
@@ -1624,7 +1631,7 @@ Object.assign(window.SITE_TRANSLATIONS["hi"], {
   }
   translate();
   document.addEventListener('site-language-change', translate);
-  document.getElementById('cookie-settings').addEventListener('click', () => { translate(); banner.hidden = false; document.getElementById('cookie-reject').focus(); });
+  document.getElementById('cookie-settings').addEventListener('click', () => { translate(); banner.classList.add('reopened'); banner.hidden = false; document.getElementById('cookie-reject').focus(); });
   document.getElementById('cookie-reject').addEventListener('click', () => save('declined'));
   document.getElementById('cookie-accept').addEventListener('click', () => save('accepted'));
   if (choice() === 'accepted') startAnalytics(); else if (!choice()) banner.hidden = false;

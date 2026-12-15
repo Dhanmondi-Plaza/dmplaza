@@ -175,3 +175,8 @@
 @media(min-width:901px) {
  .plaza-opening .building-panel .place-intro.container {width:calc(min(36vw,455px) + 14vw);margin-inline:0;box-sizing:border-box}
 }
+
+@media(max-width:760px){
+ .place-stage .place-choices a {min-height:56px;padding-inline:2px}
+ .place-stage .place-choices img {height:38px}
+}

@@ -42,3 +42,7 @@ Source checks on 15 December 2026 used NYC GeoSearch for 167-14 Hillside Avenue,
 ## Mobile motion parity
 
 Reuse the existing approach, drift and scene transition presets from e73aef4, for internal DM Plaza use. The earlier mobile crop disabled approach and the short-screen scroll guard also suppressed transitions. Keep the 4.6-second easing and use a 3% mobile zoom with the origin biased toward the roof to preserve the full facade. Leave scroll settling on taller screens only. No new assets or libraries. Reduced motion keeps the static opening and manual gallery. Review on / and /#businesses.
+
+## Mobile audit preview
+
+Internal reuse of the homepage, gallery, Careers filters and root layout from f39db81. The shared catalog has no missing-page template. Use the existing header, type and colors with one home link. No new dependencies or motion presets. Mobile consent flows below the introduction and Careers filters wrap. Owner review pending on codex/plaza-mobile-audit.
