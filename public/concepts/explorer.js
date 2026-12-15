@@ -20,7 +20,8 @@ for (const link of controls) {
   marker.setAttribute('aria-hidden','true');
   link.append(marker);
 }
-const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 611px)');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const tallViewport = matchMedia('(min-height: 611px)');
 let current = -1;
 let reveal;
 let departure;
@@ -195,7 +196,7 @@ if (!('onscrollend' in document)) {
   document.addEventListener('scrollend', () => {
     const delta = scrollY - settledY;
     settledY = scrollY;
-    const shouldSettle = gesture && motion.matches;
+    const shouldSettle = gesture && motion.matches && tallViewport.matches;
     gesture = false;
     if (!shouldSettle || Math.abs(delta) < 32) return;
     const offsets = scenes.map((scene,i) => scene.getBoundingClientRect().top - (i ? header.offsetHeight : 0));

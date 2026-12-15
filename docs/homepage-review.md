@@ -38,3 +38,7 @@ Reuse the internal c37d9db gallery and controls. The existing caption sat beneat
 The existing timeline and visit template now use a single Web Animations clock for three ten-second phases and the progress divider. Reduced motion shows a static rule. No new dependencies. Internal reuse from 2be7836. Preview at / and /#location.
 
 Source checks on 15 December 2026 used NYC GeoSearch for 167-14 Hillside Avenue, Jamaica, the NY Open Data MTA station entrance table i9wp-a4ja and the Queens GTFS feed at https://www.mta.info/developers. Approximate straight-line distances from the address point were 31 m to a 169 St entry stair, 109 m to eastbound stop 503984, 191 m to westbound stop 505161 and 231 m to eastbound stop 501903. At roughly 75–80 m per minute, rounded up for paths and crossings, allow about 1, 2 and 3–4 minutes respectively. These estimates are not field measurements.
+
+## Mobile motion parity
+
+Reuse the existing approach, drift and scene transition presets from e73aef4, for internal DM Plaza use. The earlier mobile crop disabled approach and the short-screen scroll guard also suppressed transitions. Keep the 4.6-second easing and use a 3% mobile zoom with the origin biased toward the roof to preserve the full facade. Leave scroll settling on taller screens only. No new assets or libraries. Reduced motion keeps the static opening and manual gallery. Review on / and /#businesses.
