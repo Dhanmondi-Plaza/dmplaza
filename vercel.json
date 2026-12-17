@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ],
   "framework": "nextjs",
   "buildCommand": "npm run build",
   "outputDirectory": ".next"
