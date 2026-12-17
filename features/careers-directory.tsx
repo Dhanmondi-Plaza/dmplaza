@@ -46,12 +46,6 @@ function validFilters(filters:Filters,jobs:Job[]):Filters{
   const selectedEmployment=employmentOptions(brandJobs,selectedDepartment).some(type=>type===filters.employment)?filters.employment:'all';
   return {...filters,department:selectedDepartment,employment:selectedEmployment};
 }
-function pay(job:Job){
-  const value=job.compensation||'';
-  const amount=value.match(/\$\s*([\d,]+)/);
-  const unit=/per hour|hourly/i.test(value)?'hour':/per year|salary|annual/i.test(value)?'year':null;
-  return amount&&unit?{value:Number(amount[1].replace(/,/g,'')),unit}:null;
-}
 function readFilters(){
   const query=new URLSearchParams(window.location.search);
   const brand=canonicalBrand(query.get('brand')||'all');
@@ -62,7 +56,7 @@ function readFilters(){
     brand:brands.some(item=>item.key===brand)?brand:'all',
     department,
     employment:employmentTypes.some(item=>item===employment)?employment:'all',
-    sort:['priority','title','pay'].includes(sort)?sort:'priority',
+    sort:['priority','title'].includes(sort)?sort:'priority',
   };
 }
 function jobUrl(job:Job,preview:boolean){return '/careers/'+encodeURIComponent(job.slug)+(preview?'?preview=1':'')}
@@ -83,11 +77,8 @@ export function CareersList({jobs,preview,accepting}:{jobs:Job[];preview:boolean
     (filters.department==='all'||department(job)===filters.department)&&
     matchesEmployment(job,filters.employment)
   );
-  const units=base.map(pay);
-  const canSortPay=base.length>0&&units.every(Boolean)&&new Set(units.map(item=>item?.unit)).size===1;
   const results=[...base].sort((a,b)=>{
     if(filters.sort==='title')return a.title.localeCompare(b.title);
-    if(filters.sort==='pay'&&canSortPay)return (pay(b)?.value||0)-(pay(a)?.value||0)||priority(a)-priority(b);
     return priority(a)-priority(b)||b.created_at.localeCompare(a.created_at);
   });
   const selectedIndex=brands.findIndex(item=>item.key===filters.brand);
@@ -112,9 +103,6 @@ export function CareersList({jobs,preview,accepting}:{jobs:Job[];preview:boolean
     const url=window.location.pathname+(query.size?'?'+query.toString():'')+window.location.hash;
     if(url!==window.location.pathname+window.location.search+window.location.hash)window.history.replaceState(null,'',url);
   },[filters,ready]);
-  useEffect(()=>{
-    if(filters.sort==='pay'&&!canSortPay)setFilters(current=>({...current,sort:'priority'}));
-  },[filters.sort,canSortPay]);
   const update=(key:keyof Filters,value:string)=>setFilters(current=>{
     const next={...current,[key]:value};
     if(key==='brand')return {...next,department:'all',employment:'all'};
@@ -163,7 +151,7 @@ export function CareersList({jobs,preview,accepting}:{jobs:Job[];preview:boolean
         <div className="directory-controls">
           <label>Department<select value={filters.department} onChange={event=>update('department',event.target.value)}><option value="all">All Departments</option>{availableDepartments.map(value=><option key={value}>{value}</option>)}</select></label>
           <label>Employment type<select value={filters.employment} onChange={event=>update('employment',event.target.value)}><option value="all">All Types</option>{availableEmployment.map(value=><option key={value}>{value}</option>)}</select></label>
-          <label>Sort by<select value={filters.sort} onChange={event=>update('sort',event.target.value)}><option value="priority">Hiring Priority</option><option value="title">Job Title A–Z</option><option value="pay" disabled={!canSortPay}>Compensation: high to low{canSortPay?'':' (mixed pay types)'}</option></select></label>
+          <label>Sort by<select value={filters.sort} onChange={event=>update('sort',event.target.value)}><option value="priority">Hiring Priority</option><option value="title">Job Title A–Z</option></select></label>
         </div>
         <div className="results-toolbar"><p aria-live="polite" aria-atomic="true"><strong>{results.length}</strong> matching {results.length===1?'position':'positions'}</p>{hasFilters&&<button type="button" className="directory-reset" onClick={()=>setFilters(defaults)}>Reset Filters</button>}</div>
         {results.length>0?<div className="job-rows">{results.map(job=><a className={'job-row brand-'+brandClass(job.brand)} key={job.id} href={jobUrl(job,preview)} aria-label={'View position: '+job.title+' at '+displayBrand(job.brand)}>

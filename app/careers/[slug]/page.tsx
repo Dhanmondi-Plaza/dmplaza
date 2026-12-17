@@ -1,6 +1,6 @@
 import {notFound} from 'next/navigation';
 import {ApplicationForm} from '../../../features/careers-ui';
-import {jobs,previewEnabled,databaseReady,intakeReady} from '../../../features/careers-server';
+import {jobs,publicJobs,previewEnabled,databaseReady,intakeReady} from '../../../features/careers-server';
 import {sampleJobs} from '../../../features/careers-domain';
 
 const sectionHeaders=new Set([
@@ -91,7 +91,7 @@ export const dynamic='force-dynamic';
 export default async function Page({params,searchParams}:{params:Promise<{slug:string}>;searchParams:Promise<{preview?:string}>}){
   const {slug}=await params;
   const preview=previewEnabled()&&((await searchParams).preview==='1'||!databaseReady());
-  const list=preview?sampleJobs:await jobs();
+  const list=publicJobs(preview?sampleJobs:await jobs());
   const job=list.find(j=>j.slug===slug);
   if(!job)notFound();
   const accepting=!preview&&intakeReady();
