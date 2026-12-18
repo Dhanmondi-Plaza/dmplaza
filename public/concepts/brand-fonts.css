@@ -1,0 +1,25 @@
+
+/* Preview: local brand fonts. The layout, photography and rotation stay with the plaza. */
+@font-face{font-family:"Plaza Cinzel";src:url("./brand-type/cinzel.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plaza Montserrat";src:url("./brand-type/montserrat.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plaza Lobster";src:url("./brand-type/lobster.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plaza DM Sans";src:url("./brand-type/dmsans.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plaza Playfair Display";src:url("./brand-type/playfairdisplay.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plaza DM Serif Display";src:url("./brand-type/dmserifdisplay.woff2") format("woff2");font-weight:400;font-display:swap}
+
+.place-stage [data-brand="desi-dragon"] {--display-type:"Plaza Cinzel",Georgia,serif;--reading-type:"Plaza Montserrat",sans-serif;--warm:#ffc488;--ink-tone:#fff1df;--display-weight:600}
+.place-stage [data-brand="natures-bazaar"] {--display-type:"Plaza Lobster",Georgia,serif;--reading-type:"Plaza DM Sans",sans-serif;--warm:#b8e99e;--ink-tone:#f0f9de}
+.place-stage [data-brand="pearl-and-leaf"] {--display-type:"Plaza Playfair Display",Georgia,serif;--reading-type:"Plaza Montserrat",sans-serif;--warm:#b9edd4;--ink-tone:#fff2dd;--display-weight:600}
+.place-stage [data-brand="meridian-hill"] {--display-type:Georgia,serif;--reading-type:Georgia,serif;--warm:#f4d396;--ink-tone:#fff6e8}
+.place-stage [data-brand="top-level"] {--display-type:"Plaza DM Serif Display",Georgia,serif;--reading-type:"Plaza DM Sans",sans-serif;--warm:#a7e5ff;--ink-tone:#eaf7ff}
+.place-stage .place-panel .concept-copy .concept-floor,
+.place-stage .place-panel .concept-copy .biz-site-link {
+  color:var(--warm); font-family:var(--display-type); font-weight:var(--display-weight,400);
+  border-color:currentColor; line-height:1.3; text-shadow:0 1px 6px #000;
+}
+.place-stage .place-panel .concept-copy .concept-floor {font-size:clamp(15px,1.26vw,21px);letter-spacing:.06em;text-transform:none}
+.place-stage .place-panel .concept-copy .biz-site-link {font-size:clamp(18px,1.56vw,24px)}
+.place-stage .place-panel .concept-copy .biz-site-link:hover {color:white}
+.place-stage .place-panel .concept-copy .biz-desc {font-family:var(--reading-type);color:var(--ink-tone);max-width:min(100%, 32rem);text-shadow:0 2px 8px #000,0 1px 3px #000}
+.place-stage .place-panel[data-brand="natures-bazaar"] .concept-copy :is(.concept-floor,.biz-site-link){letter-spacing:0;font-size:clamp(21px,1.8vw,28px)}
+.place-stage .place-panel[data-brand="meridian-hill"] .concept-copy .biz-site-link {font-style:italic}
