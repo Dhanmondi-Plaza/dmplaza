@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>QA Studio · DM Plaza</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121416;color:#fbf6eb;font:16px/1.5 system-ui}main{max-width:1420px;margin:auto;padding:clamp(16px,4vw,64px)}header,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{justify-content:space-between;border-bottom:1px solid #45484a;padding-bottom:18px}small{color:#edc787;letter-spacing:.16em}h1{font:normal 40px Georgia;margin:6px 0}h2{font-size:19px;margin:0 0 12px}p{color:#ccd1d4}button,select,textarea,input{font:inherit;color:inherit;border-radius:7px;border:1px solid #74797c;background:#24272b;padding:10px;max-width:100%;min-height:44px}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}button:hover:enabled{border-color:#ffd17f}button.primary{background:#ffda96;color:#17130e;font-weight:650}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #99d6fc;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:28px;margin:24px 0}
+section,aside{min-width:0}.viewer{background:#08090a;display:grid;place-items:center;min-height:260px;border:1px solid #45484a;border-radius:10px;overflow:hidden;margin-bottom:14px}
+#frame{position:relative;max-width:100%;width:fit-content;margin:auto}video{display:block;max-width:100%;max-height:62vh;cursor:crosshair}#pin{position:absolute;width:26px;height:26px;border:3px solid white;background:#f23130aa;border-radius:50%;box-shadow:0 0 0 2px #161616;transform:translate(-50%,-50%);pointer-events:none}
+input[type=range]{flex:1;min-width:95px;accent-color:#ffda96}label{display:block;margin-bottom:12px}select,textarea{display:block;width:100%;margin-top:5px}textarea{resize:vertical}article{border-top:1px solid #45484a;padding:14px 0;overflow-wrap:anywhere}article p{white-space:pre-wrap}#empty{padding:24px;text-align:center}#status{min-height:24px;color:#ffda96}a{color:#ffda96}article button+button{margin-left:8px}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}h1{font-size:32px}}
+</style>
+<main><header><div><small>DM PLAZA / INTERNAL REVIEW</small><h1>QA Studio</h1></div><button id="download" disabled>Export review</button></header>
+<p>Use a recording without personal data. Video and notes stay in this tab. Export before closing to keep your notes and marked frames.</p>
+<div class="bar"><input type="file" aria-label="Open a video" id="file" accept="video/*"><button id="record" hidden>Record a tab</button><a id="clip" hidden download>Save video</a></div>
+<div class="grid"><section aria-label="Recording">
+<div class="viewer"><p id="empty">Open a video, then tap the spot you want to flag.</p><div id="frame" hidden><video id="video" playsinline muted aria-label="Review clip"></video><span id="pin" hidden></span></div></div>
+<div class="bar"><button id="play" disabled>Play</button><input aria-label="Seek video" type="range" id="seek" min="0" max="1" step=".01" value="0" disabled><output id="time">0:00.0</output></div>
+<p id="status" role="status">Select a moment to begin.</p></section>
+<aside><h2>Flag a moment</h2><label>Website<select id="site"><option>DM Plaza</option><option>Meridian Hill</option><option>Desi Dragon</option><option>Pearl &amp; Leaf</option><option>Nature’s Bazaar</option></select></label>
+<label>Impact<select id="impact"><option>Blocks a task</option><option selected>Confusing</option><option>Visual detail</option></select></label>
+<label>What happened?<textarea id="note" rows="4" placeholder="Device and page, what you did, what happened, what you expected"></textarea></label>
+<div class="bar"><button class="primary" id="save" disabled>Save note</button><button id="clear" disabled>Clear pin</button></div></aside></div>
+<h2 id="heading">Notes (0)</h2><div id="list"></div></main>
+<script>
+const $=id=>document.getElementById(id),v=$('video'),notes=[];
+let pin,source,filename,recorder;
+const stamp=t=>Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0');
+function mark(point){
+  pin=point;$('clear').disabled=!point;$('pin').hidden=!point;
+  if(point)Object.assign($('pin').style,{left:point.x*100+'%',top:point.y*100+'%'});
+}
+function load(file){
+  if(source)URL.revokeObjectURL(source);
+  source=URL.createObjectURL(file);filename=file.name;v.src=source;
+  $('clip').href=source;$('clip').download=filename;$('clip').hidden=false;
+  $('frame').hidden=false;$('empty').hidden=true;mark(null);
+  $('save').disabled=$('play').disabled=$('seek').disabled=true;
+}
+$('file').onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
+v.onerror=()=>{$('status').textContent='Cannot read this video. Try MP4 or WebM.'};
+v.onloadeddata=()=>{
+  if(!Number.isFinite(v.duration)){v.currentTime=1e8;v.addEventListener('seeked',()=>v.currentTime=0,{once:true})}
+  $('save').disabled=$('play').disabled=false;
+  $('status').textContent='Tap the video to pause and pin a detail, or pause to note the whole frame.';
+};
+v.ondurationchange=()=>{if(Number.isFinite(v.duration)){$('seek').max=v.duration;$('seek').disabled=false}};
+v.ontimeupdate=()=>{$('seek').value=v.currentTime;$('time').textContent=stamp(v.currentTime)};
+$('play').onclick=()=>v.paused?v.play():v.pause();
+v.onplay=()=>{mark(null);$('play').textContent='Pause'};
+v.onpause=()=>$('play').textContent='Play';
+$('seek').oninput=e=>{v.pause();mark(null);v.currentTime=Number(e.target.value)};
+v.onclick=e=>{v.pause();const r=v.getBoundingClientRect();mark({x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height});$('note').focus({preventScroll:true})};
+$('clear').onclick=()=>mark(null);
+$('note').onfocus=()=>v.pause();
+function render(){
+  $('list').replaceChildren();$('heading').textContent='Notes ('+notes.length+')';$('download').disabled=!notes.length;
+  for(const n of notes){
+    const row=document.createElement('article'),go=document.createElement('button'),remove=document.createElement('button'),p=document.createElement('p');
+    go.textContent=n.label;go.onclick=()=>{if(n.source!==source){$('status').textContent='Open the exported review to see frames from earlier clips.';return}v.pause();v.currentTime=n.t;mark(n.point);v.scrollIntoView({block:'center'})};
+    remove.textContent='Remove';remove.onclick=()=>{notes.splice(notes.indexOf(n),1);render()};
+    p.textContent=n.text;row.append(go,remove,p);$('list').append(row);
+  }
+}
+$('save').onclick=()=>{
+  v.pause();if(!$('note').value.trim())return $('note').focus();
+  if(v.seeking||v.readyState<2){$('status').textContent='Wait for the frame to load, then save again.';return}
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),scale=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight));
+  const w=canvas.width=Math.round(v.videoWidth*scale),h=canvas.height=Math.round(v.videoHeight*scale);
+  ctx.drawImage(v,0,0,w,h);
+  if(pin){ctx.beginPath();ctx.arc(pin.x*w,pin.y*h,Math.max(8,w*.022),0,Math.PI*2);for(const [color,size] of [['white',7],['red',4]]){ctx.strokeStyle=color;ctx.lineWidth=size;ctx.stroke()}}
+  notes.push({source,t:v.currentTime,point:pin,label:[$('site').value,stamp(v.currentTime),$('impact').value].join(' · '),text:$('note').value.trim(),file:filename,image:canvas.toDataURL('image/jpeg',.88)});
+  $('note').value='';mark(null);render();$('status').textContent='Saved in this tab. Export to share the marked frames.';
+};
+$('download').onclick=()=>{
+  const doc=document.implementation.createHTMLDocument('DM Plaza QA review');
+  for(const n of notes){
+    const h=doc.createElement('h2'),p=doc.createElement('p'),img=doc.createElement('img');
+    h.textContent=n.label;p.textContent=n.file+' — '+n.text;p.style.whiteSpace='pre-wrap';img.src=n.image;img.alt='Reviewed frame';img.style.maxWidth='100%';doc.body.append(h,p,img);
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">',doc.body.outerHTML],{type:'text/html'}));a.download='DM-Plaza-review.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+if(navigator.mediaDevices?.getDisplayMedia&&window.MediaRecorder){
+  $('record').hidden=false;
+  $('record').onclick=async()=>{
+    if(recorder?.state==='recording'){recorder.stop();return}
+    let stream;
+    try{
+      stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+      const chunks=[];recorder=new MediaRecorder(stream);
+      recorder.ondataavailable=e=>chunks.push(e.data);
+      recorder.onstop=()=>{
+        stream.getTracks().forEach(t=>t.stop());$('record').textContent='Record a tab';$('file').disabled=false;
+        const type=recorder.mimeType;
+        load(new File(chunks,'review-'+Date.now()+(type.includes('mp4')?'.mp4':'.webm'),{type}));
+      };
+      stream.getVideoTracks()[0].onended=()=>{if(recorder.state==='recording')recorder.stop()};
+      recorder.start();$('record').textContent='Stop recording';$('file').disabled=true;
+    }catch{stream?.getTracks().forEach(t=>t.stop());$('status').textContent='Recording unavailable. Open a saved video instead.'}
+  }
+}
+</script></html>

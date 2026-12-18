@@ -7,3 +7,4 @@ public/index.html
 next-env.d.ts
 *.tsbuildinfo
 .vercel
+public/qa-studio.html
