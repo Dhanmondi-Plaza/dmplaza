@@ -23,3 +23,13 @@
 .place-stage .place-panel .concept-copy .biz-desc {font-family:var(--reading-type);color:var(--ink-tone);max-width:min(100%, 32rem);text-shadow:0 2px 8px #000,0 1px 3px #000}
 .place-stage .place-panel[data-brand="natures-bazaar"] .concept-copy :is(.concept-floor,.biz-site-link){letter-spacing:0;font-size:clamp(21px,1.8vw,28px)}
 .place-stage .place-panel[data-brand="meridian-hill"] .concept-copy .biz-site-link {font-style:italic}
+@media(max-width:900px){
+  .place-stage .place-choices {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .place-stage .place-choices .rotation:not(:focus-visible) {
+    position:absolute;clip-path:inset(50%);width:1px;height:1px;min-width:0;min-height:0;
+    padding:0;border:0;overflow:hidden;pointer-events:none;
+  }
+  .place-stage .place-choices .rotation:focus-visible {
+    position:absolute;right:10px;bottom:100%;background:#090909;
+  }
+}

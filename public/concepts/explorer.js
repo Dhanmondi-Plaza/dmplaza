@@ -96,6 +96,7 @@ function show(index, animate = true) {
 // Rotate only the visible brand gallery. Never move the document or its history.
 const toggle = explorer.querySelector('.rotation');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const mobileRail = matchMedia('(max-width: 900px)');
 let playing = !reduced.matches;
 let visible = false;
 let timer;
@@ -161,7 +162,10 @@ if ('IntersectionObserver' in window) {
     hovering = false;
     schedule();
   });
-  // Stop for keyboard readers. A tap on a logo simply starts that brand's interval.
+  // Keyboard readers and mobile visitors can hold a concept for reading.
+  views.addEventListener('click', () => {
+    if (mobileRail.matches) pause();
+  });
   explorer.addEventListener('focusin', event => {
     if (event.target.matches('a:focus-visible')) pause();
   });
@@ -215,6 +219,7 @@ if (!('onscrollend' in document)) {
 
 function choose(index, focusPanel = false, updateHistory = true) {
   if (index < 0 || index >= panels.length) return;
+  if (mobileRail.matches) playing = false;
   if (focusPanel) explorer.scrollIntoView({block:'start'});
   show(index);
   schedule();
@@ -224,6 +229,7 @@ function choose(index, focusPanel = false, updateHistory = true) {
 function restore() {
   const i = controls.findIndex(a=>a.hash===location.hash);
   if (i>=0) {
+    if (mobileRail.matches) playing = false;
     show(i,false);
     schedule();
     explorer.scrollIntoView({block:'start',behavior:'instant'});
