@@ -8,7 +8,7 @@
 .place-stage:has(.is-interactive) .place-views {isolation:isolate}
 .place-views .concept-frame,.building-panel>img {position:absolute;inset:0;margin:0;width:100%;height:100%;min-height:0;z-index:-2}
 .place-views .concept-frame img,.building-panel>img {width:100%;height:100%;object-fit:cover}
-.place-panel[data-brand="natures-bazaar"] .concept-logo,.place-choices a[href="#concept-natures-bazaar"] img {filter:drop-shadow(0 0 1px #eee6c7)}
+.place-panel[data-brand="natures-bazaar"] .concept-logo,.place-choices a[href="#concept-natures-bazaar"] img {filter:brightness(2.5) drop-shadow(0 1px 2px #000)}
 .place-views> *::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#070707db,transparent 75%),linear-gradient(0deg,#090909 1%,#090909ba 24%,transparent 74%)}
 .place-intro.container,.place-panel .concept-copy {width:100%;max-width:none;margin:0;align-self:end;padding:100px clamp(24px,7vw,140px) clamp(120px,15vh,160px);color:#fff8eb;text-shadow:0 2px 14px #000}
 .place-intro h1 {font:500 clamp(58px,8vw,158px)/.97 'Cormorant Garamond',Georgia,serif;letter-spacing:-.045em;margin:8px 0 16px;max-width:12ch;color:inherit}
@@ -26,6 +26,7 @@
 .building-panel figcaption,.place-views .concept-frame figcaption {position:absolute;inset:80px auto auto 20px;font-size:12px;background:#090909ba;color:#fff;padding:3px 8px}
 .place-explorer a:focus-visible {outline:3px solid #ffe196;outline-offset:-3px}
 .rotation {background:transparent;border:1px solid #79643d;color:#f1d598;align-self:center;min-width:44px;min-height:44px;font-size:16px;cursor:pointer}
+.place-choices .rotation {order:1}
 .rotation:focus-visible {outline:2px solid #ffe196}
 @media(max-width:900px){
  .place-choices {display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 44px;align-items:center}

@@ -151,6 +151,8 @@ function pause() {
   schedule();
 }
 if ('IntersectionObserver' in window) {
+  // Put the control first in the tab sequence without moving the logo rail.
+  controls[0].before(toggle);
   toggle.hidden = false;
   new IntersectionObserver(([entry]) => {
     // Landscape phones can show the full logo rail with less than half a panel visible.
@@ -159,22 +161,27 @@ if ('IntersectionObserver' in window) {
   }, {threshold:[0,.3]}).observe(views);
   toggle.addEventListener('click', () => {
     playing = !playing;
+    // Explicit Play overrides the current hover until the next pointer entry.
     hovering = false;
     schedule();
   });
-  // Keyboard readers and mobile visitors can hold a concept for reading.
   views.addEventListener('click', () => {
     if (mobileRail.matches) pause();
   });
   explorer.addEventListener('focusin', event => {
-    if (event.target.matches('a:focus-visible')) pause();
+    if (event.target.matches(':focus-visible')) pause();
   });
-  for (const link of explorer.querySelectorAll('.biz-site-link')) {
-    link.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') {hovering = true; schedule();}
-    });
-    link.addEventListener('pointerleave', () => {hovering = false; schedule();});
-  }
+  // Hover is temporary. It must never undo a selection or explicit pause.
+  explorer.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    hovering = true;
+    schedule();
+  });
+  explorer.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    hovering = false;
+    schedule();
+  });
   reduced.addEventListener('change', pause);
   document.addEventListener('visibilitychange', schedule);
 }
@@ -219,7 +226,7 @@ if (!('onscrollend' in document)) {
 
 function choose(index, focusPanel = false, updateHistory = true) {
   if (index < 0 || index >= panels.length) return;
-  if (mobileRail.matches) playing = false;
+  playing = false;
   if (focusPanel) explorer.scrollIntoView({block:'start'});
   show(index);
   schedule();
@@ -229,7 +236,7 @@ function choose(index, focusPanel = false, updateHistory = true) {
 function restore() {
   const i = controls.findIndex(a=>a.hash===location.hash);
   if (i>=0) {
-    if (mobileRail.matches) playing = false;
+    playing = false;
     show(i,false);
     schedule();
     explorer.scrollIntoView({block:'start',behavior:'instant'});
