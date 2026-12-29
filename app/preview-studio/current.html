@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193728">
+  <meta name="description" content="Pearl & Leaf is a tea and café experience taking shape at DM Plaza in Jamaica, Queens. Explore the plans and follow its progress toward opening.">
+  <link rel="canonical" href="https://www.pearlandleafnyc.com/">
+  <link rel="icon" href="/studio/lab/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>:root{--green:#193728;--green-2:#315b39;--cream:#f6f4ec;--white:#fffefa;--ink:#193326;--muted:#4b6353;--line:#c9d2c3;--gold:#b49b66}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.6}
+img{max-width:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ab7629;outline-offset:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:10;background:#fff;padding:10px}
+.skip-link:focus{left:12px}
+.wrap{max-width:1160px;margin:auto;padding-left:28px;padding-right:28px}
+.plaza-bar{min-height:34px;background:#10221c;color:#f4ebd8;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:2px max(28px,calc((100vw - 1104px)/2));font-size:11px;letter-spacing:.04em}
+.plaza-bar a{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.plaza-logo-frame{display:block;position:relative;width:30px;height:22px;overflow:hidden;flex:none}
+.plaza-logo-frame img{position:absolute;display:block;width:62px;max-width:none;height:auto;left:-17px;top:-10px}
+.plaza-visit{opacity:.85}
+.site-header{background:var(--white);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1160px;min-height:103px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.brand-logo{display:block;position:relative;flex:none;width:148px;height:96px;overflow:hidden}
+.brand-logo img{position:absolute;display:block;width:252px;max-width:none;height:auto;left:-51px;top:-32px}
+.site-header nav{display:flex;align-items:center;gap:30px;margin-left:auto}
+.site-header nav a{text-decoration:none;font-size:13px;font-weight:600}
+.site-header nav a:hover,.text-link:hover,footer a:hover{text-decoration:underline}
+.language select{min-height:42px;max-width:112px;border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--ink);font:600 13px "DM Sans",Arial,sans-serif;padding:8px 10px;cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:54px;padding-top:72px;padding-bottom:74px}
+.eyebrow{margin:0 0 18px;font-size:11px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--green-2)}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.025em;line-height:1.05}
+h1{font-size:clamp(3.8rem,6vw,6.5rem);margin:0 0 23px}
+h1 em{font-weight:500;color:var(--green-2)}
+h2{font-size:clamp(2.7rem,4vw,4.2rem);margin:0 0 16px}
+.intro{font-size:17px;line-height:1.75;max-width:560px;color:var(--muted);margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:4px;font-size:13px;font-weight:600;text-decoration:none;transition:background .18s,transform .18s}
+.button:hover{transform:translateY(-2px)}
+.primary{background:var(--green);color:#fff}
+.primary:hover{background:#2c5739}
+.secondary{border:1px solid var(--green);color:var(--green)}
+.secondary:hover{background:#e5ebdf}
+.hero-note{margin:24px 0 0;color:var(--muted);font-size:12px}
+.hero-image{margin:0;position:relative}
+.hero-image img{display:block;width:100%;height:485px;object-fit:cover;border-radius:6px}
+.hero-image figcaption{position:absolute;bottom:0;left:0;right:0;background:#10221ce3;color:#fff;font-size:12px;padding:11px 15px;border-radius:0 0 6px 6px}
+.section{padding:74px 0}
+.vision{background:#e9ede5}
+.section-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px}
+.section-lead,.progress-copy p{max-width:550px;font-size:16px;line-height:1.75;margin:0;color:var(--muted)}
+.offer-list{list-style:none;margin:0;padding:0}
+.offer-list li{display:flex;gap:22px;align-items:center;border-bottom:1px solid #b8c8b8;padding:17px 0;font-size:18px}
+.offer-list li:first-child{border-top:1px solid #b8c8b8}
+.offer-list span{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;color:var(--green-2)}
+.offer-list strong{font-weight:500}
+.progress{background:var(--white)}
+.progress-copy p+p{margin-top:16px}
+.progress-copy .muted{font-size:14px}
+.text-link{display:inline-block;margin-top:23px;color:var(--green);font-weight:600;text-underline-offset:4px}
+.contact{background:var(--green);color:#fff;padding:55px 0}
+.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.contact .eyebrow{color:#d7c492}
+.contact h2{max-width:650px}
+.contact-inner>div>p:last-child{margin:0;color:#d9e4d8}
+.light{background:#fff;color:var(--green);flex:none}
+.notify-form{width:min(100%,440px)}
+.notify-form label{display:block;margin-bottom:7px;font-size:13px;font-weight:600}
+.notify-fields{display:flex;gap:9px}
+.notify-fields input{min-width:0;flex:1;min-height:48px;border:1px solid #c9d2c3;border-radius:4px;padding:10px 13px;background:#fff;color:var(--ink);font:inherit}
+.notify-fields button{border:0;cursor:pointer;white-space:nowrap}
+.notify-fields button:disabled{opacity:.65;cursor:wait;transform:none}
+.contact .notify-consent,.contact .notify-status{margin:10px 0 0;color:#d9e4d8;font-size:12px;line-height:1.5}
+.contact .notify-status:empty{margin-top:0}
+footer{background:#10221c;color:#e9eee6}
+.footer-inner{display:flex;align-items:center;gap:30px;padding-top:27px;padding-bottom:27px;font-size:13px}
+.footer-inner>span{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px}
+.footer-inner>div{display:flex;gap:22px;margin-left:auto}
+footer a{text-decoration:none}
+footer small{opacity:.72}
+html[lang=bn] body{font-family:"Noto Sans Bengali",Arial,sans-serif}
+html[lang=bn] h1,html[lang=bn] h2{font-family:"Noto Sans Bengali",sans-serif;letter-spacing:0;line-height:1.3}
+html[lang=bn] h1{font-size:clamp(2.5rem,4.2vw,4rem)}
+html[lang=bn] h2{font-size:clamp(2rem,3vw,3rem)}
+@media(max-width:850px){
+  .hero{gap:28px;padding-top:45px;padding-bottom:50px}
+  .hero-image img{height:390px}
+  .section-grid{gap:35px}
+  .site-header nav{gap:16px}
+}
+@media(max-width:650px){
+  .wrap{padding-left:18px;padding-right:18px}
+  .plaza-bar{min-height:29px;padding:2px 18px;font-size:10px}
+  .plaza-logo-frame{width:27px;height:20px}
+  .plaza-logo-frame img{width:57px;left:-16px;top:-9px}
+  .plaza-visit{display:none!important}
+  .header-inner{min-height:86px;padding:0 18px;gap:12px}
+  .brand-logo{width:128px;height:85px}
+  .brand-logo img{width:224px;left:-47px;top:-29px}
+  .site-header nav{gap:12px}
+  .site-header nav a{font-size:12px}
+  .site-header nav a:nth-child(2),.site-header nav a:nth-child(3){display:none}
+  .language select{max-width:92px;min-height:44px;font-size:12px;padding:7px}
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:32px;padding-bottom:42px}
+  h1{font-size:clamp(3.55rem,11vw,5rem);margin-bottom:14px}
+  .intro{font-size:15px;line-height:1.65}
+  .actions{margin-top:22px}
+  .button{width:100%}
+  .hero-note{margin-top:16px}
+  .hero-image img{height:310px}
+  .section{padding:46px 0}
+  .section-grid{grid-template-columns:1fr;gap:20px}
+  .offer-list li{padding:14px 0;font-size:16px}
+  .contact{padding:45px 0}
+  .contact-inner{display:block}
+  .notify-form{margin-top:23px}
+  .notify-fields{flex-direction:column}
+  .contact .notify-fields button{margin-top:0}
+  .footer-inner{display:block}
+  .footer-inner>div{margin:12px 0;flex-wrap:wrap}
+}
+@media(max-width:390px){
+  .site-header nav a{display:none}
+  .hero-image img{height:260px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
+</style>
+  <title>Pearl & Leaf | Coming Soon at DM Plaza</title>
+  
+  
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="plaza-bar">
+    <a href="https://www.dhanmondiplaza.com/">
+      <span class="plaza-logo-frame"><img src="data:image/webp;base64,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" alt="" width="614" height="409"></span>
+      <span data-i18n="parent">Part of DM Plaza · More Together</span>
+    </a>
+    <a class="plaza-visit" href="https://www.dhanmondiplaza.com/" data-i18n="visit">Visit DM Plaza ↗</a>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="#main" aria-label="Pearl & Leaf home">
+        <img src="/studio/lab/logo.webp" alt="Pearl & Leaf" width="614" height="409">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#vision" data-i18n="navVision">Our plans</a>
+        <a href="#progress" data-i18n="navProgress">Progress</a>
+        <a href="https://www.dhanmondiplaza.com/careers" data-i18n="navCareers">Careers</a>
+      </nav>
+      <label class="language">
+        <span class="sr-only" data-i18n="languageLabel">Language</span>
+        <select id="language" aria-label="Language">
+          <option value="en">English</option>
+          <option value="bn">বাংলা</option>
+          <option value="es">Español</option>
+          <option value="zh-CN">中文</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">A new tea and café experience · Jamaica, Queens</p>
+        <h1 id="hero-title" data-i18n-html="headline">A better drink.<br><em>A brighter pause.</em></h1>
+        <p class="intro" data-i18n="intro">Pearl & Leaf is taking shape at DM Plaza. We are developing drinks and treats inspired by the flavors and communities around us. The final menu, team, and opening date are still being confirmed.</p>
+        <div class="actions">
+          <a class="button primary" href="#updates" data-i18n="contact">Get opening updates ↓</a>
+          <a class="button secondary" href="#vision" data-i18n="explore">Explore our plans ↓</a>
+        </div>
+        <p class="hero-note" data-i18n="note">Coming soon at DM Plaza. No opening date or final menu has been announced.</p>
+      </div>
+      <figure class="hero-image">
+        <img src="/studio/lab/tea.webp" alt="Illustrative iced tea drink with tapioca pearls" width="1200" height="800" fetchpriority="high">
+        <figcaption data-i18n="concept">Concept image — not a confirmed menu item or the finished café.</figcaption>
+      </figure>
+    </section>
+    <section class="section vision" id="vision" aria-labelledby="vision-title">
+      <div class="wrap section-grid">
+        <div>
+          <p class="eyebrow" data-i18n="planned">Planned experience</p>
+          <h2 id="vision-title" data-i18n="visionTitle">What we're exploring</h2>
+          <p class="section-lead" data-i18n="visionIntro">The first menu is still being developed. These are the kinds of drinks and treats we're working toward, not a list of products ready to order.</p>
+        </div>
+        <ul class="offer-list">
+          <li><span>01</span><strong data-i18n="offer1">Tea and bubble tea</strong></li>
+          <li><span>02</span><strong data-i18n="offer2">Coffee and seasonal drinks</strong></li>
+          <li><span>03</span><strong data-i18n="offer3">Desserts and light bites</strong></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section progress" id="progress" aria-labelledby="progress-title">
+      <div class="wrap section-grid">
+        <div>
+          <p class="eyebrow" data-i18n="before">Before we open</p>
+          <h2 id="progress-title" data-i18n="progressTitle">Taking shape, one detail at a time.</h2>
+        </div>
+        <div class="progress-copy">
+          <p data-i18n="progressBody">We are developing recipes, the service flow, and the café space. We will share confirmed details and real buildout photos as they become available.</p>
+          <p class="muted" data-i18n="progressNote">The images here are concepts. The drinks, packaging, layout, hours, and opening date may change.</p>
+          <a class="text-link" href="https://www.dhanmondiplaza.com/careers" data-i18n="careersLink">Explore open roles at DM Plaza ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="updates" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="eyebrow" data-i18n="stayEyebrow">Stay in the loop</p>
+          <h2 id="contact-title" data-i18n="stayTitle">Curious about what's coming?</h2>
+          <p data-i18n="stayBody">Sign up for email updates as Pearl & Leaf takes shape in Jamaica, Queens.</p>
+        </div>
+        <form method="post" action="about:blank" class="notify-form" id="notify-form">
+          <label for="pl-email" data-i18n="emailLabel">Email address</label>
+          <div class="notify-fields">
+            <input id="pl-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <button class="button light" type="submit" data-i18n="emailUs">Notify me</button>
+          </div>
+          <p class="notify-consent" data-i18n="notifyConsent">By selecting Notify me, you agree to receive Pearl & Leaf opening emails. Unsubscribe anytime.</p>
+          <p class="notify-status" id="notify-status" role="status" aria-live="polite"></p>
+        <p class="small"><a href="https://www.dhanmondiplaza.com/privacy">How we use your information</a></p></form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Pearl & Leaf</span>
+      <div>
+        <a href="https://www.dhanmondiplaza.com/" data-i18n="visitFooter">DM Plaza</a>
+        <a href="https://www.dhanmondiplaza.com/privacy" data-i18n="privacy">Privacy</a>
+        <a href="mailto:info@dhanmondiplaza.com?subject=Pearl%20%26%20Leaf%20inquiry" data-i18n="footerContact">Contact</a>
+      </div>
+      <small>© 2026 Pearl & Leaf</small>
+    </div>
+  </footer>
+<script>const translations = {
+  bn: {
+    skip: 'মূল বিষয়বস্তুতে যান',
+    parent: 'DM Plaza-র অংশ · More Together',
+    visit: 'DM Plaza দেখুন ↗',
+    navVision: 'আমাদের পরিকল্পনা',
+    navProgress: 'অগ্রগতি',
+    navCareers: 'চাকরি',
+    languageLabel: 'ভাষা',
+    eyebrow: 'নতুন চা ও ক্যাফের অভিজ্ঞতা · জামাইকা, কুইন্স',
+    headline: 'ভালো পানীয়।<br><em>একটু উজ্জ্বল বিরতি।</em>',
+    intro: 'DM Plaza-তে Pearl & Leaf গড়ে উঠছে। আশপাশের স্বাদ ও মানুষের অনুপ্রেরণায় পানীয় ও খাবার তৈরি করছি। চূড়ান্ত মেনু, দল এবং খোলার তারিখ এখনও নিশ্চিত হয়নি।',
+    contact: 'খোলার খবর পান ↓',
+    explore: 'আমাদের পরিকল্পনা দেখুন ↓',
+    note: 'DM Plaza-তে আসছে। খোলার তারিখ বা চূড়ান্ত মেনু এখনও ঘোষণা করা হয়নি।',
+    concept: 'ধারণামূলক ছবি — নিশ্চিত মেনু আইটেম বা সম্পূর্ণ ক্যাফে নয়।',
+    planned: 'পরিকল্পিত অভিজ্ঞতা',
+    visionTitle: 'আমরা যা নিয়ে কাজ করছি',
+    visionIntro: 'প্রথম মেনু এখনও তৈরি হচ্ছে। এগুলো আমাদের পরিকল্পিত পানীয় ও খাবারের ধরন, এখনই অর্ডার করা যায় এমন পণ্যের তালিকা নয়।',
+    offer1: 'চা ও বাবল টি',
+    offer2: 'কফি ও মৌসুমি পানীয়',
+    offer3: 'মিষ্টান্ন ও হালকা খাবার',
+    before: 'খোলার আগে',
+    progressTitle: 'একটি করে বিষয় গড়ে উঠছে।',
+    progressBody: 'রেসিপি, সেবার পদ্ধতি ও ক্যাফের জায়গা তৈরি করছি। নিশ্চিত তথ্য ও বাস্তব নির্মাণের ছবি পাওয়া গেলে জানাব।',
+    progressNote: 'এখানকার ছবিগুলো ধারণামূলক। পানীয়, প্যাকেজিং, বিন্যাস, সময়সূচি এবং খোলার তারিখ বদলাতে পারে।',
+    careersLink: 'DM Plaza-তে চাকরির সুযোগ দেখুন ↗',
+    stayEyebrow: 'খবর রাখুন',
+    stayTitle: 'পরের খবর জানতে চান?',
+    stayBody: 'জামাইকা, কুইন্সে Pearl & Leaf গড়ে ওঠার খবর ইমেইলে পেতে নাম লিখুন।',
+    emailLabel: 'ইমেইল ঠিকানা',
+    emailUs: 'আমাকে জানান',
+    notifyConsent: 'আমাকে জানান নির্বাচন করে আপনি Pearl & Leaf খোলার খবর ইমেইলে পেতে সম্মতি দিচ্ছেন। যেকোনো সময় সদস্যতা বাতিল করতে পারবেন।',
+    visitFooter: 'DM Plaza',
+    privacy: 'গোপনীয়তা',
+    footerContact: 'যোগাযোগ'
+  },
+  es: {
+    skip: 'Ir al contenido',
+    parent: 'Parte de DM Plaza · More Together',
+    visit: 'Visita DM Plaza ↗',
+    navVision: 'Nuestros planes',
+    navProgress: 'Avances',
+    navCareers: 'Empleos',
+    languageLabel: 'Idioma',
+    eyebrow: 'Una nueva experiencia de té y café · Jamaica, Queens',
+    headline: 'Una mejor bebida.<br><em>Una pausa más alegre.</em>',
+    intro: 'Pearl & Leaf está tomando forma en DM Plaza. Desarrollamos bebidas y delicias inspiradas en los sabores y las comunidades de nuestro entorno. El menú final, el equipo y la fecha de apertura aún no están confirmados.',
+    contact: 'Recibe novedades de apertura ↓',
+    explore: 'Explora nuestros planes ↓',
+    note: 'Próximamente en DM Plaza. Aún no se han anunciado la fecha de apertura ni el menú final.',
+    concept: 'Imagen conceptual: no representa un producto confirmado ni el café terminado.',
+    planned: 'Experiencia planeada',
+    visionTitle: 'Lo que estamos explorando',
+    visionIntro: 'El primer menú sigue en desarrollo. Estas son las categorías en las que trabajamos, no productos disponibles para pedir.',
+    offer1: 'Té y bubble tea',
+    offer2: 'Café y bebidas de temporada',
+    offer3: 'Postres y bocados ligeros',
+    before: 'Antes de abrir',
+    progressTitle: 'Cada detalle está tomando forma.',
+    progressBody: 'Estamos desarrollando recetas, el servicio y el espacio del café. Compartiremos detalles confirmados y fotos reales de la obra cuando estén disponibles.',
+    progressNote: 'Las imágenes son conceptuales. Las bebidas, los envases, el diseño, el horario y la fecha de apertura pueden cambiar.',
+    careersLink: 'Explora empleos en DM Plaza ↗',
+    stayEyebrow: 'Mantente al tanto',
+    stayTitle: '¿Quieres saber qué viene?',
+    stayBody: 'Inscríbete para recibir por correo las novedades de Pearl & Leaf en Jamaica, Queens.',
+    emailLabel: 'Correo electrónico',
+    emailUs: 'Avísame',
+    notifyConsent: 'Al seleccionar Avísame, aceptas recibir correos sobre la apertura de Pearl & Leaf. Puedes darte de baja en cualquier momento.',
+    visitFooter: 'DM Plaza',
+    privacy: 'Privacidad',
+    footerContact: 'Contacto'
+  },
+  'zh-CN': {
+    skip: '跳至主要内容',
+    parent: 'DM Plaza 旗下 · More Together',
+    visit: '访问 DM Plaza ↗',
+    navVision: '我们的计划',
+    navProgress: '筹备进展',
+    navCareers: '招聘',
+    languageLabel: '语言',
+    eyebrow: '全新茶饮与咖啡体验 · 皇后区牙买加',
+    headline: '好饮品。<br><em>让片刻更明亮。</em>',
+    intro: 'Pearl & Leaf 正在 DM Plaza 筹备。我们从周边社区和风味中汲取灵感，开发饮品与小食。最终菜单、团队和开业日期尚未确定。',
+    contact: '获取开业消息 ↓',
+    explore: '了解我们的计划 ↓',
+    note: '即将来到 DM Plaza。开业日期和最终菜单尚未公布。',
+    concept: '概念图片，并非已确定的菜单产品或完工后的咖啡店。',
+    planned: '筹备中的体验',
+    visionTitle: '我们正在探索',
+    visionIntro: '首份菜单仍在开发。这些是我们计划提供的品类，并非现在可以订购的产品。',
+    offer1: '茶饮与珍珠奶茶',
+    offer2: '咖啡与季节饮品',
+    offer3: '甜点与轻食',
+    before: '开业之前',
+    progressTitle: '每个细节都在逐步成形。',
+    progressBody: '我们正在开发配方、服务流程和咖啡空间。确认后的消息和真实施工照片将在准备好后公布。',
+    progressNote: '图片仅供概念参考。饮品、包装、布局、营业时间和开业日期均可能调整。',
+    careersLink: '查看 DM Plaza 招聘职位 ↗',
+    stayEyebrow: '关注进展',
+    stayTitle: '想知道接下来有什么？',
+    stayBody: '订阅邮件，了解 Pearl & Leaf 在皇后区牙买加的筹备进展。',
+    emailLabel: '电子邮箱',
+    emailUs: '通知我',
+    notifyConsent: '点击“通知我”即表示你同意接收 Pearl & Leaf 的开业邮件。你可以随时取消订阅。',
+    visitFooter: 'DM Plaza',
+    privacy: '隐私',
+    footerContact: '联系'
+  }
+};
+
+const selector = document.getElementById('language');
+const supported = ['en', 'bn', 'es', 'zh-CN'];
+const notifyMessages = {
+  en: {sending: 'Sending…', success: 'Thanks! You are on the opening updates list.', error: 'We could not confirm your signup. Please try again later.'},
+  bn: {sending: 'পাঠানো হচ্ছে…', success: 'ধন্যবাদ! আপনি খোলার খবরের তালিকায় আছেন।', error: 'আপনার নিবন্ধন নিশ্চিত করা যায়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।'},
+  es: {sending: 'Enviando…', success: '¡Gracias! Ya estás en la lista de novedades de apertura.', error: 'No pudimos confirmar tu suscripción. Inténtalo de nuevo más tarde.'},
+  'zh-CN': {sending: '正在发送…', success: '谢谢！你已加入开业消息订阅名单。', error: '无法确认你的订阅，请稍后重试。'}
+};
+const notifyForm = document.getElementById('notify-form');
+const notifyStatus = document.getElementById('notify-status');
+const notifyButton = notifyForm.querySelector('button[type="submit"]');
+let notifyState = '';
+function showNotifyState(state) {
+  notifyState = state; if(state==="success"){notifyStatus.textContent="Preview only · No email sent";return;}
+  notifyStatus.textContent = state ? notifyMessages[selector.value][state] : '';
+}
+const params = new URLSearchParams(location.search);
+let saved;
+try { saved = localStorage.getItem('pearl-leaf-language'); } catch {}
+const initial = supported.includes(params.get('lang')) ? params.get('lang') : supported.includes(saved) ? saved : 'en';
+
+function setLanguage(language) {
+  if (!supported.includes(language)) return;
+  document.documentElement.lang = language;
+  selector.value = language;
+  if (language !== 'en') {
+    const copy = translations[language];
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+      element.textContent = copy[element.dataset.i18n];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(element => {
+      element.innerHTML = copy[element.dataset.i18nHtml];
+    });
+  } else if (setLanguage.english) {
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+      element.textContent = setLanguage.english[element.dataset.i18n];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(element => {
+      element.innerHTML = setLanguage.english[element.dataset.i18nHtml];
+    });
+  }
+  try { localStorage.setItem('pearl-leaf-language', language); } catch {}
+  if (notifyState) showNotifyState(notifyState);
+}
+
+setLanguage.english = Object.fromEntries(
+  [...document.querySelectorAll('[data-i18n], [data-i18n-html]')].map(element => [
+    element.dataset.i18n || element.dataset.i18nHtml,
+    element.dataset.i18nHtml ? element.innerHTML : element.textContent
+  ])
+);
+setLanguage(initial);
+selector.addEventListener('change', () => {
+  setLanguage(selector.value);
+  const url = new URL(location.href);
+  if (selector.value === 'en') url.searchParams.delete('lang');
+  else url.searchParams.set('lang', selector.value);
+  history.replaceState(null, '', url);
+});
+
+notifyForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (notifyButton.disabled || !notifyForm.reportValidity()) return;
+  notifyButton.disabled = true;
+  notifyButton.textContent = notifyMessages[selector.value].sending;
+  showNotifyState('');
+  const delivery = new AbortController();
+  // Give the relay's 10-second webhook deadline time to return to the browser.
+  const timeout = setTimeout(() => delivery.abort(), 15000);
+  try {
+    const response = await Promise.resolve({ok:true}); /*
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({...Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>[k,new URLSearchParams(location.search).get(k)||'']).filter(([,v])=>/^[a-zA-Z0-9_-]{1,64}$/.test(v))),email: document.getElementById('pl-email').value.trim()}),
+      signal: delivery.signal
+    }); */
+    if (!response.ok) throw new Error('DELIVERY_FAILED');
+    notifyForm.reset();
+    showNotifyState('success');
+  } catch {
+    showNotifyState('error');
+  } finally {
+    clearTimeout(timeout);
+    notifyButton.disabled = false;
+    notifyButton.textContent = selector.value === 'en' ? setLanguage.english.emailUs : translations[selector.value].emailUs;
+  }
+});
+</script></body>
+</html>

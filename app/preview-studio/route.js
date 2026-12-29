@@ -43,6 +43,13 @@ export async function GET(req) {
   }
   if (new URL(req.url).searchParams.get("explore") === "pearl")
     return new Response(await readFile(process.cwd() + "/app/preview-studio/explore.html", "utf8"), { headers });
+  const pearl = new URL(req.url).searchParams.get("pearl");
+  if (pearl === "compare")
+    return new Response(await readFile(process.cwd() + "/app/preview-studio/compare.html", "utf8"), { headers });
+  if (pearl === "current")
+    return new Response(await readFile(process.cwd() + "/app/preview-studio/current.html", "utf8"), { headers });
+  if (pearl === "redesign")
+    return new Response(await readFile(process.cwd() + "/app/preview-studio/redesign.html", "utf8"), { headers });
   const template = await readFile(
     process.cwd() + "/app/preview-studio/studio.html",
     "utf8",

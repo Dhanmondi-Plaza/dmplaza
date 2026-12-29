@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pearl & Leaf · Preview Studio</title>
+<style>
+*{box-sizing:border-box}body{background:#191c1b;color:#fffef6;font:14px system-ui;margin:0;height:100dvh;display:flex;flex-direction:column}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 16px}header{justify-content:space-between;padding-bottom:0}header span{color:#b9c2ba;font-size:12px}a{color:inherit}nav{justify-content:center}button,select{font:inherit;font-size:13px;color:inherit;background:#303533;border:1px solid #49534f;padding:9px 12px;border-radius:30px;cursor:pointer}button[aria-pressed=true]{color:#123321;background:#d5efae}main{display:flex;gap:10px;padding:0 10px 10px;min-height:0;flex:1;justify-content:center}section{flex:1;min-width:0;display:flex;flex-direction:column;max-width:var(--width,100%)}section[hidden]{display:none}b{font-size:12px;font-weight:500;letter-spacing:.04em;text-align:center;display:block;padding:6px 0 10px}.frame{overflow:hidden;flex:1;border-radius:10px;background:#faf6eb}iframe{border:0;transform-origin:0 0;display:block}label{display:flex;align-items:center;gap:4px}input{accent-color:#cde99a}
+@media(max-width:640px){header,nav{padding:6px;gap:5px;font-size:12px}header span{width:100%;text-align:center;font-size:11px}button,select{font-size:12px;padding:8px}main{gap:4px;padding:0 3px 4px}b{font-size:11px}nav{padding-top:0}.frame{border-radius:5px}}
+</style>
+<header><a href="/preview-studio">← Studio</a><strong>Pearl &amp; Leaf</strong><a href="?explore=pearl">Five concepts ↗</a><span>Staging only · Signups simulated</span></header>
+<nav><button data-v="current">Current</button><button data-v="both">Compare</button><button data-v="redesign">Redesign</button>
+<select id="size" aria-label="Viewport"><option value="0">Fit</option><option>320</option><option>390</option><option>1440</option></select>
+<select id="language" aria-label="Language"><option value="en">English</option><option value="bn">বাংলা</option><option value="es">Español</option><option value="zh-CN">中文</option></select>
+<select id="jump" aria-label="Jump to"><option value="0">Opening</option><option value="1">Menu &amp; 3D</option><option value="2">Progress</option><option value="3">Signup</option></select>
+<label><input type="checkbox" checked id="sync">Link scroll</label></nav>
+<main><section><b>Current · Site snapshot</b><div class="frame"><iframe title="Current site"></iframe></div></section><section><b>Redesign · Film + 3D</b><div class="frame"><iframe title="Redesigned site"></iframe></div></section></main>
+<script>
+const $=s=>document.querySelector(s),frames=[...document.querySelectorAll('iframe')],q=new URLSearchParams(location.search),views=['current','redesign']
+let view=q.get('view')||'both'
+if(!views.includes(view))view='both'
+function fit(){
+ for(const f of frames){
+ const w=f.parentNode.clientWidth,h=f.parentNode.clientHeight
+ if(!w||!h)continue
+ const target=+$('#size').value||(w<320?390:w),scale=Math.min(1,w/target)
+ f.style.cssText='width:'+target+'px;height:'+Math.ceil(h/scale)+'px;transform:scale('+scale+');margin-left:'+Math.max(0,(w-target)/2)+'px'
+ }
+}
+function stops(f){
+ const d=f.contentDocument,m=d.documentElement.scrollHeight-f.clientHeight
+ return [0,...['vision','progress','updates'].map(id=>Math.min(m,d.getElementById(id).getBoundingClientRect().top+f.contentWindow.scrollY)),m]
+}
+function move(f,y){
+ f.ignore=Math.round(y)
+ f.contentWindow.scrollTo({top:y,behavior:'instant'})
+}
+function jump(){
+ for(const f of frames)if(f.ready&&f.clientWidth)move(f,stops(f)[+$('#jump').value])
+}
+function display(v){
+ view=v
+ frames.forEach((f,i)=>{f.closest('section').hidden=v!=='both'&&views[i]!==v})
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))
+ fit();requestAnimationFrame(jump)
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>display(b.dataset.v))
+$('#size').onchange=()=>{fit();requestAnimationFrame(jump)}
+$('#jump').onchange=jump
+function language(value){
+ $('#language').value=value
+ for(const f of frames)if(f.ready){
+ const l=f.contentDocument.getElementById('language')
+ if(l.value!==value){l.value=value;l.dispatchEvent(new Event('change'))}
+ }
+}
+$('#language').onchange=e=>language(e.target.value)
+frames.forEach((f,i)=>{
+ f.onload=()=>{
+ const d=f.contentDocument
+ if(!d?.getElementById('vision'))return
+ f.ready=true
+ d.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'})
+ d.getElementById('language').addEventListener('change',e=>language(e.target.value))
+ language($('#language').value)
+ fit();jump()
+ f.contentWindow.addEventListener('scroll',()=>{
+ const y=f.contentWindow.scrollY,other=frames[1-i]
+ if(Math.abs(y-f.ignore)<1.5){f.ignore=undefined;return}
+ const a=stops(f),k=Math.max(0,a.findLastIndex(n=>n<=y+1))
+ $('#jump').value=String(Math.min(k,3))
+ if(!other.ready||view!=='both'||!$('#sync').checked)return
+ const b=stops(other)
+ move(other,k>=4?b[4]:b[k]+(b[k+1]-b[k])*Math.max(0,y-a[k])/Math.max(1,a[k+1]-a[k]))
+ })
+ }
+ f.src='/preview-studio?pearl='+views[i]+'&lang=en'
+})
+if(innerWidth>800&&view==='both')$('#size').value='390'
+display(view)
+new ResizeObserver(fit).observe($('main'))
+</script></html>
