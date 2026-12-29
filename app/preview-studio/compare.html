@@ -3,7 +3,12 @@
 *{box-sizing:border-box}body{background:#191c1b;color:#fffef6;font:14px system-ui;margin:0;height:100dvh;display:flex;flex-direction:column}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 16px}header{justify-content:space-between;padding-bottom:0}header span{color:#b9c2ba;font-size:12px}a{color:inherit}nav{justify-content:center}button,select{font:inherit;font-size:13px;color:inherit;background:#303533;border:1px solid #49534f;padding:9px 12px;border-radius:30px;cursor:pointer}button[aria-pressed=true]{color:#123321;background:#d5efae}main{display:flex;gap:10px;padding:0 10px 10px;min-height:0;flex:1;justify-content:center}section{flex:1;min-width:0;display:flex;flex-direction:column;max-width:var(--width,100%)}section[hidden]{display:none}b{font-size:12px;font-weight:500;letter-spacing:.04em;text-align:center;display:block;padding:6px 0 10px}.frame{overflow:hidden;flex:1;border-radius:10px;background:#faf6eb}iframe{border:0;transform-origin:0 0;display:block}label{display:flex;align-items:center;gap:4px}input{accent-color:#cde99a}
 @media(max-width:640px){header,nav{padding:6px;gap:5px;font-size:12px}header span{width:100%;text-align:center;font-size:11px}button,select{font-size:12px;padding:8px}main{gap:4px;padding:0 3px 4px}b{font-size:11px}nav{padding-top:0}.frame{border-radius:5px}}
 </style>
-<header><a href="/preview-studio">← Studio</a><strong>Pearl &amp; Leaf</strong><a href="?explore=pearl">Five concepts ↗</a><span>Staging only · Signups simulated</span></header>
+<header><a href="/preview-studio">← Studio</a><strong>Pearl &amp; Leaf</strong><a href="?explore=pearl">Five concepts ↗</a><span>Staging only · Signups simulated</span><button id="scores">DesignOS scores</button></header>
+<dialog style="max-width:min(96vw,740px);border:none;border-radius:18px;background:#faf6eb;color:#193728;padding:18px"><form method="dialog"><button style="float:right;color:white">Close</button></form><h2>DesignOS · Pearl &amp; Leaf</h2><div style="overflow:auto"><table style="width:100%;text-align:center;border-spacing:10px"><thead><tr><th>Width</th><th>Current</th><th>First redesign</th><th>Latest</th><th>Full page</th><th>Email field (px)</th></tr></thead><tbody><tr><th>320</th><td>63.1</td><td>69.2</td><td><b>73.9</b></td><td>64 → 66.5</td><td>2528 → 519</td></tr><tr><th>390</th><td>67.3</td><td>68.7</td><td><b>76.5</b></td><td>58.6 → 71.5</td><td>2238 → 696</td></tr><tr><th>1440</th><td>76</td><td>72</td><td><b>80.8</b></td><td>66.1 → 75</td><td>1576 → 545</td></tr></tbody></table></div><p>First three scores compare English opening screens out of 100. Target ≥ 85. The last two columns compare the current and latest designs.</p><p>Full page averages viewport tiles and extra media captures. Results use reduced motion and local fonts. Human calibration pending. These scores do not measure signup rates.</p><details><summary>Record a human rating</summary><p>Rate the English reduced-motion opening independently. Use 0–100 for palette coherence and control finish. Exported ratings stay local. Calibration requires at least 12 distinct references.</p>
+<form id="rate"><select name="variant" aria-label="Version"><option value="after">Redesign</option><option value="before">Current</option></select>
+<select name="width" aria-label="Width"><option>320</option><option>390</option><option>1440</option></select>
+<label>Color<input type="number" required name="Color" min="0" max="100"></label><label>Craft<input type="number" required name="Craft" min="0" max="100"></label>
+<button style="color:white">Save rating</button><button style="color:white" type="button" id="exportRatings">Export JSON</button><output></output></form></details></dialog>
 <nav><button data-v="current">Current</button><button data-v="both">Compare</button><button data-v="redesign">Redesign</button>
 <select id="size" aria-label="Viewport"><option value="0">Fit</option><option>320</option><option>390</option><option>1440</option></select>
 <select id="language" aria-label="Language"><option value="en">English</option><option value="bn">বাংলা</option><option value="es">Español</option><option value="zh-CN">中文</option></select>
@@ -12,6 +17,16 @@
 <main><section><b>Current · Site snapshot</b><div class="frame"><iframe title="Current site"></iframe></div></section><section><b>Redesign · Film + 3D</b><div class="frame"><iframe title="Redesigned site"></iframe></div></section></main>
 <script>
 const $=s=>document.querySelector(s),frames=[...document.querySelectorAll('iframe')],q=new URLSearchParams(location.search),views=['current','redesign']
+$('#scores').onclick=()=>$('dialog').showModal();if(q.get('scores'))$('dialog').showModal();const referenceScores={"320":{"after":{"Hierarchy":75.7,"Composition":95.7,"Typography":56,"Spacing":42.7,"Identity":96,"Restraint":86.5,"Density":83.8,"Color":39.2,"Craft":73.9,"Platform":85.4},"before":{"Hierarchy":73.4,"Composition":91.4,"Typography":93,"Spacing":40.2,"Identity":1.9,"Restraint":72.5,"Density":84.9,"Color":28.6,"Craft":48.2,"Platform":94.5}},"390":{"after":{"Hierarchy":86.3,"Composition":95.1,"Typography":70,"Spacing":37.3,"Identity":99.1,"Restraint":86.4,"Density":81.3,"Color":33.6,"Craft":77.5,"Platform":90.3},"before":{"Hierarchy":65.7,"Composition":98.1,"Typography":91.9,"Spacing":37,"Identity":63.2,"Restraint":72.8,"Density":89.4,"Color":15,"Craft":37.9,"Platform":90.4}},"1440":{"after":{"Hierarchy":89.7,"Composition":98.8,"Typography":81.9,"Spacing":46.3,"Identity":97.9,"Restraint":84,"Density":71.4,"Color":64.5,"Craft":70.1,"Platform":93.3},"before":{"Hierarchy":90.4,"Composition":99.6,"Typography":65.5,"Spacing":41.8,"Identity":87.5,"Restraint":96.7,"Density":83,"Color":26.1,"Craft":55.5,"Platform":96.7}}}
+const ratingsKey='pl-designos-ratings-4'
+$('#rate').onsubmit=e=>{
+ e.preventDefault()
+ const f=new FormData(e.target),w=f.get('width'),v=f.get('variant'),m=referenceScores[w][v],reference=location.origin+'/preview-studio?pearl='+(v==='after'?'redesign':'current')+'&lang=en#'+w+'-v4'
+ let list=JSON.parse(localStorage.getItem(ratingsKey)||'[]').filter(r=>r.reference!==reference)
+ list.push({reference,model:{Color:m.Color,Craft:m.Craft},human:{Color:Number(f.get('Color')),Craft:Number(f.get('Craft'))}})
+ localStorage.setItem(ratingsKey,JSON.stringify(list));$('#rate output').textContent=' Saved · '+list.length+' distinct views'
+}
+$('#exportRatings').onclick=()=>{const a=document.createElement('a');a.download='design-ratings.json';a.href=URL.createObjectURL(new Blob([localStorage.getItem(ratingsKey)||'[]'],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 let view=q.get('view')||'both'
 if(!views.includes(view))view='both'
 function fit(){
@@ -31,15 +46,15 @@ function move(f,y){
  f.contentWindow.scrollTo({top:y,behavior:'instant'})
 }
 function jump(){
- for(const f of frames)if(f.ready&&f.clientWidth)move(f,stops(f)[+$('#jump').value])
+ for(const f of frames)if(f.ready&&f.clientWidth){let form=f.contentDocument.getElementById('notify-form');move(f,$('#jump').value==='3'?Math.max(0,form.getBoundingClientRect().top+f.contentWindow.scrollY-130):stops(f)[+$('#jump').value])}
 }
 function display(v){
  view=v
  frames.forEach((f,i)=>{f.closest('section').hidden=v!=='both'&&views[i]!==v})
- document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))
  fit();requestAnimationFrame(jump)
 }
-document.querySelectorAll('button').forEach(b=>b.onclick=()=>display(b.dataset.v))
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>display(b.dataset.v))
 $('#size').onchange=()=>{fit();requestAnimationFrame(jump)}
 $('#jump').onchange=jump
 function language(value){
@@ -61,7 +76,7 @@ frames.forEach((f,i)=>{
  fit();jump()
  f.contentWindow.addEventListener('scroll',()=>{
  const y=f.contentWindow.scrollY,other=frames[1-i]
- if(Math.abs(y-f.ignore)<1.5){f.ignore=undefined;return}
+ if(Math.abs(y-f.ignore)<1.5||($('#jump').value==='3'&&f.ignore!==undefined)){f.ignore=undefined;return}
  const a=stops(f),k=Math.max(0,a.findLastIndex(n=>n<=y+1))
  $('#jump').value=String(Math.min(k,3))
  if(!other.ready||view!=='both'||!$('#sync').checked)return

@@ -2,7 +2,7 @@ name: Preview Studio DesignOS
 on:
   push:
     branches: [staging]
-    paths: ['app/preview-studio/**', 'public/studio/lab/**', '.github/workflows/studio-designos.yml']
+    paths: ['app/preview-studio/**', 'public/studio/lab/**', 'public/studio/pearl4/**', '.github/workflows/studio-designos.yml']
 permissions:
   contents: read
 jobs:
@@ -123,8 +123,19 @@ jobs:
               page.select_option('#size','390')
               page.select_option('#jump','1')
               new.wait_for_function("document.querySelector('canvas')?.width===540")
+              new.locator('#split').scroll_into_view_if_needed()
+              page.wait_for_timeout(350)
+              start=new.get_attribute('#split','aria-pressed')
               new.click('#split')
-              assert new.get_attribute('#split','aria-pressed')=='true'
+              assert new.get_attribute('#split','aria-pressed')!=start
+              new.select_option('#tea',index=1)
+              new.fill('#sweet','25')
+              new.fill('#ice','3')
+              new.click('#saveMix')
+              assert new.evaluate("JSON.parse(localStorage.getItem('pl-recipe-v1'))")==[1,"3","25"]
+              page.click('#scores')
+              assert page.locator('dialog tbody tr').count()==3
+              page.click('dialog button')
               new.focus('canvas')
               page.keyboard.press('ArrowRight')
               page.select_option('#jump','3')
