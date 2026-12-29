@@ -54,6 +54,9 @@ jobs:
               page.click('#prReview')
               assert page.is_visible('#dosPanel')
               assert 'Image and copy similarity' in page.inner_text('#dosAdvice')
+              page.evaluate("""localStorage.setItem('pearl-lab-v1',JSON.stringify({directions:Array(5).fill('test'),prototypes:Array(5).fill('https://example.org'),selected:'D',reason:'test'}))""")
+              page.evaluate("document.getElementById('dosImport').click()")
+              assert page.input_value('#dosSelected')=='D'
               b.close()
           PY
       - run: |

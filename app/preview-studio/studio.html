@@ -2463,13 +2463,14 @@ el("Live").onclick=async()=>{
  }catch{status("Wait for the preview to finish loading and retry.")}}
 el("Save").onclick=()=>{
  let [reason,refinement,verification,url,lesson,...rest]=fields.map(k=>el(k).value.trim())
+ let directions=rest.slice(0,5),prototypes=rest.slice(5,10),[selected,motion,performance]=rest.slice(10)
  let decision=el("Choice").value
  if(!screen&&!live.length)return status("Load a report or capture the view first.")
  if(!reason)return status("Record a specific reason.")
  let valid=s=>s.length>=18&&new Set(s.toLowerCase()).size>=7&&!/\b(todo|pending|placeholder|tbd)\b/i.test(s)
  if(screen&&decision==="candidate"){
  if(![reason,refinement,verification].every(valid))return status("Describe the choice, refinement and verification in at least 18 characters each.")
- let directions=rest.slice(0,5),prototypes=rest.slice(5,10),[selected,motion,performance]=rest.slice(10)
+
  const https=u=>{try{return new URL(u).protocol==="https:"&&!/\s/.test(u)}catch{return false}}
  if(screen.major&&(!https(url)||!valid(lesson)||!directions.every(valid)||new Set(directions.map(s=>s.toLowerCase())).size<5||!prototypes.every(https)||new Set(prototypes).size!==5||!selected||!valid(motion)||!valid(performance)))return status("Include an inspected reference, lesson, five distinct approaches and prototype URLs, preference, motion and performance evidence.")
  if(screen.coverageGap)return status("Capture the affected state first.")
