@@ -1,0 +1,49 @@
+import { readFile } from "node:fs/promises";
+export const dynamic = "force-dynamic";
+const headers = {
+  "cache-control": "private,no-store",
+  "x-robots-tag": "noindex, nofollow",
+  "content-type": "text/html; charset=utf-8",
+};
+export async function GET(req) {
+  if (
+    process.env.VERCEL_ENV === "production" ||
+    (process.env.NODE_ENV === "production" &&
+      process.env.VERCEL_ENV !== "preview")
+  )
+    return new Response(null, { status: 404 });
+  const build =
+    process.env.VERCEL_GIT_COMMIT_SHA ||
+    process.env.VERCEL_DEPLOYMENT_ID ||
+    "local";
+  const op = new URL(req.url).searchParams.get("op");
+  if (op === "version")
+    return Response.json(
+      { build },
+      { headers: { "cache-control": "no-store" } },
+    );
+  if (op === "published") {
+    try {
+      const res = await fetch("https://www.dhanmondiplaza.com/", {
+        cache: "no-store",
+        signal: AbortSignal.timeout(9000),
+      });
+      if (!res.ok || !res.headers.get("content-type")?.includes("text/html"))
+        throw Error();
+      return Response.json(
+        { html: await res.text() },
+        { headers: { "cache-control": "no-store" } },
+      );
+    } catch {
+      return Response.json(
+        { error: "Published page unavailable" },
+        { status: 502 },
+      );
+    }
+  }
+  const template = await readFile(
+    process.cwd() + "/app/preview-studio/studio.html",
+    "utf8",
+  );
+  return new Response(template.replace("__BUILD__", build), { headers });
+}

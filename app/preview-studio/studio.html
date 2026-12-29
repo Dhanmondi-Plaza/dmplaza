@@ -1,0 +1,2149 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>DM Plaza • Preview Studio</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: auto;
+    background: #e8ece8;
+    color: #133930;
+    font:
+      14px Arial,
+      sans-serif;
+    max-width: 1250;
+    padding: 22px;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  header,
+  .row,
+  nav,
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  header {
+    margin-bottom: 20px;
+  }
+  strong {
+    font-size: 23px;
+    letter-spacing: -1px;
+  }
+  small,
+  p {
+    color: #62716b;
+    line-height: 1.45;
+  }
+  p {
+    margin: 5px 0 12px;
+  }
+  .switch {
+    background: #d9e0dc;
+    border-radius: 25px;
+    padding: 4px;
+    display: flex;
+  }
+  .switch button,
+  .chip {
+    padding: 10px 15px;
+    border-radius: 24px;
+    font-weight: bold;
+    font-size: 13px;
+  }
+  .on,
+  .cta {
+    background: #104d3c !important;
+    color: white !important;
+  }
+  main {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  section > div:first-child {
+    margin: 0 3px 10px;
+    font-weight: bold;
+  }
+  .screen {
+    height: clamp(665px, 80vh, 820px);
+    border: 5px solid #172420;
+    border-radius: 38px;
+    background: #fffefa;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 25px #20352717;
+  }
+  .web {
+    border: 1px solid #bbc5bf;
+    border-radius: 19px;
+  }
+  .android {
+    background: #fafbf4;
+    border-radius: 29px;
+  }
+  .bar {
+    font-size: 12px;
+    padding: 10px 22px;
+    font-weight: bold;
+    position: relative;
+  }
+  .bar i {
+    background: #111;
+    width: 83px;
+    height: 22px;
+    border-radius: 20px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .android .bar i {
+    width: 13px;
+    height: 13px;
+  }
+  .web .bar {
+    background: #eff1ee;
+    padding: 9px 14px;
+  }
+  .bar span {
+    background: white;
+    border-radius: 18px;
+    flex: 1;
+    text-align: center;
+    padding: 6px;
+  }
+  article {
+    padding: 8px 17px 22px;
+    overflow: auto;
+    scrollbar-width: none;
+    flex: 1;
+    animation: appear 0.24s ease;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.55;
+      transform: translateY(4px);
+    }
+  }
+  h1 {
+    font-size: 29px;
+    letter-spacing: -1.25px;
+    margin: 16px 0 5px;
+    line-height: 1.08;
+  }
+  .web h1,
+  .logo {
+    font: bold 31px Georgia;
+    letter-spacing: -1.4px;
+  }
+  .logo {
+    font-size: 22px;
+  }
+  .android h1 {
+    font-weight: 500;
+  }
+  .android {
+    --r: 26px;
+  }
+  .ios {
+    --r: 18px;
+  }
+  .web {
+    --r: 11px;
+  }
+  h2 {
+    font-size: 18px;
+    margin: 21px 0 12px;
+    letter-spacing: -0.55px;
+  }
+  .chip {
+    background: #e7f0e9;
+    padding: 9px 12px;
+  }
+  .photo {
+    background-image: url(/studio/menu.webp);
+    background-size: 200% 200%;
+    background-position: var(--pos);
+    aspect-ratio: 1;
+    border-radius: var(--r);
+    display: block;
+  }
+  .hero {
+    display: block;
+    width: 100%;
+    height: 192px;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r);
+    text-align: left;
+    color: white;
+    margin-top: 16px;
+  }
+  .hero .photo {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .hero div {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #110900e8, transparent 85%);
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: column;
+    padding: 17px;
+  }
+  .hero b {
+    font-size: 22px;
+    letter-spacing: -0.6px;
+    margin: 5px 0;
+  }
+  .tag {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    font-weight: bold;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 11px;
+  }
+  .grid button {
+    text-align: left;
+  }
+  .grid .photo {
+    aspect-ratio: auto;
+    height: 88px;
+    background-size: 200% auto;
+  }
+  .grid b {
+    display: block;
+    margin: 8px 0 2px;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    width: 100%;
+    padding: 10px 0;
+  }
+  .item .photo {
+    width: 66px;
+    height: 66px;
+    flex: none;
+  }
+  .item span {
+    flex: 1;
+    line-height: 1.5;
+  }
+  .item em {
+    font-style: normal;
+    font-size: 20px;
+  }
+  .card {
+    background: #104d3c;
+    color: #fff;
+    padding: 18px;
+    border-radius: var(--r);
+    margin: 14px 0;
+    display: block;
+    width: 100%;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:after {
+    content: "";
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    border: 1px solid #ffffff35;
+    border-radius: 50%;
+    right: -42px;
+    top: -56px;
+    box-shadow:
+      0 0 0 12px #ffffff12,
+      0 0 0 24px #ffffff12,
+      0 0 0 36px #ffffff12;
+  }
+  .track {
+    height: 6px;
+    border-radius: 9px;
+    background: #ffffff40;
+    margin: 14px 0 10px;
+    overflow: hidden;
+  }
+  .track div {
+    height: 100%;
+    width: 68%;
+    background: #efcc85;
+  }
+  nav {
+    padding: 10px 13px 16px;
+    border-top: 1px solid #0001;
+    background: #fff;
+  }
+  nav button {
+    flex: 1;
+    font-size: 11px;
+    color: #68746d;
+  }
+  svg {
+    display: block;
+    margin: 0 auto 4px;
+    height: 26px;
+    width: 48px;
+    padding: 2px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  nav .active {
+    color: #07543e;
+    font-weight: bold;
+  }
+  .android nav {
+    background: #eef3ea;
+  }
+  .android .active svg {
+    background: #c5ead4;
+    border-radius: 30px;
+  }
+  .ios nav {
+    margin: 5px 9px 12px;
+    border-radius: 40px;
+    padding: 7px;
+    box-shadow: 0 2px 14px #1232;
+  }
+  .ios .active {
+    background: #edf4ef;
+    border-radius: 30px;
+    padding: 4px;
+  }
+  .cta {
+    padding: 15px;
+    border-radius: var(--r);
+    width: 100%;
+    font-weight: bold;
+    margin-top: 14px;
+  }
+  .android .cta {
+    border-radius: 40px;
+  }
+  .detail {
+    width: min(100%, 265px);
+    margin: 16px auto;
+  }
+  .line {
+    padding: 15px 0;
+    border-bottom: 1px solid #0001;
+  }
+  .solo {
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
+  }
+  .solo .screen {
+    height: 82dvh;
+  }
+  footer {
+    text-align: center;
+    margin: 18px 0;
+    color: #56685f;
+    font-size: 12px;
+  }
+  @media (max-width: 1000px) {
+    main:not(.solo) {
+      grid-template-columns: repeat(3, 340px);
+      overflow: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 12px;
+    }
+    section {
+      scroll-snap-align: start;
+    }
+    header {
+      flex-wrap: wrap;
+    }
+    body {
+      padding: 12px;
+    }
+    header {
+      margin-bottom: 12px;
+    }
+    .switch button {
+      padding: 9px 12px;
+    }
+    .solo section > div:first-child {
+      display: none;
+    }
+    .solo .screen {
+      height: calc(100dvh - 120px);
+      min-height: 440px;
+    }
+  }
+  @media (max-width: 500px) {
+    header small {
+      display: none;
+    }
+    .switch {
+      width: 100%;
+    }
+    .switch button {
+      flex: 1;
+    }
+    strong {
+      font-size: 20px;
+    }
+  }
+  body {
+    background: #eae8e3;
+    color: #29251f;
+    max-width: 1290px;
+    padding: 18px 25px;
+  }
+  header {
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  header strong {
+    font: 26px Georgia;
+    letter-spacing: -1px;
+  }
+  .switch {
+    background: #dcd9d2;
+  }
+  .on,
+  .cta {
+    background: var(--accent, #252c29) !important;
+  }
+  .tools {
+    display: flex;
+    gap: 5px;
+    overflow: auto;
+    scrollbar-width: none;
+    padding-bottom: 15px;
+    align-items: center;
+  }
+  .tools button {
+    white-space: nowrap;
+    padding: 9px 13px;
+    font-size: 13px;
+    border-radius: 9px;
+    background: #ffffff80;
+  }
+  .tools .on {
+    background: #29251f !important;
+  }
+  main {
+    gap: 21px;
+  }
+  .screen {
+    height: clamp(665px, 78vh, 855px);
+    background: #fffefa;
+    border-color: #232321;
+  }
+  .web {
+    border-color: #bbb6ae;
+  }
+  .android {
+    background: #fbf8f1;
+  }
+  .bar {
+    background: transparent;
+  }
+  .web .bar {
+    background: #f2f0ec;
+  }
+  .bar span {
+    font-weight: 400;
+  }
+  .brand {
+    height: 48px;
+    display: block;
+    width: 86px;
+  }
+  .brand svg {
+    width: 100%;
+    height: 100%;
+    stroke: none;
+    padding: 0;
+    margin: 0;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+  }
+  .top .brand {
+    width: 63px;
+    height: 44px;
+  }
+  .top button {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .chip {
+    background: #ede9df;
+    color: #493d2b;
+  }
+  .active,
+  .ios .active,
+  nav .active {
+    color: var(--accent);
+  }
+  .ios .active,
+  .android .active svg {
+    background: #f1e8d5;
+  }
+  .android nav {
+    background: #f5efe4;
+  }
+  .web nav {
+    background: white;
+    border-color: #e4ddcd;
+  }
+  .ios nav {
+    box-shadow: 0 2px 10px #23190516;
+  }
+  .web h1,
+  .web h2 {
+    font-family: Georgia;
+    font-weight: 400;
+  }
+  .web h2 {
+    font-size: 21px;
+  }
+  .ios {
+    font-family: Arial, sans-serif;
+  }
+  .android h2 {
+    font-weight: 500;
+    font-size: 20px;
+  }
+  h1 {
+    margin: 11px 0 6px;
+    font-size: 28px;
+  }
+  h2 {
+    margin: 16px 0 11px;
+  }
+  small,
+  p,
+  footer {
+    color: #69635a;
+  }
+  .hero {
+    height: 158px;
+    margin: 10px 0 14px;
+  }
+  .hero div {
+    padding: 15px;
+    background: linear-gradient(0deg, #221304eb, transparent 95%);
+  }
+  .hero b {
+    font-size: 21px;
+  }
+  .tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 83px;
+    border-radius: var(--r);
+    background: #fff;
+    box-shadow: inset 0 0 0 1px #37280c15;
+  }
+  .tile .brand {
+    width: 78%;
+    height: 66%;
+  }
+  .tile.dark {
+    background: black;
+  }
+  .tile.gold {
+    background: #29251f;
+  }
+  .tile.gold .brand {
+    width: 86%;
+  }
+  .tile.olive .brand {
+    height: 80%;
+  }
+  .grid button {
+    font-size: 13px;
+  }
+  .grid {
+    gap: 12px;
+  }
+  .grid b {
+    margin-top: 6px;
+  }
+  .card {
+    background: #252c29;
+    color: #f7f4ed;
+  }
+  .card strong {
+    color: #eac98c;
+  }
+  .points {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 14px;
+    align-items: center;
+    background: #f4eee1;
+    color: #6f5020;
+    font-size: 13px;
+    border-radius: var(--r);
+    width: 100%;
+  }
+  .photo {
+    flex: none;
+  }
+  .item {
+    border-bottom: 1px solid #ded6c6;
+  }
+  .item .photo {
+    height: 63px;
+    width: 63px;
+  }
+  .item span {
+    font-size: 14px;
+  }
+  .item em {
+    font-style: normal;
+    border-radius: 50%;
+    background: #efece5;
+    padding: 4px 9px;
+  }
+  .detail {
+    width: 100%;
+    height: 196px;
+    aspect-ratio: auto;
+    background-size: 200% auto;
+    margin: 12px 0;
+  }
+  .foot {
+    padding: 8px 16px 14px;
+    background: #fffefa;
+    border-top: 1px solid #0001;
+  }
+  .foot button {
+    margin: 0;
+  }
+  .foot + nav {
+    display: none;
+  }
+  .ios .cta {
+    border-radius: 14px;
+  }
+  .android .cta {
+    border-radius: 50px;
+  }
+  .web .cta {
+    border-radius: 6px;
+  }
+  .android .chip {
+    border-radius: 12px;
+  }
+  .ios .chip {
+    border-radius: 10px;
+  }
+  .ios h1 {
+    font-weight: 700;
+  }
+  .android h1 {
+    font-size: 26px;
+  }
+  .choices {
+    display: flex;
+    gap: 7px;
+  }
+  .choices button {
+    flex: 1;
+    padding: 11px 4px;
+  }
+  .logoRow {
+    margin-top: 9px;
+  }
+  .logoRow .tile {
+    width: 113px;
+    height: 55px;
+  }
+  .logoRow .brand {
+    height: 79%;
+  }
+  .logoRow small {
+    font-weight: 600;
+  }
+  .sectionlink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 15px;
+    font-size: 13px;
+    text-align: left;
+    border-top: 1px solid #e4ddce;
+    padding: 16px 0;
+  }
+  .sectionlink b {
+    font-size: 18px;
+  }
+  .tag {
+    font-size: 10px;
+  }
+  .line {
+    font-size: 14px;
+  }
+  .android .detail {
+    border-radius: 26px;
+  }
+  .web .detail {
+    border-radius: 6px;
+  }
+  .care .brand {
+    width: 162px;
+  }
+  .care .tile {
+    margin: 12px 0;
+  }
+  .care p {
+    font-size: 13px;
+  }
+  .solo .screen {
+    height: 78dvh;
+  }
+  .tools button:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #bd8839;
+    outline-offset: 1px;
+  }
+  footer a {
+    color: inherit;
+  }
+  article {
+    padding-top: 5px;
+  }
+  .screen article {
+    overscroll-behavior: contain;
+  }
+  @media (max-width: 1000px) {
+    body {
+      padding: 10px;
+    }
+    main:not(.solo) {
+      grid-template-columns: repeat(3, 350px);
+    }
+    .solo .screen {
+      height: calc(100dvh - 166px);
+    }
+    header strong {
+      font-size: 22px;
+    }
+    .tools {
+      padding-bottom: 10px;
+    }
+    header {
+      margin-bottom: 9px;
+    }
+    .switch {
+      order: 3;
+    }
+    .tools button {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 500px) {
+    main:not(.solo) {
+      grid-template-columns: repeat(3, calc(100vw - 32px));
+    }
+    .screen {
+      height: calc(100dvh - 184px);
+      min-height: 445px;
+    }
+    .switch {
+      width: 100%;
+    }
+    .switch button {
+      padding: 8px;
+    }
+    .solo .screen {
+      height: calc(100dvh - 150px);
+    }
+    header small {
+      display: none;
+    }
+  }
+  .brand img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .tile:has(img[alt="Top Level Urgent Care"]) {
+    background: black;
+  }
+  .tile.gold {
+    background: white;
+  }
+  .brand {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .top .brand {
+    width: 87px !important;
+    height: 55px !important;
+  }
+  .care .tile {
+    height: 104px;
+  }
+  .care .brand {
+    width: 90% !important;
+  }
+  .screen {
+    height: var(--height, 760px);
+  }
+  .solo .screen {
+    height: var(--height, 760px);
+  }
+  main,
+  main:not(.solo),
+  main.solo {
+    display: flex;
+    overflow: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding: 0 0 15px;
+  }
+  section {
+    flex: 0 0 var(--width, 375px);
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  main.solo section {
+    margin: auto;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 13px;
+  }
+  select,
+  input,
+  .controls button,
+  dialog button,
+  header button {
+    font: inherit;
+    border: 1px solid #cbc6ba;
+    background: #fffefa;
+    color: #29251f;
+    padding: 9px;
+    border-radius: 10px;
+    min-height: 40px;
+    max-width: 100%;
+  }
+  label {
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    color: #655e52;
+  }
+  .controls select {
+    font-size: 14px;
+  }
+  .switch button {
+    border: 0;
+    background: none;
+  }
+  .tools button {
+    min-height: 40px;
+  }
+  button:focus-visible,
+  select:focus-visible {
+    outline: 3px solid #ac6911;
+    outline-offset: -3px;
+  }
+  #note {
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 6px 0 13px;
+    color: #594c36;
+  }
+  iframe {
+    border: none;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+  }
+  body {
+    max-width: 1440px;
+  }
+  #images {
+    display: flex;
+    gap: 8px;
+    overflow: auto;
+  }
+  #images img {
+    max-width: 320px;
+  }
+  dialog {
+    max-width: 95vw;
+    max-height: 92vh;
+    border: none;
+    border-radius: 15px;
+  }
+  dialog::backdrop {
+    background: #0007;
+  }
+  article[lang="bn"] {
+    font-family: "Noto Sans Bengali", sans-serif;
+    line-height: 1.5;
+  }
+  article[lang="bn"] * {
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+  nav button {
+    min-height: 44px;
+  }
+  .chip {
+    min-height: 40px;
+  }
+  .screen .bar {
+    flex: none;
+  }
+  .screen article {
+    min-height: 0;
+  }
+  .controls button {
+    font-size: 13px;
+  }
+  #review {
+    flex: 1;
+    min-width: 170px;
+  }
+  #status {
+    color: #68501f;
+  }
+  .solo section > div:first-child {
+    display: flex !important;
+  }
+  .tools {
+    padding: 3px 1px 9px;
+  }
+  .screen .item span {
+    min-width: 0;
+  }
+  .item {
+    overflow-wrap: anywhere;
+  }
+  .line {
+    flex-wrap: wrap;
+  }
+  .screen article {
+    animation: none;
+  }
+  .tools:empty {
+    display: none;
+  }
+  body.compact .controls.config,
+  body.compact #note {
+    display: none;
+  }
+  #board {
+    background: #f9f8f3;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 6px;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  nav {
+    gap: 0;
+  }
+  nav button {
+    min-width: 0;
+  }
+  .screen .row {
+    flex-wrap: nowrap;
+  }
+  .screen .line {
+    flex-wrap: wrap;
+  }
+  .screen .hero {
+    min-height: 164px;
+  }
+  .screen .hero .photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .top {
+    gap: 4px;
+  }
+  header strong {
+    font-weight: 500;
+  }
+  .bar i {
+    pointer-events: none;
+  }
+  @media (max-width: 740px) {
+    .controls.config {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .controls.config select {
+      width: 100%;
+    }
+    header {
+      margin-bottom: 5px;
+    }
+    #board {
+      margin-bottom: 50px;
+    }
+    .controls {
+      gap: 6px;
+    }
+    .top .brand {
+      width: 68px !important;
+    }
+    .switch button {
+      padding: 6px;
+    }
+    .screen {
+      border-width: 2px;
+    }
+    .controls.config label:first-child {
+      grid-column: 1/-1;
+    }
+    #note {
+      font-size: 12px;
+    }
+    .tools {
+      margin-bottom: 3px;
+    }
+  }
+</style>
+
+<header>
+  <div><strong>Preview Studio</strong>　<small id="revision"></small></div>
+  <div class="switch"></div>
+  <div>
+    <button id="collapse">Hide settings</button>
+    <button id="restart">Reset</button>
+  </div>
+</header>
+<div class="controls config">
+  <label
+    >Compare<select id="source">
+      <option>Customer prototype</option>
+      <option>Staging website</option>
+      <option>Staging vs production</option>
+      <option>English vs বাংলা</option>
+    </select></label
+  >
+  <label
+    >Language<select id="lang">
+      <option value="en">English</option>
+      <option value="bn">বাংলা</option>
+    </select></label
+  >
+  <label
+    >Business<select id="business">
+      <option>DM Plaza</option>
+      <option>Desi Dragon</option>
+      <option>Pearl & Leaf</option>
+      <option>Nature’s Bazaar</option>
+      <option>Meridian Hill</option>
+      <option>Top Level Urgent Care</option>
+      <option>Saireen Medical</option>
+      <option>DM Parking</option>
+    </select></label
+  >
+  <label
+    >Viewport<select id="device">
+      <option value="auto">Fit screen</option>
+      <option>320 × 640</option>
+      <option>375 × 812</option>
+      <option>390 × 844</option>
+      <option>412 × 915</option>
+      <option>430 × 932</option>
+    </select></label
+  >
+  <label
+    >Customer<select id="profile">
+      <option>Returning</option>
+      <option>Guest</option>
+      <option>Member</option>
+    </select></label
+  >
+  <label
+    >Scenario<select id="scenario">
+      <option>Normal</option>
+      <option>Loading</option>
+      <option>Empty</option>
+      <option>Sold out</option>
+      <option>Error</option>
+      <option>Denied</option>
+    </select></label
+  >
+</div>
+<div class="tools"></div>
+<div id="note" role="status"></div>
+<main></main>
+<div id="board">
+  <div class="controls">
+    <b>Visual review</b><button id="save">Save baseline</button
+    ><button id="diff">Compare pixels</button
+    ><button id="previous">Previous build</button
+    ><small id="status" role="status"></small>
+  </div>
+  <div class="controls">
+    <input
+      id="review"
+      aria-label="Review comment"
+      placeholder="Review notes for this build"
+      maxlength="600"
+    /><button id="changes">Request changes</button
+    ><button id="approve">Approve preview</button
+    ><button id="exportReview">Export review</button>
+  </div>
+  <small id="decision"></small>
+</div>
+<footer>
+  Local review only · No payments, submissions or releases ·
+  <a href="https://github.com/Dhanmondi-Plaza/dmplaza/compare/main...staging"
+    >Review code on GitHub</a
+  >
+</footer>
+<dialog id="report">
+  <button onclick="this.parentNode.close()">Close</button>
+  <p id="metrics"></p>
+  <div id="images"></div>
+</dialog>
+<script src="/studio/html2canvas.min.js"></script>
+<script>
+  const logos = [
+      "da8b7be43e7f",
+      "2c440f1e132a",
+      "0f3fe061983b",
+      "3e746d06c2d6",
+      "a7f240bb8710",
+      "635e6db6dfa3",
+      "saireen",
+    ],
+    icons = [
+      "M3 10L12 3 21 10V21H15V14H9V21H3Z",
+      "M4 8H20L21 21H3ZM9 9V6A3 3 0 0 1 15 6V9",
+      "M3 9H21V13H3ZM5 13V21H19V13M12 9V21M12 9Q2 7 7 3Q10 2 12 9Q14 2 17 3Q22 7 12 9",
+      "M5 3H19V21L15 18 12 21 9 18 5 21ZM9 8H15M9 12H15",
+      "M4 21C4 12 20 12 20 21M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7",
+    ],
+    platform = ["Mobile web", "iOS", "Android"],
+    labels = [
+      "Home",
+      "Shop",
+      "Item",
+      "Bag",
+      "Pickup",
+      "Rewards",
+      "Events",
+      "Care",
+      "Parking",
+      "Account",
+    ],
+    brands = [
+      "Desi Dragon",
+      "Pearl & Leaf",
+      "Nature’s Bazaar",
+      "Meridian Hill",
+    ],
+    items = [
+      "Chilli chicken",
+      "Brown sugar milk tea",
+      "Fresh produce box",
+      "Private dinner",
+    ],
+    base = [15, 6, 24],
+    accent = ["#a12c19", "#505c31", "#375223", "#84622e"],
+    names = ["Home", "Shop", "Rewards", "Orders", "Account"],
+    pages = [0, 1, 5, 4, 9];
+  let mode = 0,
+    s;
+  const logo = (n) =>
+      '<span class=brand><img alt="' +
+      ["DM Plaza", ...brands, "Top Level Urgent Care", "Saireen Medical Group"][
+        n
+      ] +
+      '" src="' +
+      (n == 6 ? "/studio/saireen.png" : "/brand-images/" + logos[n] + ".webp") +
+      '"></span>',
+    tile = (n) =>
+      '<span class="tile ' +
+      ["", "dark", "", "dark olive", "gold", "", ""][n] +
+      '">' +
+      logo(n) +
+      "</span>",
+    pic = (n, c = "") =>
+      '<i class="photo ' +
+      c +
+      '" style="--pos:' +
+      (n % 2) * 100 +
+      "% " +
+      (n > 1 ? 100 : 0) +
+      '%"></i>',
+    row = (a, b, c = "") => '<div class="row ' + c + '">' + a + b + "</div>",
+    btn = (t, k, v, c = "") =>
+      '<button class="' +
+      c +
+      '" onclick="act(\'' +
+      k +
+      "'," +
+      v +
+      ')">' +
+      t +
+      "</button>",
+    go = (t, v, c) => btn(t, "page", v, c),
+    line = (a, b) => row("<span>" + a + "</span>", "<b>" + b + "</b>", "line"),
+    choices = (title, k, opts) =>
+      "<h2>" +
+      title +
+      "</h2><div class=choices>" +
+      opts
+        .map((v, n) => btn(v, k, n, "chip " + (s[k] == n ? "on" : "")))
+        .join("") +
+      "</div>";
+  function reset() {
+    s = { page: 0, id: 1, size: 0, sugar: 1, qty: 1, event: 0, guests: 1 };
+    render();
+  }
+  function act(k, v) {
+    if (k == "page" && s.page == 3 && v == 4) s.placed = true;
+    if (k == "mode") mode = v;
+    else if (k == "id") {
+      Object.assign(s, {
+        page: v == 3 ? 6 : 2,
+        id: v == 3 ? s.id : v,
+        qty: 1,
+        size: 0,
+        sugar: 1,
+      });
+    } else s[k] = v;
+    render(!["mode", "page", "id"].includes(k));
+  }
+  function render(keep = false) {
+    let main = document.querySelector("main"),
+      left = main.scrollLeft,
+      y = document.querySelector("article")?.scrollTop || 0;
+    document.querySelector(".switch").innerHTML = [
+      "Compare",
+      "Web",
+      "iOS",
+      "Android",
+    ]
+      .map((x, i) => btn(x, "mode", i, mode == i ? "on" : ""))
+      .join("");
+    let t = document.querySelector(".tools"),
+      off = t.scrollLeft;
+    t.innerHTML = labels
+      .map((x, i) => go(x, i, s.page == i ? "on" : ""))
+      .join("");
+    t.scrollLeft = off;
+    let active = t.querySelector(".on");
+    if (
+      active.offsetLeft - t.scrollLeft + active.offsetWidth > innerWidth ||
+      active.offsetLeft < t.scrollLeft
+    )
+      t.scrollLeft = active.offsetLeft - 70;
+    main.className = mode ? "solo" : "";
+    main.innerHTML = platform
+      .map((x, i) => (mode && mode != i + 1 ? "" : draw(i)))
+      .join("");
+    main.scrollLeft = left;
+    decorate();
+    let panels = [...document.querySelectorAll("article")];
+    panels.forEach((p) => {
+      if (keep) {
+        p.style.animation = "none";
+        p.scrollTop = y;
+      }
+      p.onscroll = () => {
+        if (p.lock) {
+          p.lock = false;
+          return;
+        }
+        let r = p.scrollTop / Math.max(1, p.scrollHeight - p.clientHeight);
+        panels.forEach((q) => {
+          if (q != p) {
+            let dest = Math.round(r * (q.scrollHeight - q.clientHeight));
+            if (Math.abs(dest - q.scrollTop) > 1) {
+              q.lock = true;
+              q.scrollTop = dest;
+            }
+          }
+        });
+      };
+    });
+  }
+  function draw(i) {
+    let a = s.page,
+      j = s.id,
+      w = i == 0,
+      d = i == 2,
+      total = (base[j] + s.size) * s.qty,
+      c = [2, 3, 4].includes(a) ? accent[j] : "#755325",
+      body = "",
+      foot = "",
+      top = row(go(logo(0), 0), go("Jamaica, Queens　⌄", 8), "top"),
+      step = row(
+        btn("−", "qty", Math.max(1, s.qty - 1), "chip"),
+        "<b>" + s.qty + "</b>" + btn("+", "qty", s.qty + 1, "chip"),
+      ),
+      hero = (n) =>
+        btn(
+          pic(n) +
+            "<div><span class=tag>" +
+            brands[n].toUpperCase() +
+            "</span><b>" +
+            items[n] +
+            "</b>Customize · $" +
+            base[n] +
+            " →</div>",
+          "id",
+          n,
+          "hero",
+        ),
+      grid =
+        "<div class=grid>" +
+        brands
+          .map((b, n) =>
+            btn(
+              tile(n + 1) +
+                "<b>" +
+                b +
+                "</b><small>" +
+                ["Indo-Chinese", "Tea & desserts", "Groceries", "Events"][n] +
+                " →</small>",
+              "id",
+              n,
+            ),
+          )
+          .join("") +
+        "</div>",
+      summary =
+        pic(j) +
+        "<span><b>" +
+        items[j] +
+        "</b><br><small>" +
+        brands[j] +
+        (j == 1
+          ? "<br>" +
+            (s.size ? "Large" : "Regular") +
+            " · " +
+            [25, 50, 100][s.sugar] +
+            "% sugar"
+          : "") +
+        "</small></span><b>$" +
+        total +
+        "</b>",
+      brand = (n) =>
+        row(tile(n + 1), "<small>" + brands[n] + "</small>", "logoRow"),
+      back = go("‹ " + (a == 3 ? "Edit item" : "Home"), a == 3 ? 2 : 0, "chip");
+    if (a == 0)
+      body =
+        top +
+        "<h1>Explore DM Plaza</h1>" +
+        go("<b>✦　340 points</b><span>DM Rewards　›</span>", 5, "points") +
+        hero(1) +
+        "<h2>At the plaza</h2>" +
+        grid +
+        go("Healthcare & urgent care <b>›</b>", 7, "sectionlink") +
+        go("Parking & directions <b>›</b>", 8, "sectionlink");
+    if (a == 1)
+      body =
+        top +
+        "<h1>Shop the plaza</h1><p>Pickup · Jamaica, Queens</p>" +
+        base
+          .map(
+            (price, n) =>
+              brand(n) +
+              btn(
+                pic(n) +
+                  "<span><b>" +
+                  items[n] +
+                  "</b><br><small>$" +
+                  price +
+                  "</small></span><em>+</em>",
+                "id",
+                n,
+                "item",
+              ),
+          )
+          .join("");
+    if (a == 2) {
+      body =
+        row(back, tileSmall(j)) +
+        pic(j, "detail") +
+        "<h1>" +
+        items[j] +
+        "</h1><p>" +
+        brands[j] +
+        " · $" +
+        base[j] +
+        "</p>" +
+        (j == 1
+          ? choices("Size", "size", ["Regular", "Large +$1"]) +
+            choices("Sweetness", "sugar", ["25%", "50%", "100%"])
+          : "") +
+        row("<h2>Quantity</h2>", step, "line");
+      foot = go("Add to bag　·　$" + total, 3, "cta");
+    }
+    if (a == 3) {
+      body =
+        back +
+        "<h1>Your bag</h1>" +
+        go(summary, 2, "item") +
+        row("<h2>Quantity</h2>", step, "line") +
+        "<h2>Pickup</h2>" +
+        line(brands[j], "In 12 min") +
+        line("Subtotal", "$" + total) +
+        "<p>Sample subtotal before tax. No payment will be taken.</p>";
+      foot = go(
+        ["Web checkout", "Apple Pay", "Google Pay"][i] + "　·　Preview pickup",
+        4,
+        "cta",
+      );
+    }
+    if (a == 4)
+      body =
+        top +
+        "<h1>Ready in 12 min</h1><p>" +
+        brands[j] +
+        " · Pickup #124</p><div class=card><div class=tag>" +
+        ["WEB ORDER STATUS", "LIVE ACTIVITY PREVIEW", "NOTIFICATION PREVIEW"][
+          i
+        ] +
+        "</div><h2>Preparing your order</h2><div class=track><div></div></div>Received　 →　 Preparing　 →　 Ready</div>" +
+        brand(j) +
+        "<div class=item>" +
+        summary +
+        "</div>" +
+        line("Quantity", s.qty) +
+        "<p>Show #124 at the pickup counter.</p>" +
+        go("Back to home", 0, "cta");
+    if (a == 5)
+      body =
+        top +
+        "<h1>DM Rewards</h1><div class=card><div class=tag>MEMBER　 /　 " +
+        profile.value +
+        "</div><br><strong>340 points</strong><div class=track><div></div></div>160 points until your $5 reward</div><h2>Recent activity</h2>" +
+        line("Pearl & Leaf", "+30 pts") +
+        line("Nature’s Bazaar", "+120 pts") +
+        line("Desi Dragon", "+190 pts") +
+        go("Browse the menu", 1, "cta");
+    if (a == 6) {
+      body =
+        row(back, tileSmall(3)) +
+        pic(3, "detail") +
+        "<h1>Plan an event</h1><p>Meridian Hill · Jamaica, Queens</p>" +
+        choices("Occasion", "event", ["Wedding", "Dinner", "Corporate"]) +
+        choices("Guests", "guests", ["50", "100", "150+"]);
+      foot = btn(
+        s.review ? "Edit inquiry" : "Review inquiry",
+        "review",
+        s.review ? 0 : 1,
+        "cta",
+      );
+      if (s.review)
+        body =
+          back +
+          brand(3) +
+          "<h1>Inquiry preview</h1>" +
+          line("Event", ["Wedding", "Dinner", "Corporate"][s.event]) +
+          line("Guests", ["50", "100", "150+"][s.guests]) +
+          "<p>No inquiry has been sent.</p>";
+    }
+    if (a == 7)
+      body =
+        top +
+        "<h1>Healthcare</h1><div class=care>" +
+        tile(6) +
+        "<h2>Saireen Medical Group</h2><p>Primary care by appointment.</p>" +
+        tile(5) +
+        "<h2>Top Level Urgent Care</h2><p>Urgent care information.</p></div><div class=line>Patient services are separate from shopping and rewards.</div>" +
+        go("Back to the plaza", 0, "cta");
+    if (a == 8)
+      body =
+        back +
+        "<h1>DM Parking</h1>" +
+        line("Location", "Jamaica, Queens") +
+        "<p>Live availability and reservations are outside this preview.</p>" +
+        go("Explore the plaza", 0, "cta");
+    if (a == 9)
+      body =
+        top +
+        "<h1>" +
+        profile.value +
+        "</h1>" +
+        [5, 4, 6, 7, 8]
+          .map((n) => go(labels[n] + " <b>›</b>", n, "sectionlink"))
+          .join("");
+    return (
+      "<section>" +
+      row(
+        platform[i],
+        "<small>" +
+          ["Browser", "iPhone preview", "Material preview"][i] +
+          "</small>",
+      ) +
+      '<div style="--accent:' +
+      c +
+      '" class="screen ' +
+      ["web", "ios", "android"][i] +
+      '"><div class=bar>' +
+      (w ? "‹ <span>DM Plaza　/　Preview</span> •••" : "9:41<i></i> ▴▴▴　▰") +
+      "</div><article>" +
+      body +
+      "</article>" +
+      (foot ? "<div class=foot>" + foot + "</div>" : "") +
+      "<nav>" +
+      names
+        .map((n, k) =>
+          go(
+            '<svg viewBox="0 0 24 24"><path d="' + icons[k] + '"/></svg>' + n,
+            pages[k],
+            pages[k] == a ? "active" : "",
+          ),
+        )
+        .join("") +
+      "</nav></div></section>"
+    );
+  }
+  function tileSmall(n) {
+    return "<div class=logoRow>" + tile(n + 1) + "</div>";
+  }
+  const $ = (id) => document.getElementById(id),
+    build = "__BUILD__",
+    selects = [...document.querySelectorAll("select")],
+    [source, lang, business, device, profile, scenario] = selects;
+  let buildKey = "dm:studio:" + build,
+    serial = 0;
+  $("revision").textContent = "DM Plaza / " + build.slice(0, 8);
+  const bn = {
+    Home: "হোম",
+    Shop: "কেনাকাটা",
+    Orders: "অর্ডার",
+    Rewards: "পুরস্কার",
+    Account: "অ্যাকাউন্ট",
+    "Explore DM Plaza": "ডিএম প্লাজা ঘুরে দেখুন",
+    "Jamaica, Queens": "জ্যামাইকা, কুইন্স",
+    "340 points": "৩৪০ পয়েন্ট",
+    "DM Rewards": "ডিএম রিওয়ার্ডস",
+    "Brown sugar milk tea": "ব্রাউন সুগার মিল্ক টি",
+    Customize: "নিজের মতো সাজান",
+    "At the plaza": "প্লাজায় যা পাবেন",
+    "Indo-Chinese": "ইন্দো-চাইনিজ",
+    "Tea & desserts": "চা ও মিষ্টি",
+    Groceries: "মুদি পণ্য",
+    Events: "অনুষ্ঠান",
+    "Healthcare & urgent care": "স্বাস্থ্যসেবা ও জরুরি চিকিৎসা",
+    "Parking & directions": "পার্কিং ও দিকনির্দেশনা",
+    "Shop the plaza": "কেনাকাটা করুন",
+    Pickup: "পিকআপ",
+    "Chilli chicken": "চিলি চিকেন",
+    "Fresh produce box": "তাজা ফল ও সবজির বাক্স",
+    Size: "আকার",
+    Regular: "নিয়মিত",
+    Large: "বড়",
+    Sweetness: "মিষ্টির মাত্রা",
+    Quantity: "পরিমাণ",
+    "Add to bag": "ব্যাগে যোগ করুন",
+    "Edit item": "পণ্য পরিবর্তন",
+    "Your bag": "আপনার ব্যাগ",
+    sugar: "চিনি",
+    "In 12 min": "১২ মিনিট পরে",
+    Subtotal: "উপমোট",
+    "Sample subtotal before tax. No payment will be taken.":
+      "করের আগের নমুনা মূল্য। কোনো টাকা নেওয়া হবে না।",
+    "Web checkout": "চেকআউট",
+    "Preview pickup": "পিকআপ দেখুন",
+    "Ready in 12 min": "১২ মিনিটে প্রস্তুত হবে",
+    "WEB ORDER STATUS": "অর্ডারের অবস্থা",
+    "LIVE ACTIVITY PREVIEW": "লাইভ অ্যাক্টিভিটি",
+    "NOTIFICATION PREVIEW": "বিজ্ঞপ্তি",
+    "Preparing your order": "আপনার অর্ডার তৈরি হচ্ছে",
+    Received: "গৃহীত",
+    Preparing: "প্রস্তুতি চলছে",
+    Ready: "প্রস্তুত",
+    "Show #124 at the pickup counter.": "পিকআপ কাউন্টারে #১২৪ দেখান।",
+    "Back to home": "হোমে ফিরুন",
+    MEMBER: "সদস্য",
+    "160 points until your $5 reward": "আর ১৬০ পয়েন্টে পাবেন $৫",
+    "Recent activity": "সাম্প্রতিক লেনদেন",
+    pts: "পয়েন্ট",
+    "Browse the menu": "মেনু দেখুন",
+    "Plan an event": "অনুষ্ঠানের পরিকল্পনা",
+    Occasion: "অনুষ্ঠান",
+    Wedding: "বিয়ে",
+    Dinner: "নৈশভোজ",
+    Corporate: "কর্পোরেট",
+    Guests: "অতিথি",
+    "Review inquiry": "অনুরোধ দেখুন",
+    "Edit inquiry": "পরিবর্তন করুন",
+    "Inquiry preview": "অনুরোধের খসড়া",
+    Event: "অনুষ্ঠান",
+    "No inquiry has been sent.": "অনুরোধ পাঠানো হয়নি।",
+    Healthcare: "স্বাস্থ্যসেবা",
+    "Primary care by appointment.": "অ্যাপয়েন্টমেন্ট নিয়ে প্রাথমিক চিকিৎসা নিন।",
+    "Urgent care information.": "জরুরি চিকিৎসার তথ্য।",
+    "Patient services are separate from shopping and rewards.":
+      "রোগীদের সেবা কেনাকাটা ও পুরস্কার থেকে আলাদা।",
+    "Back to the plaza": "প্লাজায় ফিরুন",
+    Location: "ঠিকানা",
+    "Live availability and reservations are outside this preview.":
+      "এখানে পার্কিংয়ের খালি জায়গা দেখা বা বুক করা যায় না।",
+    "Explore the plaza": "প্লাজা ঘুরে দেখুন",
+    Care: "চিকিৎসা",
+    Parking: "পার্কিং",
+    Returning: "ফিরে আসা গ্রাহক",
+    Guest: "অতিথি",
+    Member: "সদস্য",
+    "Join DM Rewards": "ডিএম রিওয়ার্ডসে যোগ দিন",
+    "View member preview": "সদস্য হিসেবে দেখুন",
+    "No orders yet": "এখনও কোনো অর্ডার নেই",
+    "No activity yet": "এখনও কোনো লেনদেন নেই",
+    "0 points": "০ পয়েন্ট",
+    Loading: "লোড হচ্ছে",
+    "Nothing here yet": "এখনও কিছু নেই",
+    "Sold out": "স্টক শেষ",
+    "Could not load": "লোড করা যায়নি",
+    "Access denied": "প্রবেশের অনুমতি নেই",
+    "Try again": "আবার চেষ্টা করুন",
+    Continue: "এগিয়ে যান",
+    "500 points until your $5 reward": "আর ৫০০ পয়েন্টে পাবেন $৫",
+    "View rewards": "পুরস্কার দেখুন",
+  };
+  function translate(el) {
+    el.lang = "bn";
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT),
+      keys = Object.keys(bn).sort((a, b) => b.length - a.length);
+    while (walk.nextNode()) {
+      let node = walk.currentNode,
+        v = node.data;
+      for (let k of keys) v = v.replaceAll(k, bn[k]);
+      node.data = v.replace(/[0-9]/g, (n) => "০১২৩৪৫৬৭৮৯"[+n]);
+    }
+  }
+  function size() {
+    let [w, h] = device.selectedIndex
+      ? device.value.split(" × ").map(Number)
+      : [
+          innerWidth < 750
+            ? Math.max(285, innerWidth - 25)
+            : Math.min(425, Math.max(340, (innerWidth - 88) / 3)),
+          Math.max(580, innerHeight - 240),
+        ];
+    document.body.style.setProperty("--width", w + "px");
+    document.body.style.setProperty("--height", h + "px");
+  }
+  function decorate() {
+    size();
+    serial++;
+    let site = source.selectedIndex == 1 || source.selectedIndex == 2;
+    for (let el of [scenario, profile]) el.disabled = site;
+    lang.disabled = source.selectedIndex == 3;
+    document.querySelector(".switch").hidden = site;
+    document.querySelector(".switch").style.display = site ? "none" : "flex";
+    if (site) {
+      website();
+      return;
+    }
+    if (source.selectedIndex == 3) {
+      let m = document.querySelector("main");
+      m.innerHTML = draw(mode ? mode - 1 : 0).repeat(2);
+      m.className = "";
+      m.querySelectorAll("section").forEach(
+        (p, i) => (p.firstChild.textContent = i ? "বাংলা" : "English"),
+      );
+    }
+    $("note").textContent =
+      "Linked prototype · iOS and Android simulated · Sample data" +
+      (innerWidth < 1050 ? " · Swipe to compare" : "");
+    document.querySelectorAll("section").forEach((p, i) => {
+      const ar = p.querySelector("article"),
+        foot = p.querySelector(".foot"),
+        guest = profile.selectedIndex == 1,
+        fresh = profile.selectedIndex == 2;
+      if (guest || fresh) {
+        if (s.page == 0)
+          ar.querySelector(".points").firstChild.textContent = guest
+            ? "Join DM Rewards"
+            : "0 points";
+        if (s.page == 5 && guest)
+          ar.innerHTML =
+            '<h1>Join DM Rewards</h1><button class=cta onclick="member()">View member preview</button>';
+        if (s.page == 5 && fresh) {
+          ar.querySelectorAll(".line").forEach((n) => n.remove());
+          ar.querySelector("h2").textContent = "No activity yet";
+          ar.querySelector(".track div").style.width = "0";
+          ar.querySelector(".card").innerHTML = ar
+            .querySelector(".card")
+            .innerHTML.replace("340 points", "0 points")
+            .replace("160 points", "500 points");
+        }
+        if (s.page == 4 && !s.placed)
+          ar.innerHTML =
+            "<h1>No orders yet</h1>" + go("Browse the menu", 1, "cta");
+      }
+      if (scenario.selectedIndex) {
+        if (foot) foot.remove();
+        ar.innerHTML =
+          "<h1>" +
+          [
+            "",
+            "Loading",
+            "Nothing here yet",
+            "Sold out",
+            "Could not load",
+            "Access denied",
+          ][scenario.selectedIndex] +
+          "</h1>" +
+          (scenario.selectedIndex == 1 ? "<progress></progress>" : "") +
+          '<button class=cta onclick="recover()">' +
+          (scenario.selectedIndex == 4 ? "Try again" : "Continue") +
+          "</button>";
+      }
+      if (source.selectedIndex == 3 ? i : lang.value == "bn")
+        translate(p.querySelector(".screen"));
+    });
+  }
+  function recover() {
+    scenario.selectedIndex = 0;
+    render();
+  }
+  function member() {
+    profile.selectedIndex = 2;
+    render();
+  }
+  function configure() {
+    mode = 0;
+    scenario.selectedIndex = 0;
+    let n = business.selectedIndex;
+    if (n > 0 && n < 4) act("id", n - 1);
+    else act("page", [0, 2, 2, 2, 6, 7, 7, 8][n]);
+  }
+  selects.forEach(
+    (el) =>
+      (el.onchange = () => {
+        if (el == business || el == source) configure();
+        else render();
+      }),
+  );
+  $("restart").onclick = () => {
+    selects.forEach((x) => (x.selectedIndex = 0));
+    mode = 0;
+    reset();
+  };
+  $("collapse").onclick = () => {
+    $("collapse").textContent = document.body.classList.toggle("compact")
+      ? "Show settings"
+      : "Hide settings";
+  };
+  window.addEventListener("resize", size);
+  const sections = [
+      "Top",
+      "Businesses",
+      "Ecosystem",
+      "Vision",
+      "Location",
+      "Careers",
+    ],
+    anchors = [
+      ".hero",
+      "#businesses",
+      "#ecosystem",
+      "#vision",
+      "#location",
+      "#careers",
+    ];
+  let section = 0,
+    frames = [],
+    htmlCache = {},
+    shots = {};
+  function jump(n) {
+    section = n;
+    business.selectedIndex = 0;
+    render();
+  }
+  function target() {
+    return (
+      ["", ".c-dd", ".c-pl", ".c-nb", ".c-mh", ".c-tl"][
+        business.selectedIndex
+      ] || anchors[section]
+    );
+  }
+  function tell(f, type, data) {
+    f.contentWindow?.postMessage({ type, data }, "*");
+  }
+  function website() {
+    const which = serial,
+      m = document.querySelector("main"),
+      pair = source.selectedIndex == 2;
+    m.className = "";
+    m.innerHTML = "";
+    frames = [];
+    shots = {};
+    document.querySelector(".tools").innerHTML = sections
+      .map(
+        (n, i) =>
+          '<button class="' +
+          (i == section ? "on" : "") +
+          '" onclick="jump(' +
+          i +
+          ')">' +
+          n +
+          "</button>",
+      )
+      .join("");
+    $("note").textContent =
+      "Isolated website preview · Linked scroll · Forms and external navigation disabled" +
+      (business.selectedIndex > 5
+        ? " · This business has no homepage card. See the prototype."
+        : "");
+    for (let title of pair
+      ? ["Staging", "Production"]
+      : ["Mobile web", "iPhone viewport", "Android viewport"]) {
+      let pane = document.createElement("section");
+      pane.innerHTML =
+        row(title, "<small>Website</small>") +
+        '<div class="screen web"><iframe title="' +
+        title +
+        '" sandbox="allow-scripts"></iframe></div>';
+      m.append(pane);
+      let frame = pane.querySelector("iframe");
+      frames.push(frame);
+      let prod = title == "Production",
+        url = prod ? "?op=published" : "/index.html";
+      const get = async () => {
+        if (!htmlCache[url]) {
+          let res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw Error();
+          htmlCache[url] = prod ? (await res.json()).html : await res.text();
+        }
+        return htmlCache[url];
+      };
+      get()
+        .then((html) => {
+          if (which != serial) return;
+          let base = prod
+            ? "https://www.dhanmondiplaza.com/"
+            : location.origin + "/";
+          const guard =
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: ' +
+            base +
+            "; font-src data: " +
+            base +
+            "; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; connect-src 'none'\"><base href=\"" +
+            base +
+            '"><style>html{scroll-behavior:auto!important}*{transition:none!important;animation-duration:.01ms!important}</style>';
+          const bridge =
+            "(" +
+            frameBridge.toString() +
+            ")(" +
+            JSON.stringify(lang.value) +
+            "," +
+            JSON.stringify(target()) +
+            ")";
+          frame.srcdoc = html.replace(
+            /<head[^>]*>/i,
+            "<head>" + guard + "<script>" + bridge + "<\/script>",
+          );
+        })
+        .catch(() => {
+          frame.srcdoc =
+            "<p>Page unavailable. Select the view again to retry.</p>";
+        });
+    }
+  }
+  function frameBridge(language, anchor) {
+    let lock = false;
+    addEventListener("message", (e) => {
+      if (e.source != parent) return;
+      if (e.data.type == "scroll") {
+        lock = true;
+        scrollTo(
+          0,
+          e.data.data * (document.documentElement.scrollHeight - innerHeight),
+        );
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => (lock = false)),
+        );
+      }
+    });
+    addEventListener("scroll", () => {
+      if (!lock)
+        parent.postMessage(
+          {
+            type: "scroll",
+            data:
+              scrollY /
+              Math.max(1, document.documentElement.scrollHeight - innerHeight),
+          },
+          "*",
+        );
+    });
+    document.addEventListener(
+      "click",
+      (e) => {
+        let a = e.target.closest("a");
+        if (a) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          let href = a.getAttribute("href") || "";
+          if (href.startsWith("#"))
+            document.getElementById(href.slice(1))?.scrollIntoView();
+        }
+      },
+      true,
+    );
+    document.addEventListener(
+      "submit",
+      (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      },
+      true,
+    );
+    addEventListener("load", () =>
+      setTimeout(() => {
+        document.querySelector('[data-lang="' + language + '"]')?.click();
+        document.querySelector(anchor)?.scrollIntoView();
+        scrollBy(0, -70);
+      }, 200),
+    );
+  }
+  addEventListener("message", (e) => {
+    let from = frames.find((f) => f.contentWindow === e.source);
+    if (from && e.data?.type == "scroll" && Number.isFinite(e.data.data))
+      frames.forEach((f) => {
+        if (f != from) tell(f, "scroll", e.data.data);
+      });
+  });
+  function key() {
+    return JSON.stringify([
+      mode,
+      s,
+      selects.map((x) => x.value),
+      getComputedStyle(document.body).getPropertyValue("--width"),
+      getComputedStyle(document.body).getPropertyValue("--height"),
+    ]);
+  }
+  async function db(action, value) {
+    return new Promise((ok, no) => {
+      let req = indexedDB.open("dm-studio", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("images");
+      req.onerror = no;
+      req.onsuccess = () => {
+        let tx = req.result.transaction(
+            "images",
+            action == "get" ? "readonly" : "readwrite",
+          ),
+          table = tx.objectStore("images"),
+          r = action == "get" ? table.get(value) : table.put(value, value.key);
+        tx.oncomplete = () => {
+          ok(r.result);
+          req.result.close();
+        };
+        tx.onerror = no;
+      };
+    });
+  }
+  async function capture() {
+    await document.fonts.ready;
+    let result = [];
+    for (let el of document.querySelectorAll(".screen")) {
+      let canvas = await html2canvas(el, {
+        scale: 1,
+        logging: false,
+        backgroundColor: "#ffffff",
+        onclone: (doc) =>
+          doc.querySelectorAll("article").forEach((x) => (x.scrollTop = 0)),
+      });
+      result.push(canvas.toDataURL());
+    }
+    return result;
+  }
+  async function compare(save, previous) {
+    try {
+      if ([1, 2].includes(source.selectedIndex))
+        throw Error(
+          "Pixel checks cover the prototype. Use Staging vs production for the live website.",
+        );
+      let k = key(),
+        old = await db("get", k),
+        now;
+      if (previous) {
+        if (!old?.prior)
+          throw Error(
+            "Save a baseline for this view on two different builds first.",
+          );
+        now = old.images;
+        old = old.prior;
+      } else {
+        if (!save && !old)
+          throw Error("Save a baseline for these settings first.");
+        $("status").textContent = "Capturing…";
+        now = await capture();
+      }
+      if (save) {
+        await db("put", {
+          key: k,
+          images: now,
+          build,
+          prior:
+            old?.build == build
+              ? old.prior
+              : old
+                ? { images: old.images, build: old.build }
+                : null,
+        });
+        $("status").textContent =
+          "Baseline saved on this device · " + build.slice(0, 8);
+        return;
+      }
+      $("images").replaceChildren();
+      let results = [];
+      for (let i = 0; i < now.length; i++) {
+        let images = await Promise.all(
+          [old.images[i], now[i]].map(async (src) => {
+            let img = new Image();
+            img.src = src;
+            await img.decode();
+            return img;
+          }),
+        );
+        let c = document.createElement("canvas");
+        c.width = images[0].width;
+        c.height = images[0].height;
+        let ctx = c.getContext("2d", { willReadFrequently: true }),
+          [x, y] = images.map((img) => {
+            ctx.drawImage(img, 0, 0);
+            return ctx.getImageData(0, 0, c.width, c.height);
+          }),
+          n = 0;
+        for (let j = 0; j < x.data.length; j += 4) {
+          if (
+            Math.max(
+              ...[0, 1, 2].map((t) => Math.abs(x.data[j + t] - y.data[j + t])),
+            ) > 15
+          ) {
+            y.data.set([215, 30, 61, 255], j);
+            n++;
+          } else y.data[j + 3] = 65;
+        }
+        ctx.putImageData(y, 0, 0);
+        let delta = new Image();
+        delta.src = c.toDataURL();
+        $("images").append(...images, delta);
+        results.push(((100 * n) / c.width / c.height).toFixed(2) + "%");
+      }
+      $("metrics").textContent =
+        "Baseline " +
+        old.build.slice(0, 8) +
+        " / current / changed pixels in red · " +
+        results.join(" · ");
+      $("report").showModal();
+      $("status").textContent = results.join(" · ");
+    } catch (e) {
+      $("status").textContent =
+        e.message || "Capture unavailable. Check browser storage.";
+    }
+  }
+  $("save").onclick = () => compare(true);
+  $("diff").onclick = () => compare(false);
+  $("previous").onclick = () => compare(false, true);
+  function decision() {
+    try {
+      return JSON.parse(localStorage.getItem(buildKey) || "null");
+    } catch {
+      return null;
+    }
+  }
+  function showReview() {
+    let r = decision();
+    $("decision").textContent = r
+      ? r.state + " · " + r.build.slice(0, 8) + " · " + r.time + " · " + r.note
+      : "Awaiting local review · " + build.slice(0, 8);
+  }
+  function record(state) {
+    let note = $("review").value.trim();
+    if (state == "Changes requested" && !note) {
+      $("review").focus();
+      $("decision").textContent = "Add the requested changes first.";
+      return;
+    }
+    try {
+      localStorage.setItem(
+        buildKey,
+        JSON.stringify({
+          build,
+          state,
+          time: new Date().toISOString(),
+          note,
+          view: key(),
+        }),
+      );
+      showReview();
+    } catch {
+      $("decision").textContent =
+        "Storage unavailable. Decision was not saved.";
+    }
+  }
+  $("changes").onclick = () => record("Changes requested");
+  $("approve").onclick = () => record("Approved locally");
+  $("exportReview").onclick = () => {
+    let r = decision();
+    if (!r) {
+      $("decision").textContent = "Record a decision first.";
+      return;
+    }
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob([JSON.stringify(r, null, 2)], { type: "application/json" }),
+    );
+    a.download = "review-" + build.slice(0, 8) + ".json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  reset();
+  showReview();
+  setInterval(async () => {
+    try {
+      let res = await fetch("?op=version", { cache: "no-store" });
+      if (res.ok && (await res.json()).build !== build) {
+        if ($("review").value.trim() || $("report").open) {
+          $("note").textContent =
+            "New build available. Reload after saving your notes.";
+        } else location.reload();
+      }
+    } catch {}
+  }, 45000);
+</script>
