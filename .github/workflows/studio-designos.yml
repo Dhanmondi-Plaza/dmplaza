@@ -43,5 +43,16 @@ jobs:
               page.click('#dosSave')
               with page.expect_download() as dl: page.click('#dosExport')
               assert json.loads(dl.value.path().read_text())[0]['token']=='abc'
+              page.click('#dosClose')
+              page.click('#prLaunch')
+              assert '705' in page.inner_text('#prStats')
+              page.select_option('#prLang','bn')
+              page.select_option('#prWidth','320')
+              assert page.get_attribute('#prRight','src').endswith('bn-320-after.jpg')
+              page.click('#prAfter')
+              assert not page.is_visible('#prOld')
+              page.click('#prReview')
+              assert page.is_visible('#dosPanel')
+              assert 'Image and copy similarity' in page.inner_text('#dosAdvice')
               b.close()
           PY

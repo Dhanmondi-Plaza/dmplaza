@@ -1146,7 +1146,7 @@
       maxlength="600"
     /><button id="changes">Request changes</button
     ><button id="approve">Approve preview</button
-    ><button id="dosOpen">DesignOS</button><button id="exportReview">Export review</button>
+    ><button id="prLaunch">Pearl &amp; Leaf comparison</button><button id="dosOpen">DesignOS</button><button id="exportReview">Export review</button>
   </div>
   <small id="decision"></small>
 </div>
@@ -2407,7 +2407,7 @@ function render(){
  for(let suffix of ["before","after","diff"]){
  let file=files.get(k+"-"+suffix+".png")
  if(!file){screen=null;status("Missing PNG for "+suffix+". Select the JSON and all screen PNGs.");return}
- const url=URL.createObjectURL(file);urls.push(url);image(suffix==="diff"?"Mask":"Images",url,suffix==="after"?"Candidate":suffix==="before"?"Baseline":"White marks changed pixels")
+ const url=typeof file==="string"?file:URL.createObjectURL(file);if(url.startsWith("blob:"))urls.push(url);image(suffix==="diff"?"Mask":"Images",url,suffix==="after"?"Candidate":suffix==="before"?"Baseline":"White marks changed pixels")
  }
  el("Major").open=r.major
  status(r.coverageGap?"Coverage gap · render the changed UI before release.":r.accepted?"Recorded in this build":r.required?"Review required · "+(r.changed*100).toFixed(2)+"% changed":"No material pixel change")
@@ -2416,9 +2416,23 @@ function render(){
  let d=document.createElement("div"),b=document.createElement("strong")
  d.className="line";d.textContent=axis;b.textContent=r.prior[axis]+" → "+v;d.append(b);el("Scores").append(d)
  }
+ if(r.creative){
+ const c=r.creative
+ const metric=(key,name)=>name+" · "+(c.before[key]??"—")+" → "+(c.after[key]??"—")
+ el("Advice").textContent+="\n\n"+[metric("words","Main copy words"),metric("caveats","Matched uncertainty phrases"),metric("actionY","Task control Y"),metric("photoY","Photo Y"),metric("formY","Email field Y"),metric("imagePositionMargin","Positioning margin"),metric("messageFit","Copy and goal similarity"),metric("imageCopyFit","Image and copy similarity")].join("\n")
+ }
  const prev=history.find(h=>h.token===r.token&&h.repo===repo)
  if(prev){el("Choice").value=prev.decision;[prev.reason,prev.refinement,prev.verification,prev.references[0]?.url,prev.references[0]?.lesson,...prev.directions].forEach((v,i)=>el(fields[i]).value=v||"")}
 }
+window.addEventListener("pearlreview",ev=>{
+ data=pearlEvidence;repo=data.product.repo;live=[];files=new Map()
+ for(const k of Object.keys(data.screens)){
+ const w=k.split("-").pop()
+ for(const kind of ["before","after","diff"])files.set(k+"-"+kind+".png","/studio/pearl-v2/"+(kind==="diff"?k+"-diff.png":"en-"+w+"-"+kind+".jpg"))
+ }
+ el("Key").replaceChildren(...Object.keys(data.screens).map(k=>new Option(k,k)))
+ el("Key").value="site-home-"+ev.detail;el("Panel").showModal();render()
+})
 el("Open").onclick=()=>{el("Panel").showModal();list()}
 el("Close").onclick=()=>el("Panel").close()
 el("Files").onclick=()=>el("Pick").click()
@@ -2460,6 +2474,70 @@ el("Export").onclick=()=>{
  let rows=history.filter(h=>h.repo===repo);if(!rows.length)return status("Save a decision first.")
  let a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(rows.map(({samples,...review})=>review),null,2)],{type:"application/json"}))
  a.href=url;a.download=repo==="studio"?"preview-preferences.json":"design-reviews.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+})()
+</script>
+
+<script>const pearlEvidence={"version":1,"product":{"name":"Pearl & Leaf","direction":"playful modern tea shop photography and restrained pastel accents","task":"Discover signature drinks","repo":"Dhanmondi-Plaza/pearl-and-leaf","revision":"6b7c523703ae26e39be4b03774966f8571c7f523","brief":["Get opening emails for a Queens bubble tea shop","notify me|opening updates|email me|sign up","bubble tea|boba|milk tea|tapioca","an inviting iced bubble tea closeup with distinct tapioca pearls","a generic cafe announcement with little product photography"]},"model":"Xenova/clip-vit-base-patch32","revision":"6b7c523703ae26e39be4b03774966f8571c7f523","screens":{"site-home-320":{"before":{"overflow":0,"text":1685,"broken":0,"clipped":1},"after":{"overflow":0,"text":956,"broken":0,"clipped":0,"trials":[]},"changed":0.4612719095940959,"resized":true,"peak":1,"issues":["visual change"],"review":"site-home-320 f1a6a7dae6b44fcfc14a56aecb46b549c03a522ca2e284fecf3f4525579316a2","token":"6f807c5ddce5839802272683e01e014ffce591a46385315c54341181cd81a46b","creative":{"before":{"words":231,"caveats":6,"actionY":599,"photoY":790,"formY":2500,"firstAction":true,"productNamed":false,"headlineSpecific":false,"aboveFoldActions":2,"evidence":true,"imagePositionMargin":-0.0403,"messageFit":0.8854,"imageCopyFit":0.2411},"after":{"words":112,"caveats":0,"actionY":530,"photoY":78,"formY":530,"firstAction":true,"productNamed":true,"headlineSpecific":true,"aboveFoldActions":2,"evidence":true,"imagePositionMargin":0.0467,"messageFit":0.9223,"imageCopyFit":0.2802},"blockers":[]},"prior":{"Hierarchy":72.3,"Composition":97.6,"Typography":88.5,"Spacing":34.2,"Identity":3.5,"Restraint":77.3,"Density":80,"Color":31.3,"Craft":50,"Platform":87.5},"scores":{"Hierarchy":73.4,"Composition":97.4,"Typography":47.9,"Spacing":32.4,"Identity":97.7,"Restraint":68.6,"Density":76.2,"Color":51.6,"Craft":46.4,"Platform":73.3},"major":true,"required":true,"accepted":false,"critique":["Review the choice of imagery and copy against the brand brief with a real customer.","Typography · Compare heading and body sizes at actual scale.","Platform · Check wrapping and controls at the narrowest width.","Spacing · Align repeated edges and use the spacing scale."],"score":68.1},"site-home-390":{"before":{"overflow":0,"text":1685,"broken":0,"clipped":1},"after":{"overflow":0,"text":956,"broken":0,"clipped":0,"trials":[]},"changed":0.47173931343333836,"resized":true,"peak":1,"issues":["visual change"],"review":"site-home-390 eeb4ef16e3c4215c82f707ce3c452b416936a2788898c53fc70f8c41c3186c70","token":"40e8337dfb1fa41806843526b204ffaa7fe7e8f5d86a3fd7a96358982fefa4a0","creative":{"before":{"words":231,"caveats":6,"actionY":515,"photoY":705,"formY":2318,"firstAction":true,"productNamed":false,"headlineSpecific":false,"aboveFoldActions":2,"evidence":true,"imagePositionMargin":-0.0028,"messageFit":0.8854,"imageCopyFit":0.2685},"after":{"words":112,"caveats":0,"actionY":582,"photoY":78,"formY":582,"firstAction":true,"productNamed":true,"headlineSpecific":true,"aboveFoldActions":2,"evidence":true,"imagePositionMargin":0.0533,"messageFit":0.9223,"imageCopyFit":0.282},"blockers":[]},"prior":{"Hierarchy":82.5,"Composition":95.5,"Typography":92.1,"Spacing":36.2,"Identity":41.9,"Restraint":85.9,"Density":88.8,"Color":25.2,"Craft":62.4,"Platform":81.2},"scores":{"Hierarchy":67.2,"Composition":98.6,"Typography":45.7,"Spacing":26.3,"Identity":97.2,"Restraint":54.2,"Density":73,"Color":33.8,"Craft":43.7,"Platform":64.7},"major":true,"required":true,"accepted":false,"critique":["Review the choice of imagery and copy against the brand brief with a real customer.","Typography · Compare heading and body sizes at actual scale.","Restraint · Remove the weakest container or duplicate heading.","Craft · Reuse the closest established control."],"score":62.3},"site-home-1440":{"before":{"overflow":0,"text":1729,"broken":0,"clipped":1},"after":{"overflow":0,"text":985,"broken":0,"clipped":0,"trials":[]},"changed":0.41639781966001477,"resized":true,"peak":1,"issues":["visual change"],"review":"site-home-1440 0d7d69ee40978ae8ea8608f69126b437ae01ce60d4212ee9acd469ffd5cddae0","token":"737f7eb451451575cdf8084e130dd0af881b66360c1628d578ad4c4c57018fe4","creative":{"before":{"words":231,"caveats":6,"actionY":658,"photoY":237,"formY":1630,"firstAction":true,"productNamed":false,"headlineSpecific":false,"aboveFoldActions":2,"evidence":true,"imagePositionMargin":-0.0131,"messageFit":0.8854,"imageCopyFit":0.2893},"after":{"words":112,"caveats":0,"actionY":562,"photoY":124,"formY":562,"firstAction":true,"productNamed":true,"headlineSpecific":true,"aboveFoldActions":2,"evidence":true,"imagePositionMargin":0.0475,"messageFit":0.9223,"imageCopyFit":0.3059},"blockers":[]},"prior":{"Hierarchy":87.1,"Composition":99.3,"Typography":72.3,"Spacing":38.1,"Identity":85.9,"Restraint":91.8,"Density":70.3,"Color":52,"Craft":64.7,"Platform":90.8},"scores":{"Hierarchy":83.9,"Composition":97.6,"Typography":46,"Spacing":27.1,"Identity":94.6,"Restraint":83.9,"Density":60.6,"Color":37.7,"Craft":61.9,"Platform":77.4},"major":true,"required":true,"accepted":false,"critique":["Review the choice of imagery and copy against the brand brief with a real customer.","Typography · Compare heading and body sizes at actual scale.","Color · Check contrast and reserve accents for priority actions.","Spacing · Align repeated edges and use the spacing scale."],"score":68.9}},"commit":"6473bef6360fe767ee572850c0e349fc472408cc"}</script>
+<style>
+#pearlReview{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0;padding:0;background:#efefe9;color:#153b30;overflow:auto;font:14px/1.45 Arial,sans-serif}
+#pearlReview .prHead{background:#13392e;color:#fafaf2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 4%}
+#pearlReview h2{font:normal 26px Georgia,serif;margin:0;color:inherit;letter-spacing:-.04em}
+#pearlReview .prTools{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px;background:#fffefa;border-bottom:1px solid #ddd}
+#pearlReview button,#pearlReview select{border:1px solid #b4c4bd;font:600 13px Arial;background:white;color:#153b30;padding:10px 12px;min-height:40px;cursor:pointer;border-radius:8px}
+#pearlReview button[aria-pressed=true]{background:#153b30;color:#fff}
+#pearlReview .prViews{display:flex;justify-content:center;gap:16px;margin:0 auto;max-width:1750px;padding:0 16px 30px}
+#pearlReview figure{min-width:0;flex:1;max-width:var(--capture-width);margin:0}
+#pearlReview figure img{width:100%;display:block;border-radius:9px;box-shadow:0 2px 12px #16372c13;height:auto}
+#pearlReview figcaption{padding:10px 0;font-weight:bold}
+#pearlReview .prStats{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:18px 12px 6px}
+#pearlReview .prStats b{font-size:16px;margin-left:6px}
+#pearlReview .prNote{font-size:13px;margin:8px auto;text-align:center;max-width:740px;padding:0 14px}
+#pearlReview [hidden]{display:none!important}
+@media(max-width:600px){#pearlReview .prViews{gap:6px;padding:0 6px 20px}#pearlReview .prTools{gap:5px;padding:7px}#pearlReview .prStats{gap:6px 12px;font-size:12px}#pearlReview .prStats b{font-size:13px}#pearlReview h2{font-size:22px}#pearlReview .prNote{font-size:12px}#pearlReview .prHead{padding:10px}}
+</style>
+<dialog id="pearlReview" aria-label="Pearl and Leaf design comparison">
+<div class="prHead"><div><small>PREVIEW STUDIO　/　DESIGNOS</small><h2>Pearl &amp; Leaf</h2></div><button id="prClose">Close</button></div>
+<div class="prTools">
+<select id="prLang" aria-label="Capture language"><option value="en">English</option><option value="bn">বাংলা</option><option value="es">Español</option><option value="zh-CN">中文</option></select>
+<select id="prWidth" aria-label="Capture width"><option value="390">390 px · Mobile</option><option value="320">320 px · Small</option><option value="1440">1440 px · Desktop</option></select>
+<div><button id="prBefore">Before</button> <button id="prBoth">Side by side</button> <button id="prAfter">After</button></div>
+<button id="prReview">Review decision</button>
+</div>
+<div class="prStats" id="prStats"></div>
+<p class="prNote" id="prNote"></p>
+<div class="prViews"><figure id="prOld"><figcaption>Before</figcaption><img alt="Previous Pearl and Leaf homepage" id="prLeft"></figure>
+<figure id="prNew"><figcaption>After · Proposed</figcaption><img alt="Proposed Pearl and Leaf homepage" id="prRight"></figure></div>
+</dialog>
+<script>
+(()=>{
+const $p=id=>document.getElementById("pr"+id),dialog=document.getElementById("pearlReview"),params=new URLSearchParams(location.search)
+let mode="Both"
+function draw(){
+ const w=$p("Width").value,l=$p("Lang").value,dir="/studio/pearl-v2/"+l+"-"+w+"-"
+ dialog.style.setProperty("--capture-width",w==="1440"?"1440px":w+"px")
+ for(const m of ["Before","Both","After"])$p(m).setAttribute("aria-pressed",String(m===mode))
+ $p("Old").hidden=mode==="After";$p("New").hidden=mode==="Before"
+ $p("Left").src=dir+"before.jpg";$p("Right").src=dir+"after.jpg"
+ let c=pearlEvidence.screens["site-home-"+w].creative
+ $p("Stats").replaceChildren()
+ if(l==="en")for(let [key,title,unit] of [["photoY","Drink"," px"],["formY","Email field"," px"],["words","Main copy"," words"]]){
+ const node=document.createElement("span"),b=document.createElement("b")
+ node.textContent=title;b.textContent=c.before[key]+" → "+c.after[key]+unit;node.append(b);$p("Stats").append(node)
+ }
+ $p("Note").textContent=(l==="en"?"Positions measured from the top. ":"Localized preview. Creative metrics are for English only. ")+"Static browser captures · No live signup · Awaiting creative approval."
+}
+function openReview(){draw();dialog.showModal()}
+for(const m of ["Before","Both","After"])$p(m).onclick=()=>{mode=m;draw()}
+for(const k of ["Lang","Width"])$p(k).onchange=draw
+$p("Close").onclick=()=>dialog.close()
+$p("Launch").onclick=openReview
+$p("Review").onclick=()=>{dialog.close();window.dispatchEvent(new CustomEvent("pearlreview",{detail:$p("Width").value}))}
+if(params.get("review")==="pearl"){
+ if(["320","390","1440"].includes(params.get("width")))$p("Width").value=params.get("width")
+ if(["en","bn","es","zh-CN"].includes(params.get("lang")))$p("Lang").value=params.get("lang")
+ if(params.get("view")==="after")mode="After"
+ openReview()
 }
 })()
 </script>

@@ -10,3 +10,5 @@ Regression check at 320, 390 and 1440 pixels in English and Bangla. Check all sc
 
 ## DesignOS
 Open DesignOS to capture the current preview or import designos.json together with all PNGs from an extracted visual-review artifact. Review each pair at actual scale, request changes, or record a specific candidate preference. Export and merge review entries by token into .github/design-reviews.json for that repository. Keep reasons free of personal data. Visual diff approval and GitHub review remain separate. Scores are model similarities for inspection only.
+
+Open /preview-studio?review=pearl to compare the original and candidate from Pearl & Leaf PR 8. These are captured images. The English decision view uses the associated CI report. Other languages have layout tests only.
