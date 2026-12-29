@@ -1,0 +1,44 @@
+name: Preview Studio DesignOS
+on:
+  push:
+    branches: [staging]
+    paths: ['app/preview-studio/**', '.github/workflows/studio-designos.yml']
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import json
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              page=b.new_page(viewport={'width':390,'height':844})
+              page.set_default_timeout(9000)
+              page.route('**/*',lambda r:r.fulfill(path='app/preview-studio/studio.html',content_type='text/html') if r.request.resource_type=='document' and r.request.url=='http://localhost/' else r.abort())
+              page.goto('http://localhost/')
+              page.click('#dosOpen')
+              screen=dict(critique=['Spacing'],scores={'Spacing':65},prior={'Spacing':50},required=True,changed=.01,token='abc',review='visual',score=65)
+              report=dict(version=1,product=dict(repo='demo',name='Demo',task='Test',direction='Clean'),screens={'screen':screen},commit='test')
+              png=page.screenshot()
+              page.set_input_files('#dosPick',[dict(name='designos.json',mimeType='application/json',buffer=json.dumps(report).encode())]+[dict(name='screen-'+s+'.png',mimeType='image/png',buffer=png) for s in ['before','after','diff']])
+              page.wait_for_selector('#dosImages img')
+              assert page.locator('#dosImages img').count()==2
+              page.select_option('#dosChoice','candidate')
+              page.click('#dosSave')
+              assert 'Describe' in page.inner_text('#dosStatus')
+              for k in ['Why','Fix','Check']:page.fill('#dos'+k,'Verified the updated hierarchy at mobile size '+k)
+              page.click('#dosSave')
+              with page.expect_download() as dl: page.click('#dosExport')
+              assert json.loads(dl.value.path().read_text())[0]['token']=='abc'
+              b.close()
+          PY

@@ -1146,7 +1146,7 @@
       maxlength="600"
     /><button id="changes">Request changes</button
     ><button id="approve">Approve preview</button
-    ><button id="exportReview">Export review</button>
+    ><button id="dosOpen">DesignOS</button><button id="exportReview">Export review</button>
   </div>
   <small id="decision"></small>
 </div>
@@ -2312,4 +2312,130 @@
       }, 3000);
     }
   } catch {}
+</script>
+
+<style>
+#dosPanel{width:min(1180px,96vw);max-height:94dvh;background:#f8faf7;color:#163d34;padding:22px;text-align:left}
+#dosPanel *{box-sizing:border-box}#dosPanel h2{font:600 26px Georgia;margin:0}
+#dosPanel h3{font-size:15px;margin:18px 0 7px}
+#dosPanel .split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:20px}
+#dosPanel input,#dosPanel textarea,#dosPanel select{display:block;border:1px solid #baccc3;padding:9px;width:100%;font:inherit;border-radius:6px;background:white;color:inherit;margin:5px 0 10px}
+#dosPanel button{margin:4px 4px 4px 0;padding:9px 12px;border:1px solid #abc3b9;border-radius:7px;background:white;color:inherit}
+#dosPanel button.primary{background:#164637;color:white}
+#dosPanel figure{margin:0;min-width:0}#dosPanel img{width:100%;display:block;margin-top:6px}
+#dosPanel .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:68vh;overflow:auto}
+#dosPanel .pairs:has(figure:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+#dosPanel output{display:block;white-space:pre-line;line-height:1.55;overflow-wrap:anywhere}
+#dosPanel summary{cursor:pointer;font-weight:600;margin:12px 0}
+#dosPanel .line{border-bottom:1px solid #dce6df;padding:6px 0;display:flex;justify-content:space-between}
+@media(max-width:760px){#dosPanel .split{display:block}#dosPanel{padding:12px}#dosPanel .pairs{max-height:48vh}}
+</style>
+<dialog id="dosPanel" aria-label="DesignOS">
+<button style="float:right" id="dosClose">Close</button><h2>DesignOS</h2>
+<p>Compare the current preview or load an extracted visual-review artifact. Reviews stay in this browser until exported.</p>
+<div class="split"><div>
+<button id="dosLive">Capture current view</button><button id="dosFiles">Open CI report and images</button>
+<input id="dosPick" type="file" multiple accept=".json,.png" style="display:none">
+<label>Screen and viewport<select id="dosKey"><option>Choose a report</option></select></label>
+<output id="dosContext"></output><div class="pairs" id="dosImages"></div>
+<details><summary>Difference mask</summary><div id="dosMask"></div></details>
+<details><summary>Reference library</summary>
+<p>For compact controls, compare how a stepper preserves the item name and price. For long menus, compare scanning and customization. Check relevance before borrowing a pattern.</p>
+<a href="https://mobbin.com/screens/c1202711-267b-4a3b-8e60-63a287cc59ae" target="_blank" rel="noreferrer">Uber Eats · menu</a> ·
+<a href="https://mobbin.com/screens/de77911a-aa4b-4dcd-8f7d-e25dc33cdd05" target="_blank" rel="noreferrer">Panera · stepper</a> ·
+<a href="https://mobbin.com/screens/623786df-8c07-4f96-8c65-4811326e0678" target="_blank" rel="noreferrer">Shake Shack · customization</a>
+<p>Prefer authentic logos, aligned comparisons and labels beside their values. Avoid duplicate branding, competing actions and decorative card stacks.</p></details>
+</div><div>
+<output id="dosStatus" aria-live="polite"></output>
+<details open><summary>Creative review</summary><output id="dosAdvice">Load designos.json with its PNGs to see independent screenshot findings.</output><div id="dosScores"></div></details>
+<label>Preference<select id="dosChoice"><option value="revise">Request changes</option><option value="before">Prefer baseline</option><option value="candidate">Prefer candidate</option></select></label>
+<label>Which element works better and why?<textarea id="dosWhy"></textarea></label>
+<label>What changed after critique?<textarea id="dosFix"></textarea></label>
+<label>How did you verify it, including motion and emotional fit?<textarea id="dosCheck"></textarea></label>
+<details id="dosMajor"><summary>Redesign evidence</summary>
+<label>Reference inspected<input type="url" id="dosURL" placeholder="https://"></label>
+<label>What to borrow and what to avoid<textarea id="dosLesson"></textarea></label>
+<label>Evolution<input id="dosA"></label><label>Established pattern<input id="dosB"></label><label>Original approach<input id="dosC"></label></details>
+<button class="primary" id="dosSave">Save preference</button><button id="dosExport">Export reviews</button>
+<details><summary>Preference history</summary><output id="dosHistory"></output></details>
+</div></div></dialog>
+<script>
+(()=>{
+const el=id=>document.getElementById("dos"+id), status=t=>el("Status").textContent=t
+let data, files=new Map(),urls=[], screen, history=[],live=[], repo="studio"
+const fields=["Why","Fix","Check","URL","Lesson","A","B","C"]
+try{history=JSON.parse(localStorage.getItem("designos:v1")||"[]")}catch{}
+function list(){el("History").textContent=history.filter(x=>x.repo===repo).slice(0,30).map(x=>x.date.slice(0,10)+" · "+x.screen+" · "+x.decision+"\n"+x.reason).join("\n\n")||"No decisions for this project yet."}
+function resetPanel(){
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
+ for(const k of ["Images","Mask","Scores","Advice","Status"])el(k).replaceChildren()
+ for(const k of fields)el(k).value=""
+ el("Choice").value="revise";el("Major").open=false;list()
+}
+function image(parent,src,label){
+ let f=document.createElement("figure"),img=new Image()
+ f.textContent=label;img.alt=label;img.src=src;f.append(img);el(parent).append(f)
+}
+function render(){
+ resetPanel()
+ const k=el("Key").value,r=data.screens[k];screen=r
+ el("Context").textContent=[data.product.name+" · "+data.commit.slice(0,8),data.product.task,data.product.direction].join("\n")
+ for(let suffix of ["before","after","diff"]){
+ let file=files.get(k+"-"+suffix+".png")
+ if(!file){screen=null;status("Missing PNG for "+suffix+". Select the JSON and all screen PNGs.");return}
+ const url=URL.createObjectURL(file);urls.push(url);image(suffix==="diff"?"Mask":"Images",url,suffix==="after"?"Candidate":suffix==="before"?"Baseline":"White marks changed pixels")
+ }
+ el("Major").open=r.major
+ status(r.coverageGap?"Coverage gap · render the changed UI before release.":r.accepted?"Recorded in this build":r.required?"Review required · "+(r.changed*100).toFixed(2)+"% changed":"No material pixel change")
+ el("Advice").textContent=r.critique.join("\n")+"\n\nModel affinity · "+r.score+" / 100\nFirst viewport only. Compare signals with the actual images. These are not usability grades."
+ for(let [axis,v] of Object.entries(r.scores)){
+ let d=document.createElement("div"),b=document.createElement("strong")
+ d.className="line";d.textContent=axis;b.textContent=r.prior[axis]+" → "+v;d.append(b);el("Scores").append(d)
+ }
+ const prev=history.find(h=>h.token===r.token&&h.repo===repo)
+ if(prev){el("Choice").value=prev.decision;[prev.reason,prev.refinement,prev.verification,prev.references[0]?.url,prev.references[0]?.lesson,...prev.directions].forEach((v,i)=>el(fields[i]).value=v||"")}
+}
+el("Open").onclick=()=>{el("Panel").showModal();list()}
+el("Close").onclick=()=>el("Panel").close()
+el("Files").onclick=()=>el("Pick").click()
+el("Pick").onchange=async e=>{
+ try{
+ files=new Map(Array.from(e.target.files,f=>[f.name,f]))
+ let report=JSON.parse(await files.get("designos.json").text())
+ if(report.version!==1||!report.product.repo||!Object.keys(report.screens).length)throw Error()
+ data=report;repo=data.product.repo;el("Key").replaceChildren(...Object.keys(data.screens).map(k=>new Option(k,k)));render()
+ }catch{live=[];screen=null;status("Select designos.json and matching PNGs from the extracted artifact.")}
+ e.target.value=""
+}
+el("Key").onchange=()=>{if(data)render()}
+el("Live").onclick=async()=>{
+ try{screen=null;data=null;repo="studio";live=[];resetPanel();status("Capturing current view…")
+ live=await capture();el("Key").replaceChildren(new Option(key(),key()))
+ el("Context").textContent="Staging · "+build.slice(0,8)+" · "+key()
+ live.forEach((src,i)=>image("Images",src,["Mobile web","iOS preview","Android preview"][i]||"View"))
+ status("Preview only · use CI images for a release review.")
+ el("Advice").textContent="Compare first action, density, label wrapping, platform conventions and motion. Repeat in English and Bangla. A live preference cannot clear CI."
+ }catch{status("Wait for the preview to finish loading and retry.")}}
+el("Save").onclick=()=>{
+ let [reason,refinement,verification,url,lesson,...directions]=fields.map(k=>el(k).value.trim())
+ let decision=el("Choice").value
+ if(!screen&&!live.length)return status("Load a report or capture the view first.")
+ if(!reason)return status("Record a specific reason.")
+ let valid=s=>s.length>=18&&new Set(s.toLowerCase()).size>=7&&!/\b(todo|pending|placeholder|tbd)\b/i.test(s)
+ if(screen&&decision==="candidate"){
+ if(![reason,refinement,verification].every(valid))return status("Describe the choice, refinement and verification in at least 18 characters each.")
+ if(screen.major&&(!/^https:\/\/.+/.test(url)||!valid(lesson)||!directions.every(valid)||new Set(directions).size<3))return status("Include an inspected reference, lesson and three distinct approaches.")
+ if(screen.coverageGap)return status("Capture the affected state first.")
+ }
+ let row={repo,screen:el("Key").value,token:screen?.token||null,visual:screen?.review||null,decision,reason,refinement,verification,references:url?[{url,lesson}]:[],directions,date:new Date().toISOString(),commit:data?.commit||build}
+ history=[row,...history.filter(h=>!row.token||h.token!==row.token)].slice(0,600)
+ try{localStorage.setItem("designos:v1",JSON.stringify(history));status(decision==="candidate"?"Saved locally. Export and submit for review.":"Saved. Refine the source, rerun and compare again.")}catch{status("Browser storage unavailable. Export before closing.")}
+ list()
+}
+el("Export").onclick=()=>{
+ let rows=history.filter(h=>h.repo===repo);if(!rows.length)return status("Save a decision first.")
+ let a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:"application/json"}))
+ a.href=url;a.download=repo==="studio"?"preview-preferences.json":"design-reviews.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+})()
 </script>
