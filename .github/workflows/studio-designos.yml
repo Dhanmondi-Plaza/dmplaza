@@ -35,6 +35,9 @@ jobs:
               assert page.locator('#dosImages img').count()==2
               page.select_option('#dosChoice','candidate')
               page.click('#dosSave')
+              assert 'Record a specific reason' in page.inner_text('#dosStatus')
+              page.fill('#dosWhy','The revised view prioritizes actions.')
+              page.click('#dosSave')
               assert 'Describe' in page.inner_text('#dosStatus')
               for k in ['Why','Fix','Check']:page.fill('#dos'+k,'Verified the updated hierarchy at mobile size '+k)
               page.click('#dosSave')
