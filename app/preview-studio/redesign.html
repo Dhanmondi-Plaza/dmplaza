@@ -210,6 +210,7 @@ h1{font-size:clamp(49px,13vw,79px);margin-bottom:14px}
 .recipes{margin-top:20px;border-top:1px solid #b3bba9;padding-top:12px}
 #mix{font-size:13px}
 #saveMix{cursor:pointer;border:none}
+#tryApp:not([hidden]){display:block;padding:14px 0;color:inherit;font-weight:600;text-decoration:underline}
 #ice,#sweet{min-height:40px}
 @media(max-width:760px){
  .model{min-height:clamp(310px,44svh,420px)}
@@ -289,11 +290,11 @@ h1{font-size:clamp(49px,13vw,79px);margin-bottom:14px}
         <p class="eyebrow" data-i18n="planned">In development · 01</p>
         <h2 id="vision-title" data-i18n="visionTitle">Inside the cup.</h2>
         <p class="intro" id="layers" aria-live="polite"></p>
-        <div class="recipes">
+        <div class="recipes" id="mixBuilder">
 <label><span id="teaLabel">Tea</span> <select id="tea"><option>Black tea</option><option>Matcha</option><option>Taro</option></select></label>
 <label><span id="iceLabel">Ice</span> <input id="ice" type="range" min="0" max="8" value="6"></label>
 <label><span id="sweetLabel">Sweetness</span> <input id="sweet" type="range" min="0" max="100" step="25" value="50"> <output id="amount">50%</output></label>
-<p id="mix" aria-live="polite"></p><button class="button primary" type="button" id="saveMix">Save this mix</button></div><ul class="offer-list">
+<p id="mix" aria-live="polite"></p><button class="button primary" type="button" id="saveMix">Save this mix</button><a id="tryApp" target="_top" hidden></a></div><ul class="offer-list">
           <li><span>01</span><strong data-i18n="offer1">Tea and bubble tea</strong></li>
           <li><span>02</span><strong data-i18n="offer2">Coffee and seasonal drinks</strong></li>
           <li><span>03</span><strong data-i18n="offer3">Desserts and light bites</strong></li>
@@ -557,10 +558,28 @@ function recipes(){
  Array.from($('#tea').options).forEach((o,i)=>o.textContent=w[i+3])
  $('#amount').textContent=$('#sweet').value+'%'
  $('#mix').textContent=w[6]+' · '+w[3+$('#tea').selectedIndex]+' · '+$('#ice').value+'/8 '+w[1]+' · '+$('#sweet').value+'% '+w[2]
+ const link=$('#tryApp')
+ link.hidden=true
+ link.textContent=({en:'Try this mix in the app preview →',bn:'অ্যাপ প্রিভিউতে এই মিশ্রণ দেখুন →',es:'Ver la mezcla en la vista previa →','zh-CN':'在应用预览中查看配方 →'})[selector.value]
+ const back=new URLSearchParams({app:"pearl",mix:1,lang:selector.value==="bn"?"bn":"en"})
+ for(const field of ["size","qty","profile"]){
+   const value=params.get(field)
+   if(value && /^\d{1,2}$/.test(value)) back.set(field,value)
+ }
+ link.href="?"+back
  $('#saveMix').textContent=w[7]
- $('#saveMix').onclick=()=>{try{localStorage.setItem('pl-recipe-v1',JSON.stringify([$('#tea').selectedIndex,$('#ice').value,$('#sweet').value]));$('#saveMix').textContent=w[8]}catch{$('#saveMix').textContent='Storage unavailable'}}
+ $('#saveMix').onclick=()=>{try{localStorage.setItem('pl-recipe-v1',JSON.stringify([$('#tea').selectedIndex,$('#ice').value,$('#sweet').value]));$('#saveMix').textContent=w[8];link.hidden=false}catch{$('#saveMix').textContent='Storage unavailable'}}
 }
 try{let saved=JSON.parse(localStorage.getItem('pl-recipe-v1'));if(saved&&[0,1,2].includes(saved[0])){$('#tea').selectedIndex=saved[0];$('#ice').value=saved[1];$('#sweet').value=saved[2]}}catch{}
+// A handoff from the app overrides the displayed mix only until Save.
+if(params.has('tea') && params.has('ice') && params.has('sweet')){
+ const [t,i,v]=['tea','ice','sweet'].map(k=>Number(params.get(k)))
+ if([0,1,2].includes(t) && Number.isInteger(i) && i>=0 && i<=8 && [0,25,50,75,100].includes(v)){
+   $('#tea').selectedIndex=t
+   $('#ice').value=i
+   $('#sweet').value=v
+ }
+}
 $('.recipes').addEventListener('input',recipes)
 selector.addEventListener('change',recipes)
 recipes()

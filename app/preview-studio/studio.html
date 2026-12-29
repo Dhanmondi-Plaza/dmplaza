@@ -1063,8 +1063,69 @@
       gap: 5px;
     }
   }
+  .controls.config label {min-width:0}
+  .controls.config button {min-height:44px}
+  .screen .chip,.screen .top button,.screen .points,.mixlink {min-height:44px}
+  .screen .choices {flex-wrap:wrap}
+  .screen .choices button {min-width:41px}
+  .screen button:disabled {opacity:.42;cursor:default}
+  .screen .counter {gap:10px}
+  .counter button {width:44px;font-size:18px}
+  .counter output {min-width:2ch;text-align:center;font-weight:bold}
+  .screen .line {padding:10px 0}
+  .screen .options h2 {font-size:16px;margin:14px 0 7px}
+  .ticket {background:#354427;color:white;padding:20px;border-radius:var(--r);margin:16px 0;font-size:14px;line-height:1.55}
+  .ticket h2 {font:600 22px/1.24 Arial;margin:20px 0 4px}
+  .ticket.lot {background:repeating-linear-gradient(118deg,transparent 0 8px,#fff1 8px 10px) right -27px bottom -30px/106px 112px no-repeat,#143c36}
+  .parkIcon {border:2px solid;border-radius:9px;display:inline-grid;place-items:center;width:40px;height:40px;font-size:24px;color:#ffe1a6}
+  .screen .ticket .tag {letter-spacing:1.6px;color:#ffe1a6}
+  .pour {margin:12px 0;display:flex;gap:16px;align-items:center;background:#f4e7d4;border-radius:var(--r);overflow:hidden;padding-right:8px}
+  .item .photo.signature {background:url(/studio/pearl4/119.jpg) center/cover}
+  .pour .photo {width:34%;min-height:140px;align-self:stretch;aspect-ratio:auto;background-size:cover;background-image:url(/studio/pearl4/119.jpg);background-position:center;border-radius:0}
+  .pour h1 {font-size:clamp(21px,5vw,26px);line-height:1.1;margin:4px 0 9px;letter-spacing:-.6px}
+  .pour small {color:#473c28}
+  .tone1 {background:#e2ead3}
+  .tone2 {background:#ede3f3}
+  .mixlink {display:flex;align-items:center;font-weight:600;text-decoration:underline;color:#435127}
+  .quick {display:flex;gap:8px;margin:10px 0}
+  .quick button {flex:1;padding:8px;font-size:13px}
+  .screen .sectionlink {gap:10px}
+  .screen .sectionlink span {text-align:right}
+  .screen .plate {white-space:nowrap}
+  .screen .ticket .plate {display:inline-block}
+  .screen .sectionlink {flex-wrap:wrap}
+  .screen .sectionlink b {font-size:16px}
+  .screen .item span {overflow-wrap:break-word}
+  .screen nav button {color:#505b54}
+  .screen .options .on:before {content:"✓ ";font-size:11px}
+  .screen h1:focus {outline:none}
+  .screen .options button {padding-inline:1px}
+  .screen :focus-visible {outline:3px solid #a45308;outline-offset:-3px}
+  .screen .cta:focus-visible,.screen .on:focus-visible {outline-color:#ffd890}
+  .screen[lang=bn],.screen[lang=bn] * {letter-spacing:0;line-height:1.45;font-family:"Noto Sans Bengali",sans-serif}
+  .screen[lang=bn] nav button {font-size:10px}
+  .screen nav svg {max-width:100%}
+  .screen .foot {flex-shrink:0}
+  .screen .foot button {min-height:48px}
+  .screen .foot[aria-live] button {font-size:14px}
+  #demoBar {display:none}
+  body.demo {padding:0;max-width:500px;background:#fffefa}
+  .demo>header,.demo>.controls,.demo>.tools,.demo>#board,.demo>#note,.demo>footer,.demo section>.row:first-child,.demo .bar {display:none!important}
+  .demo #demoBar {display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px;color:#51442a;background:#f4eee1;font-size:13px}
+  #demoBar button {min-height:44px;text-decoration:underline;font-weight:bold}
+  .demo main.solo {padding:0}
+  .demo main.solo section {flex-basis:100%}
+  .demo main.solo .screen {border:0;border-radius:0;box-shadow:none;min-height:0;height:calc(100dvh - 44px);padding-bottom:env(safe-area-inset-bottom)}
+  @media(max-width:360px){
+    .screen article {padding-left:12px;padding-right:12px}
+    .screen .choices {gap:4px}
+    .screen .choices button {font-size:12px}
+    .screen nav {padding-inline:4px}
+    .screen .item {gap:7px}
+    .screen .item .photo {width:48px;height:48px}
+  }
 </style>
-
+<div id="demoBar"><button id="exitDemo">‹ Studio</button><span>Preview only</span><button id="toggleLang">বাংলা</button></div>
 <header>
   <div><strong>Preview Studio</strong>　<small id="revision"></small></div>
   <div class="switch"></div>
@@ -1074,6 +1135,7 @@
   </div>
 </header>
 <div class="controls config">
+  <button id="appMode">Open app</button>
   <label
     >Compare<select id="source">
       <option>Customer prototype</option>
@@ -1190,7 +1252,7 @@
       "Events",
       "Care",
       "Parking",
-      "Account",
+      "Account", "My activity",
     ],
     brands = [
       "Desi Dragon",
@@ -1206,8 +1268,8 @@
     ],
     base = [15, 6, 24],
     accent = ["#a12c19", "#505c31", "#375223", "#84622e"],
-    names = ["Home", "Shop", "Rewards", "Orders", "Account"],
-    pages = [0, 1, 5, 4, 9];
+    names = ["Home", "Shop", "Rewards", "Activity", "Account"],
+    pages = [0, 1, 5, 10, 9];
   let mode = 0,
     s;
   const logo = (n) =>
@@ -1253,12 +1315,222 @@
         .map((v, n) => btn(v, k, n, "chip " + (s[k] == n ? "on" : "")))
         .join("") +
       "</div>";
+  // Customer rehearsal. Only fixed samples and numeric choices enter tab storage.
+  const plates = ["NY · QA1221", "NJ · DM0167"].map(v=>'<span class="plate">'+v+'</span>'),
+    teas = ["Black tea", "Matcha", "Taro"],
+    drinks = [items[1], "Matcha milk tea", "Taro milk tea"],
+    stage = ["Preparing", "Ready", "Collected"],
+    hour = 3600000,
+    price = (n) => "$" + n.toFixed(2),
+    clock = (n) => new Date(n).toLocaleString("en-US", {
+      timeZone:"America/New_York", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"
+    }),
+    inRange = (n,max,min=0) => Number.isInteger(n) && n>=min && n<=max,
+    defaultMix = {tea:0, ice:6, sugar:50},
+    validMix = m => m && inRange(m.tea,2) && inRange(m.ice,8) && inRange(m.sugar,100) && m.sugar%25===0,
+    draft = () => ({id:s.id, qty:s.qty, size:s.size, tea:s.tea, ice:s.ice, sugar:s.sugar}),
+    validItem = m => validMix(m) && inRange(m.id,2) && inRange(m.qty,20,1) && inRange(m.size,1),
+    totalFor = m => (base[m.id]+m.size)*m.qty,
+    titleFor = m => m.id===1 ? drinks[m.tea] : items[m.id],
+    storageKey = () => "dm:rehearsal:2:"+profile.selectedIndex;
+  let historyData, volatile = false;
+  function readMix(){
+    try {
+      const [tea,ice,sugar] = JSON.parse(localStorage.getItem("pl-recipe-v1") || "[]");
+      const m={tea, ice:Number(ice), sugar:Number(sugar)};
+      if(validMix(m)) return m;
+    } catch {}
+  }
+  function restoreActivity(){
+    historyData={};
+    try {
+      const {pass,order,bag}=JSON.parse(sessionStorage.getItem(storageKey()) || "{}");
+      if(validItem(order) && inRange(order.status,2)) historyData.order=order;
+      if(validItem(bag)) historyData.bag=bag;
+      if(pass && inRange(pass.plate,1) && inRange(pass.start,1e13,1) &&
+          Array.isArray(pass.charges) && pass.charges.length && pass.charges.every(h=>inRange(h,4,1)))
+        historyData.pass=pass;
+    } catch { volatile=true }
+  }
+  function persist(){
+    try { sessionStorage.setItem(storageKey(),JSON.stringify(historyData)); }
+    catch { volatile=true }
+  }
+  const paidHours = pass => pass.charges.reduce((n,h)=>n+h,0),
+    expiry = pass => pass.start+hour*paidHours(pass),
+    activePass = () => historyData.pass && expiry(historyData.pass)>Date.now();
+  let expiryTimer;
+  const destinations = ["home","shop","item","bag","pickup","rewards","events","care","parking","account","activity"];
+  function updateEntry(){
+    if(!document.body.classList.contains("demo")) return;
+    const next=new URL(location.href);
+    next.searchParams.set("app", s.page===2 && s.id===1 ? "pearl" : destinations[s.page]);
+    next.searchParams.set("lang",lang.value);
+    next.searchParams.delete("mix");
+    next.searchParams.delete("flow");
+    if(s.page===2)next.searchParams.set("item",s.id);
+    else next.searchParams.delete("item");
+    if(profile.selectedIndex) next.searchParams.set("profile",profile.selectedIndex);
+    else next.searchParams.delete("profile");
+    if(next.href!==location.href) history.replaceState(null,"",next);
+  }
+  function watchPass(){
+    clearTimeout(expiryTimer);
+    if(activePass()) expiryTimer=setTimeout(()=>{
+      if(!activePass() && s.page===8 && s.parking>0) s.parking=0;
+      if([0,8,10].includes(s.page) && [0,3].includes(source.selectedIndex)) render();
+    },Math.min(2147483647,expiry(historyData.pass)-Date.now()+50));
+  }
+  function editItem(item){
+    const {id,qty,size,tea,ice,sugar}=item;
+    Object.assign(s,{page:2,id,qty,size,tea,ice,sugar});
+    business.selectedIndex=id+1;
+  }
+  function visitPage(v){
+    if(v===8) Object.assign(s,{parking:0,hours:2,plate:0});
+    if(v===3 && historyData.bag) editItem(historyData.bag);
+    if(v===2 && s.page===3 && historyData.bag) editItem(historyData.bag);
+    s.page=v;
+    business.selectedIndex= v===8 ? 7 : [2,3].includes(v) ? s.id+1 :
+      v===4 && historyData.order ? historyData.order.id+1 : v===6 ? 4 : v===7 ? 5 : 0;
+  }
+  function flowAction(k,v){
+    if(k==="page") visitPage(v);
+    else if(k==="add"){
+      historyData.bag=draft();
+      visitPage(3);
+    } else if(k==="remove"){
+      delete historyData.bag;
+      visitPage(3);
+    } else if(k==="checkout" && s.page===3 && historyData.bag){
+      if(!historyData.order || historyData.order.status===2){
+        historyData.order={...historyData.bag,status:0};
+        delete historyData.bag;
+      }
+      visitPage(4);
+    } else if(k==="status" && s.page===4 && historyData.order?.status===v-1){
+      historyData.order.status=v;
+    } else if(k==="again" && historyData.order) editItem(historyData.order);
+    else if(k==="mix") Object.assign(s,readMix() || defaultMix);
+    else if(k==="parking"){
+      if(v===1 && s.parking===0) s.hours=1;
+      s.parking=v;
+    } else if(k==="confirm" && s.page===8 && s.parking===2){
+      if(s.extension && activePass()) historyData.pass.charges.push(s.hours);
+      if(!s.extension && !activePass())
+        historyData.pass={start:Date.now(),plate:s.plate,charges:[s.hours]};
+      s.parking=0;
+    } else if(k==="reviewParking"){
+      s.extension=!!v;
+      s.parking=2;
+    } else if(k==="newPass" && !activePass()){
+      delete historyData.pass;
+      visitPage(8);
+    } else if(k==="qty" && s.page===3 && historyData.bag){
+      historyData.bag.qty=s.qty=v;
+    } else return false;
+    persist();
+    return true;
+  }
+  function optionGroup(label,key,values){
+    return '<div class="options"><h2>'+label+'</h2><div class="choices" role="group" aria-label="'+label+'">'+
+      values.map(([val,name])=>btn(name,key,val,"chip "+(s[key]===val?"on":""))
+        .replace("<button",'<button aria-pressed="'+(s[key]===val)+'"')).join("")+'</div></div>';
+  }
+  function amountStep(key,n,min,max,label,unit=""){
+    const stepButton=(inc,title)=>btn(inc>0?"+":"−",key,n+inc,"chip")
+      .replace("<button",'<button aria-label="'+title+' '+label+'" '+(n+inc<min || n+inc>max?"disabled":""));
+    return row("<b>"+label+"</b>",row(stepButton(-1,"Decrease"),'<output>'+n+unit+'</output>'+stepButton(1,"Increase"),"counter"),"line");
+  }
+  function drinkBuilder(){
+    const saved=readMix();
+    const mixParams=new URLSearchParams({
+      pearl:"redesign", lang:lang.value, tea:s.tea, ice:s.ice, sweet:s.sugar,
+      size:s.size, qty:s.qty, profile:profile.selectedIndex,
+    });
+    return row(go("‹ Home",0,"chip"),tileSmall(1))+
+      '<div class="pour tone'+s.tea+'">'+pic(1)+'<div><small>Pearl & Leaf</small><h1>'+titleFor(s)+'</h1><b>'+price(base[1]+s.size)+'</b></div></div>'+
+      (saved ? btn(saved.tea===s.tea && saved.ice===s.ice && saved.sugar===s.sugar ?
+        "✓ Saved mix applied" : "Use saved mix · "+teas[saved.tea],"mix",1,"mixlink") : "")+
+      optionGroup("Tea base","tea",teas.map((name,n)=>[n,name]))+
+      optionGroup("Size","size",[[0,"Regular"],[1,"Large +$1"]])+
+      optionGroup("Sweetness","sugar",[0,25,50,75,100].map(n=>[n,n+"%"]))+
+      amountStep("ice",s.ice,0,8,"Ice"," / 8")+
+      amountStep("qty",s.qty,1,20,"Quantity")+
+      '<a class="mixlink" href="?'+mixParams+'#vision">Explore the 3D cup ↗</a>';
+  }
+  function itemSummary(m){
+    return (m.id===1 ? pic(1,"signature") : pic(m.id))+'<span><b>'+m.qty+' × '+titleFor(m)+'</b><br><small>'+brands[m.id]+
+      (m.id===1?'<br>'+(m.size?"Large":"Regular")+' · '+m.sugar+'% sugar · '+m.ice+'/8 ice':"")+
+      '</small></span><b>'+price(totalFor(m))+'</b>';
+  }
+  function pickup(i){
+    const o=historyData.order;
+    if(!o) return [go("‹ My activity",10,"chip")+"<h1>No orders yet</h1>"+go("Browse the menu",1,"cta"),""];
+    const status=o.status;
+    return [go("‹ My activity",10,"chip")+
+      '<h1>'+["Ready in 12 min","Ready for pickup","Collected"][status]+'</h1>'+
+      '<div class="ticket"><span class="tag">'+["WEB ORDER STATUS","LIVE ACTIVITY PREVIEW","NOTIFICATION PREVIEW"][i]+
+      '</span><h2>'+brands[o.id]+' · #124</h2><div class="track"><div style="width:'+[40,80,100][status]+'%"></div></div>'+
+      stage.map((t,n)=>n===status?"<b>"+t+"</b>":t).join(" → ")+'</div>'+
+      (status<2 ? (o.id===1?"<h2>Pickup window</h2><p>Skip the ordering line. Show #124 at the Pearl & Leaf pickup window when ready.</p>":"<p>Show #124 at the pickup counter.</p>"):"")+
+      '<div class="item">'+itemSummary(o)+'</div>'+
+      (historyData.bag ? go("View bag　›",3,"sectionlink"):"")+
+      go(historyData.pass?"My parking　›":"DM Parking　›",8,"sectionlink"),
+      status===2 ? btn("Order again","again",1,"cta") : btn(status?"Simulate collection":"Simulate ready","status",status+1,"cta")];
+  }
+  function activity(){
+    const {pass,order,bag}=historyData;
+    return go("‹ Home",0,"chip")+"<h1>My activity</h1>"+
+      (!pass && !order && !bag ? "<p>No activity yet</p>" : "")+
+      (bag?go("Your bag · "+price(totalFor(bag))+"　›",3,"sectionlink"):"")+
+      (order?go("<b>"+brands[order.id]+" · #124</b><span>"+stage[order.status]+"　›</span>",4,"sectionlink"):
+        go("Browse the menu　›",1,"sectionlink"))+
+      (pass?go("<b>DM Parking · <span class=plate>B02</span></b><span>"+(activePass()?"Until "+clock(expiry(pass)):"Expired")+"　›</span>",8,"sectionlink"):
+        go("Park now　›",8,"sectionlink"));
+  }
+  function parking(){
+    const pass=historyData.pass, valid=activePass(), h=s.hours, cost=price(5*h),
+      back=go("‹ Home",0,"chip"),
+      banner='<div class="ticket lot"><div class="row"><b class="parkIcon">P</b><span class="tag">DM PARKING</span></div>'+
+        '<h2>Jamaica, Queens</h2>Sample rate · $5.00 / hr</div>',
+      choose=optionGroup("Duration","hours",[1,2,3,4].map(n=>[n,(pass?"+":"")+n+" hr"])),
+      note="<p>Simulation only. No charge or reserved space.</p>";
+    if(s.parking===2 && (s.extension ? valid : !pass)){
+      const start=s.extension?expiry(pass):Date.now();
+      return [btn("‹ Edit","parking",s.extension?1:0,"chip")+
+        "<h1>"+(s.extension?"Review extension":"Review parking")+"</h1>"+banner+
+        line("Vehicle",plates[s.extension?pass.plate:s.plate])+line("Duration",h+" hr")+
+        (s.extension?line("Current end",clock(start)):"")+
+        line("Ends · ET",clock(start+h*hour))+line(s.extension?"Extension":"Total",cost)+note,
+        btn("Confirm simulation · "+cost,"confirm",1,"cta")];
+    }
+    if(valid && s.parking===1)
+      return [btn("‹ My parking","parking",0,"chip")+"<h1>Extend time</h1>"+
+        line("Vehicle",plates[pass.plate])+line("Current end",clock(expiry(pass)))+
+        choose+line("New end · ET",clock(expiry(pass)+h*hour))+note,
+        btn("Review extension · "+cost,"reviewParking",1,"cta")];
+    if(pass) return [go("‹ My activity",10,"chip")+"<h1>My parking</h1>"+
+      '<div class="ticket lot"><div class="row"><b class="parkIcon">P</b><span class="tag">'+(valid?"SAMPLE PASS":"Expired")+
+      '</span></div><h2><span class=plate>B02</span> · '+plates[pass.plate]+'</h2>'+ (valid?"Until ":"Ended ")+clock(expiry(pass))+" ET</div>"+
+      "<h2>Receipt</h2>"+pass.charges.map((n,i)=>line((i?"Extension":"Parking")+" · "+n+" hr",price(n*5))).join("")+
+      line("Total",price(5*paidHours(pass)))+note+go("Explore the plaza　›",0,"sectionlink"),
+      valid?btn("Extend time","parking",1,"cta"):btn("Park again","newPass",1,"cta")];
+    return [back+"<h1>DM Parking</h1>"+banner+optionGroup("Sample vehicle","plate",plates.map((v,i)=>[i,v]))+
+      choose+line("Ends · ET",clock(Date.now()+h*hour))+note,
+      btn("Review parking · "+cost,"reviewParking",0,"cta")];
+  }
+
   function reset() {
-    s = { page: 0, id: 1, size: 0, sugar: 1, qty: 1, event: 0, guests: 1 };
+    restoreActivity();
+    s = { page: 0, id: 1, size: 0, ...defaultMix, qty: 1, parking:0, hours:2, plate:0, event: 0, guests: 1 };
     render();
   }
   function act(k, v) {
-    if (k == "page" && s.page == 3 && v == 4) s.placed = true;
+    if (flowAction(k,v)){
+      render(["qty","mix"].includes(k));
+      return;
+    }
     if (k == "id") business.selectedIndex = v + 1;
     if (k == "mode") mode = v;
     else if (k == "id") {
@@ -1267,12 +1539,18 @@
         id: v == 3 ? s.id : v,
         qty: 1,
         size: 0,
-        sugar: 1,
+        ...defaultMix,
       });
     } else s[k] = v;
     render(!["mode", "page", "id"].includes(k));
   }
   function render(keep = false) {
+    const focused=document.activeElement, screen=focused.closest(".screen"),
+      panelIndex=[...document.querySelectorAll(".screen")].indexOf(screen),
+      action=focused.getAttribute("onclick"),
+      position=screen ? [...screen.querySelectorAll("button")].indexOf(focused) : -1;
+    watchPass();
+    updateEntry();
     let main = document.querySelector("main"),
       left = main.scrollLeft,
       y = document.querySelector("article")?.scrollTop || 0;
@@ -1303,6 +1581,18 @@
     main.scrollLeft = left;
     decorate();
     let panels = [...document.querySelectorAll("article")];
+    const current=panels[panelIndex]?.closest(".screen");
+    if(current){
+      const buttons=[...current.querySelectorAll("button")];
+      let target=keep && buttons.find(b=>b.getAttribute("onclick")===action);
+      if(keep && !target) target=buttons[position];
+      if(target?.disabled) target=target.parentElement.querySelector("button:enabled");
+      if(!target) target=current.querySelector("h1");
+      if(target?.tagName==="H1") target.tabIndex=-1;
+      target?.focus({preventScroll:true});
+    } else if(focused.closest(".tools,.switch")){
+      document.querySelector(focused.closest(".tools")?".tools .on":".switch .on")?.focus({preventScroll:true});
+    }
     panels.forEach((p) => {
       if (keep) {
         p.style.animation = "none";
@@ -1331,15 +1621,11 @@
       j = s.id,
       w = i == 0,
       d = i == 2,
-      total = (base[j] + s.size) * s.qty,
-      c = [2, 3, 4].includes(a) ? accent[j] : "#755325",
+      total = totalFor(draft()),
+      c = a===8 ? "#143c36" : a===4 ? accent[historyData.order?.id??1] : [2,3].includes(a) ? accent[j] : "#755325",
       body = "",
       foot = "",
       top = row(go(logo(0), 0), go("Jamaica, Queens　⌄", 8), "top"),
-      step = row(
-        btn("−", "qty", Math.max(1, s.qty - 1), "chip"),
-        "<b>" + s.qty + "</b>" + btn("+", "qty", s.qty + 1, "chip"),
-      ),
       hero = (n) =>
         btn(
           pic(n) +
@@ -1371,22 +1657,6 @@
           )
           .join("") +
         "</div>",
-      summary =
-        pic(j) +
-        "<span><b>" +
-        items[j] +
-        "</b><br><small>" +
-        brands[j] +
-        (j == 1
-          ? "<br>" +
-            (s.size ? "Large" : "Regular") +
-            " · " +
-            [25, 50, 100][s.sugar] +
-            "% sugar"
-          : "") +
-        "</small></span><b>$" +
-        total +
-        "</b>",
       brand = (n) =>
         row(tile(n + 1), "<small>" + brands[n] + "</small>", "logoRow"),
       back = go("‹ " + (a == 3 ? "Edit item" : "Home"), a == 3 ? 2 : 0, "chip");
@@ -1395,11 +1665,12 @@
         top +
         "<h1>Explore DM Plaza</h1>" +
         go("<b>✦　340 points</b><span>DM Rewards　›</span>", 5, "points") +
+        '<div class="quick">'+go(historyData.pass?"My parking":"Park now",8,"chip")+
+        (historyData.bag?go("View bag · "+price(totalFor(historyData.bag)),3,"chip"):historyData.order && historyData.order.status<2?go("Pickup #124",4,"chip"):go("My activity",10,"chip"))+"</div>"+
         hero(1) +
         "<h2>At the plaza</h2>" +
         grid +
-        go("Healthcare & urgent care <b>›</b>", 7, "sectionlink") +
-        go("Parking & directions <b>›</b>", 8, "sectionlink");
+        go("Healthcare & urgent care <b>›</b>", 7, "sectionlink");
     if (a == 1)
       body =
         top +
@@ -1421,57 +1692,28 @@
               ),
           )
           .join("");
-    if (a == 2) {
-      body =
-        row(back, tileSmall(j)) +
-        pic(j, "detail") +
-        "<h1>" +
-        items[j] +
-        "</h1><p>" +
-        brands[j] +
-        " · $" +
-        base[j] +
-        "</p>" +
-        (j == 1
-          ? choices("Size", "size", ["Regular", "Large +$1"]) +
-            choices("Sweetness", "sugar", ["25%", "50%", "100%"])
-          : "") +
-        row("<h2>Quantity</h2>", step, "line");
-      foot = go("Add to bag　·　$" + total, 3, "cta");
+    if (a === 2) {
+      body = j===1 ? drinkBuilder() : row(back,tileSmall(j))+pic(j,"detail")+
+        "<h1>"+items[j]+"</h1><p>"+brands[j]+" · $"+base[j]+"</p>"+amountStep("qty",s.qty,1,20,"Quantity");
+      foot = btn((historyData.bag?"Replace bag item":"Add to bag")+" · "+price(total),"add",1,"cta");
     }
-    if (a == 3) {
-      body =
-        back +
-        "<h1>Your bag</h1>" +
-        go(summary, 2, "item") +
-        row("<h2>Quantity</h2>", step, "line") +
-        "<h2>Pickup</h2>" +
-        line(brands[j], "In 12 min") +
-        line("Subtotal", "$" + total) +
-        "<p>Sample subtotal before tax. No payment will be taken.</p>";
-      foot = go(
-        ["Web checkout", "Apple Pay", "Google Pay"][i] + "　·　Preview pickup",
-        4,
-        "cta",
-      );
+    if (a === 3) {
+      const {bag,order}=historyData;
+      if(!bag) body=go("‹ Home",0,"chip")+"<h1>Your bag is empty</h1>"+go("Browse the menu",1,"cta");
+      else {
+        const busy=order && order.status<2;
+        body=back+"<h1>Your bag</h1>"+go(itemSummary(bag),2,"item")+
+          amountStep("qty",bag.qty,1,20,"Quantity")+
+          btn("Remove item","remove",1,"mixlink")+
+          "<h2>"+(bag.id===1?"Pickup window":"Pickup")+"</h2>"+
+          line(brands[bag.id],"In 12 min")+line("Subtotal",price(totalFor(bag)))+
+          "<p>"+(busy?"Collect your current order first.":"Sample subtotal before tax. No payment will be taken.")+"</p>";
+        foot=busy ? go("View current pickup",4,"cta") :
+          btn(["Web checkout","Apple Pay","Google Pay"][i]+" · Preview pickup","checkout",1,"cta");
+      }
     }
-    if (a == 4)
-      body =
-        top +
-        "<h1>Ready in 12 min</h1><p>" +
-        brands[j] +
-        " · Pickup #124</p><div class=card><div class=tag>" +
-        ["WEB ORDER STATUS", "LIVE ACTIVITY PREVIEW", "NOTIFICATION PREVIEW"][
-          i
-        ] +
-        "</div><h2>Preparing your order</h2><div class=track><div></div></div>Received　 →　 Preparing　 →　 Ready</div>" +
-        brand(j) +
-        "<div class=item>" +
-        summary +
-        "</div>" +
-        line("Quantity", s.qty) +
-        "<p>Show #124 at the pickup counter.</p>" +
-        go("Back to home", 0, "cta");
+    if (a === 4) [body,foot]=pickup(i);
+    if (a === 10) body=activity();
     if (a == 5)
       body =
         top +
@@ -1513,20 +1755,14 @@
         tile(5) +
         "<h2>Top Level Urgent Care</h2><p>Urgent care information.</p></div><div class=line>Patient services are separate from shopping and rewards.</div>" +
         go("Back to the plaza", 0, "cta");
-    if (a == 8)
-      body =
-        back +
-        "<h1>DM Parking</h1>" +
-        line("Location", "Jamaica, Queens") +
-        "<p>Live availability and reservations are outside this preview.</p>" +
-        go("Explore the plaza", 0, "cta");
+    if (a === 8) [body,foot]=parking();
     if (a == 9)
       body =
         top +
         "<h1>" +
         profile.value +
         "</h1>" +
-        [5, 4, 6, 7, 8]
+        [10, 5, 4, 6, 7, 8]
           .map((n) => go(labels[n] + " <b>›</b>", n, "sectionlink"))
           .join("");
     return (
@@ -1546,7 +1782,7 @@
       "</div><article>" +
       body +
       "</article>" +
-      (foot ? "<div class=foot>" + foot + "</div>" : "") +
+      (foot ? '<div class=foot aria-live="polite">' + foot + "</div>" : "") +
       "<nav>" +
       names
         .map((n, k) =>
@@ -1571,6 +1807,23 @@
     serial = 0;
   $("revision").textContent = "DM Plaza / " + build.slice(0, 8);
   const bn = {
+    "Skip the ordering line. Show #124 at the Pearl & Leaf pickup window when ready.":"অর্ডারের লাইনে দাঁড়াতে হবে না। প্রস্তুত হলে Pearl & Leaf-এর পিকআপ কাউন্টারে #১২৪ দেখান।",
+    "Simulation only. No charge or reserved space.":"শুধু অনুশীলন। টাকা কাটবে না, জায়গাও বুক হবে না।",
+    "Use saved mix":"সংরক্ষিত মিশ্রণ নিন", "Saved mix applied":"সংরক্ষিত মিশ্রণ নেওয়া হয়েছে",
+    "Explore the 3D cup":"কাপটি থ্রিডিতে দেখুন", "Tea base":"চায়ের ধরন", "Black tea":"কালো চা",
+    "Matcha milk tea":"মাচা দুধ চা","Taro milk tea":"তারো দুধ চা","Matcha":"মাচা","Taro":"তারো",
+    "Ice":"বরফ","ice":"বরফ","Increase":"বাড়ান","Decrease":"কমান","My activity":"আমার কার্যক্রম","Activity":"কার্যক্রম",
+    "Park now":"পার্কিং করুন","Sample rate":"নমুনা দর","Sample vehicle":"নমুনা গাড়ি","Duration":"সময়কাল",
+    "Ends · ET":"শেষ · ইটি","New end · ET":"নতুন শেষ সময় · ইটি","Current end":"বর্তমান শেষ সময়",
+    "Review parking":"পার্কিং যাচাই করুন","Review extension":"বাড়তি সময় যাচাই করুন",
+    "Confirm simulation":"নমুনা নিশ্চিত করুন","Vehicle":"গাড়ি","Total":"মোট","My parking":"আমার পার্কিং",
+    "SAMPLE PASS":"নমুনা পাস","Until":"শেষ হবে","Receipt":"রসিদ","Extension":"বাড়তি সময়",
+    "Extend time":"সময় বাড়ান","Expired":"মেয়াদ শেষ","Ended":"শেষ হয়েছে","Park again":"আবার পার্কিং করুন",
+    "Ready for pickup":"পিকআপের জন্য প্রস্তুত","Pickup window":"পিকআপ কাউন্টার","Collected":"নেওয়া হয়েছে",
+    "Simulate collection":"নেওয়া হয়েছে দেখান","Simulate ready":"প্রস্তুত দেখান","Order again":"আবার অর্ডার করুন",
+    "View bag":"ব্যাগ দেখুন","Your bag is empty":"ব্যাগ খালি","Remove item":"পণ্য বাদ দিন","Replace bag item":"ব্যাগের পণ্য বদলান",
+    "View current pickup":"চলতি পিকআপ দেখুন","Collect your current order first.":"আগের অর্ডারটি আগে নিন।",
+    "Edit":"সম্পাদনা","hr":"ঘণ্টা","Jan":"জানু","Feb":"ফেব্রু","Mar":"মার্চ","Apr":"এপ্রিল","May":"মে","Jun":"জুন","Jul":"জুলাই","Aug":"আগস্ট","Sep":"সেপ্টে","Oct":"অক্টো","Nov":"নভে","Dec":"ডিসে",
     Home: "হোম",
     Shop: "কেনাকাটা",
     Orders: "অর্ডার",
@@ -1671,6 +1924,7 @@
     while (walk.nextNode()) {
       let node = walk.currentNode,
         v = node.data;
+      if(node.parentElement.closest(".plate")) continue;
       for (let k of keys) v = v.replaceAll(k, bn[k]);
       node.data = v.replace(/[0-9]/g, (n) => "০১২৩৪৫৬৭৮৯"[+n]);
     }
@@ -1689,6 +1943,10 @@
   }
   function decorate() {
     size();
+    $("toggleLang").textContent=lang.value==="bn"?"English":"বাংলা";
+    document.querySelector("#demoBar span").textContent=volatile ?
+      (lang.value==="bn"?"সংরক্ষণ করা যায়নি":"Storage unavailable") :
+      (lang.value==="bn"?"শুধু প্রিভিউ":"Preview only");
     serial++;
     let site = source.selectedIndex == 1 || source.selectedIndex == 2;
     for (let el of [scenario, profile]) el.disabled = site;
@@ -1709,7 +1967,7 @@
     }
     $("note").textContent =
       "Linked prototype · iOS and Android simulated · Sample data" +
-      (innerWidth < 1050 ? " · Swipe to compare" : "");
+      (innerWidth < 1050 ? " · Swipe to compare" : "")+(volatile?" · Storage unavailable":"");
     document.querySelectorAll("section").forEach((p, i) => {
       const ar = p.querySelector("article"),
         foot = p.querySelector(".foot"),
@@ -1732,9 +1990,6 @@
             .innerHTML.replace("340 points", "0 points")
             .replace("160 points", "500 points");
         }
-        if (s.page == 4 && !s.placed)
-          ar.innerHTML =
-            "<h1>No orders yet</h1>" + go("Browse the menu", 1, "cta");
       }
       if (scenario.selectedIndex) {
         if (foot) foot.remove();
@@ -1756,6 +2011,11 @@
       }
       if (source.selectedIndex == 3 ? i : lang.value == "bn")
         translate(p.querySelector(".screen"));
+      const screen=p.querySelector(".screen");
+      if(screen.lang==="bn") screen.querySelectorAll("[aria-label]").forEach(el=>{
+        const label=el.getAttribute("aria-label");
+        el.setAttribute("aria-label",bn[label] || label.split(" ").map(w=>bn[w]||w).join(" "));
+      });
     });
   }
   function recover() {
@@ -1764,6 +2024,7 @@
   }
   function member() {
     profile.selectedIndex = 2;
+    restoreActivity();
     render();
   }
   function configure() {
@@ -1777,11 +2038,13 @@
   selects.forEach(
     (el) =>
       (el.onchange = () => {
-        if (el == business || el == source) configure();
+        if (el===profile) {business.selectedIndex=0;reset();}
+        else if (el == business || el == source) configure();
         else render();
       }),
   );
   $("restart").onclick = () => {
+    try { for(let i=0;i<profile.length;i++) sessionStorage.removeItem("dm:rehearsal:2:"+i); } catch {}
     selects.forEach((x) => (x.selectedIndex = 0));
     mode = 0;
     reset();
@@ -2023,7 +2286,7 @@
   function key() {
     return JSON.stringify([
       mode,
-      source.selectedIndex == 1 ? section : s,
+      source.selectedIndex == 1 ? section : [s,historyData],
       selects.map((x) => x.value),
       getComputedStyle(document.body).getPropertyValue("--width"),
       getComputedStyle(document.body).getPropertyValue("--height"),
@@ -2268,7 +2531,42 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
+  const paramsApp=new URLSearchParams(location.search);
+  const demo=paramsApp.get("app");
+  const entry=demo || paramsApp.get("flow");
+  if(paramsApp.get("lang")==="bn") lang.value="bn";
+  if(demo){
+    const preset=Number(paramsApp.get("profile"));
+    if(inRange(preset,2))profile.selectedIndex=preset;
+    document.body.classList.add("demo");
+    mode=1;
+  }
+  $("appMode").onclick=()=>{
+    source.selectedIndex=0;
+    document.body.classList.add("demo");
+    mode=1;
+    scenario.selectedIndex=0;
+    render();
+  };
+  $("toggleLang").onclick=()=>{lang.value=lang.value==="en"?"bn":"en";render(true)};
+  $("exitDemo").onclick=()=>{
+    document.body.classList.remove("demo");
+    history.replaceState(null,"",location.pathname);
+    mode=0;
+    render();
+  };
   reset();
+  if(entry==="item" && inRange(Number(paramsApp.get("item")),2)) act("id",Number(paramsApp.get("item")));
+  else if(destinations.includes(entry)) act("page",destinations.indexOf(entry));
+  if(entry==="pearl"){
+    act("id",1);
+    if(paramsApp.has("mix")){
+      const qty=Number(paramsApp.get("qty")), size=Number(paramsApp.get("size"));
+      if(inRange(qty,20,1)) s.qty=qty;
+      if(inRange(size,1)) s.size=size;
+      act("mix",1);
+    }
+  }
   showReview();
   setInterval(async () => {
     try {
@@ -2301,6 +2599,7 @@
       selects.forEach((x, i) => (x.selectedIndex = cached.options[i]));
       mode = cached.mode;
       section = cached.section;
+      restoreActivity();
       Object.assign(s, cached.state);
       render();
       const savedKey = key();

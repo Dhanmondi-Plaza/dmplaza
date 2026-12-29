@@ -12,3 +12,13 @@ Regression check at 320, 390 and 1440 pixels in English and Bangla. Check all sc
 Open DesignOS to capture the current preview or import designos.json together with all PNGs from an extracted visual-review artifact. Review each pair at actual scale, request changes, or record a specific candidate preference. Export and merge review entries by token into .github/design-reviews.json for that repository. Keep reasons free of personal data. Visual diff approval and GitHub review remain separate. Scores are model similarities for inspection only.
 
 Open /preview-studio?review=pearl to compare the original and candidate from Pearl & Leaf PR 8. These are captured images. The English decision view uses the associated CI report. Other languages have layout tests only.
+
+## Customer rehearsal
+
+Open /preview-studio?app=home for the phone layout. Use ?app=parking, ?app=pearl or ?app=activity for direct entry and append &lang=bn for Bangla. Studio returns to the comparison view. The flow parameter in place of app opens the comparison directly. Web, iOS and Android panels share one synthetic session. Each profile has separate tab storage for the latest pickup, single-item bag and parking pass. Reset clears these across profiles. The 3D cup saves its own device preference when explicitly requested.
+
+Use the Dec 21 parking QA reference. Review NY · QA1221 for two hours at $10, confirm B02, reload, extend by one hour for $5 and check the $15 receipt. Expiry uses New York time. Sample plates are fixed to keep personal data out of captures. Prices, time estimates, vehicle assignments and product variants are examples. This page cannot book, charge, issue a real pass or send an order to Toast.
+
+Use the existing drink stepper and linked screen pattern. The drink builder passes its current base, sweetness and ice to the 3D cup. Saving there exposes a return link with the selected size and quantity. Change the next bag after checkout and verify the pickup stays unchanged. My activity links both services. The rehearsal allows one uncollected pickup at a time.
+
+Run `python tests/customer-preview.py` from the repository root with Python Playwright and its Chromium installed. Optional environment variables CHROMIUM and EVIDENCE specify a browser executable and screenshot directory. The test intercepts requests locally and exercises English and Bangla at 320, 390 and 1440 CSS pixels, including overnight expiry, profile separation, recovery and the round trip through the cup.
