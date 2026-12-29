@@ -1146,7 +1146,7 @@
       maxlength="600"
     /><button id="changes">Request changes</button
     ><button id="approve">Approve preview</button
-    ><button id="prLaunch">Pearl &amp; Leaf comparison</button><button id="dosOpen">DesignOS</button><button id="exportReview">Export review</button>
+    ><button onclick="location.href='/preview-studio?explore=pearl'">Explore five concepts</button><button id="prLaunch">Pearl &amp; Leaf comparison</button><button id="dosOpen">DesignOS</button><button id="exportReview">Export review</button>
   </div>
   <small id="decision"></small>
 </div>
@@ -2355,7 +2355,7 @@
 <details id="dosMajor"><summary>Redesign evidence</summary>
 <label>Reference inspected<input type="url" id="dosURL" placeholder="https://"></label>
 <label>What to borrow and what to avoid<textarea id="dosLesson"></textarea></label>
-<label>Evolution<input id="dosA"></label><label>Established pattern<input id="dosB"></label><label>Original approach<input id="dosC"></label></details>
+<a href="?explore=pearl">View Pearl &amp; Leaf exploration</a><button id="dosImport" type="button">Import saved Pearl &amp; Leaf concepts</button><label>A · Direction<input id="dosA"></label><label>A · Prototype URL<input type=url id="dosLinkA"></label><label>B · Direction<input id="dosB"></label><label>B · Prototype URL<input type=url id="dosLinkB"></label><label>C · Direction<input id="dosC"></label><label>C · Prototype URL<input type=url id="dosLinkC"></label><label>D · Direction<input id="dosD"></label><label>D · Prototype URL<input type=url id="dosLinkD"></label><label>E · Direction<input id="dosE"></label><label>E · Prototype URL<input type=url id="dosLinkE"></label><label>Preferred direction<select id="dosSelected"><option value="">Choose</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label><label>Reduced motion verification<textarea id="dosMotion"></textarea></label><label>Measured mobile performance<textarea id="dosPerformance"></textarea></label></details>
 <button class="primary" id="dosSave">Save preference</button><button id="dosNext">Next unreviewed</button><button id="dosExport">Export reviews</button>
 <details><summary>Preference history</summary><div id="dosHistory"></div></details>
 </div></div></dialog>
@@ -2363,7 +2363,14 @@
 (()=>{
 const el=id=>document.getElementById("dos"+id), status=t=>el("Status").textContent=t
 let data, files=new Map(),urls=[], screen, history=[],live=[], repo="studio"
-const fields=["Why","Fix","Check","URL","Lesson","A","B","C"]
+el("Import").onclick=()=>{
+ const item=JSON.parse(localStorage.getItem("pearl-lab-v1")||"null")
+ if(!item||data?.product?.repo!==pearlEvidence.product.repo)return status("Save a preference in the gallery and open a Pearl & Leaf review first.")
+ Array.from("ABCDE").forEach((k,i)=>{el(k).value=item.directions[i];el("Link"+k).value=item.prototypes[i]})
+ el("Selected").value=item.selected;el("Why").value=item.reason
+ status("Concepts loaded. Verify the candidate matches your selection before approving.")
+}
+const fields=["Why","Fix","Check","URL","Lesson","A","B","C","D","E","LinkA","LinkB","LinkC","LinkD","LinkE","Selected","Motion","Performance"]
 try{history=JSON.parse(localStorage.getItem("designos:v1")||"[]")}catch{}
 function list(){
  const host=el("History");host.replaceChildren()
@@ -2422,7 +2429,7 @@ function render(){
  el("Advice").textContent+="\n\n"+[metric("words","Main copy words"),metric("caveats","Matched uncertainty phrases"),metric("actionY","Task control Y"),metric("photoY","Photo Y"),metric("formY","Email field Y"),metric("imagePositionMargin","Positioning margin"),metric("messageFit","Copy and goal similarity"),metric("imageCopyFit","Image and copy similarity")].join("\n")
  }
  const prev=history.find(h=>h.token===r.token&&h.repo===repo)
- if(prev){el("Choice").value=prev.decision;[prev.reason,prev.refinement,prev.verification,prev.references[0]?.url,prev.references[0]?.lesson,...prev.directions].forEach((v,i)=>el(fields[i]).value=v||"")}
+ if(prev){el("Choice").value=prev.decision;[prev.reason,prev.refinement,prev.verification,prev.references[0]?.url,prev.references[0]?.lesson,...Array.from({length:5},(_,i)=>prev.directions?.[i]),...(prev.prototypes||Array(5).fill("")),prev.selected,prev.motion,prev.performance].forEach((v,i)=>el(fields[i]).value=v||"")}
 }
 window.addEventListener("pearlreview",ev=>{
  data=pearlEvidence;repo=data.product.repo;live=[];files=new Map()
@@ -2455,17 +2462,19 @@ el("Live").onclick=async()=>{
  el("Advice").textContent="Compare first action, density, label wrapping, platform conventions and motion. Repeat in English and Bangla. A live preference cannot clear CI."
  }catch{status("Wait for the preview to finish loading and retry.")}}
 el("Save").onclick=()=>{
- let [reason,refinement,verification,url,lesson,...directions]=fields.map(k=>el(k).value.trim())
+ let [reason,refinement,verification,url,lesson,...rest]=fields.map(k=>el(k).value.trim())
  let decision=el("Choice").value
  if(!screen&&!live.length)return status("Load a report or capture the view first.")
  if(!reason)return status("Record a specific reason.")
  let valid=s=>s.length>=18&&new Set(s.toLowerCase()).size>=7&&!/\b(todo|pending|placeholder|tbd)\b/i.test(s)
  if(screen&&decision==="candidate"){
  if(![reason,refinement,verification].every(valid))return status("Describe the choice, refinement and verification in at least 18 characters each.")
- if(screen.major&&(!/^https:\/\/.+/.test(url)||!valid(lesson)||!directions.every(valid)||new Set(directions).size<3))return status("Include an inspected reference, lesson and three distinct approaches.")
+ let directions=rest.slice(0,5),prototypes=rest.slice(5,10),[selected,motion,performance]=rest.slice(10)
+ const https=u=>{try{return new URL(u).protocol==="https:"&&!/\s/.test(u)}catch{return false}}
+ if(screen.major&&(!https(url)||!valid(lesson)||!directions.every(valid)||new Set(directions.map(s=>s.toLowerCase())).size<5||!prototypes.every(https)||new Set(prototypes).size!==5||!selected||!valid(motion)||!valid(performance)))return status("Include an inspected reference, lesson, five distinct approaches and prototype URLs, preference, motion and performance evidence.")
  if(screen.coverageGap)return status("Capture the affected state first.")
  }
- let row={samples:samples(),repo,screen:el("Key").value,token:screen?.token||null,visual:screen?.review||null,decision,reason,refinement,verification,references:url?[{url,lesson}]:[],directions,date:new Date().toISOString(),commit:data?.commit||build}
+ let row={samples:samples(),repo,screen:el("Key").value,token:screen?.token||null,visual:screen?.review||null,decision,reason,refinement,verification,references:url?[{url,lesson}]:[],directions,prototypes,selected,motion,performance,date:new Date().toISOString(),commit:data?.commit||build}
  history=[row,...history.filter(h=>!row.token||h.token!==row.token)].slice(0,600).map((h,i)=>i<60?h:{...h,samples:[]})
  try{localStorage.setItem("designos:v1",JSON.stringify(history));status(decision==="candidate"?"Saved locally. Export and submit for review.":"Saved. Refine the source, rerun and compare again.")}catch{status("Browser storage unavailable. Export before closing.")}
  list()

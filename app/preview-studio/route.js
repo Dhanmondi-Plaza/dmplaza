@@ -41,6 +41,8 @@ export async function GET(req) {
       );
     }
   }
+  if (new URL(req.url).searchParams.get("explore") === "pearl")
+    return new Response(await readFile(process.cwd() + "/app/preview-studio/explore.html", "utf8"), { headers });
   const template = await readFile(
     process.cwd() + "/app/preview-studio/studio.html",
     "utf8",

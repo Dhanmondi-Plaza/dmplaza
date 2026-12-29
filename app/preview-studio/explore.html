@@ -1,0 +1,125 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pearl & Leaf · DesignOS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17191a;color:#f5f4ee;font:14px system-ui}main{max-width:1900px;margin:auto;padding:2vw}nav,header,footer,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav,header,.bar{justify-content:space-between}a{color:inherit}nav{color:#c5c6be;letter-spacing:1px;font-size:12px}h1{font:normal clamp(32px,4vw,64px) Georgia;margin:20px 0}button,select{cursor:pointer;background:#303335;color:inherit;border:1px solid #505355;border-radius:99px;padding:10px 14px;font:inherit}button:hover,button[aria-pressed=true]{background:#e0f598;color:#132119}#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}article{min-width:0;container-type:inline-size}.bar{margin:10px 0;font-size:13px}.bar button{padding:7px 10px}section{position:relative;overflow:hidden;isolation:isolate;border-radius:14px;aspect-ratio:9/18;background:#faf6e9;color:#213822;text-align:center;font:5cqw Georgia}section>*{position:absolute;left:0;width:100%;margin:0}h2{font-weight:400;font-size:14cqw;letter-spacing:-.055em;line-height:.94;top:15%}small{top:6%;font:600 3.4cqw system-ui;letter-spacing:.16em;text-transform:uppercase}section button{bottom:5%;left:8%;width:84%;font:600 4.5cqw system-ui;padding:4cqw;background:#203b2b;color:white;border:0}section button:hover{background:#c44921;color:white}section img,video,canvas{inset:0;height:100%;object-fit:cover;object-position:66%;z-index:-2}.A img{top:35%;height:65%;mask-image:linear-gradient(transparent,#000 18%)}.A small{top:32%}.A h2{top:16%;font-size:12cqw}.A .logo{height:13%;top:2%;object-fit:contain;object-position:center;mask-image:none;mix-blend-mode:multiply}.B{background:#d6c6df;color:#381b21;text-align:left}.B small,.B h2,.B p{left:6%}.B h2{font-size:17cqw;top:10%}.B img{height:43%;top:29%;width:88%;left:6%;object-position:75%}.B p{top:74%;width:88%;line-height:1.15;font-size:5.6cqw}.B button{background:#381b21}.C{background:#10291e;color:white}.C:before{content:'';position:absolute;inset:0;background:linear-gradient(#0006,transparent 30%,transparent 50%,#000b);z-index:-1}.C h2{top:auto;bottom:18%;font-style:italic}.C button{background:white;color:#123529}.D{background:radial-gradient(ellipse at 50% 58%,#ffddb3,#ffa45b);color:#4b2310}.D h2{font:900 12cqw/.9 system-ui;top:10%;letter-spacing:-.08em}.D canvas,.E canvas{touch-action:none;cursor:grab;z-index:0}.D p,.E p{bottom:16%;font:600 4cqw system-ui;pointer-events:none}.E{background:#e0ef83;color:#312642}.E h2{font:bold italic 21cqw/.79 Georgia;top:25%;transform:rotate(-10deg)}.E button{background:#322347}footer{margin:22px 0;color:#c9c9c9}dialog{max-width:min(90vw,440px);border:0;border-radius:18px;color:#183425;background:#faf6e9;padding:32px}dialog::backdrop{background:#0009}dialog button{color:white}#grid.focus{grid-template-columns:min(100%,380px);justify-content:center}article>p{color:#b7bab9;font-size:13px} @media(max-width:1050px){#grid{grid-template-columns:repeat(5,260px);overflow:auto;scroll-snap-type:x proximity}article{scroll-snap-align:start}main{padding:15px}}@media(max-width:600px){#grid{grid-template-columns:repeat(5,calc(50% - 6px))}.bar{font-size:11px;gap:3px}.bar button{padding:6px}header{margin-bottom:12px}section{border-radius:9px}article>p{font-size:12px}}
+</style><main><nav><a href="/preview-studio">← Preview Studio</a> DESIGNOS　 /　 CREATIVE EXPLORATION</nav>
+<header><h1>Pearl &amp; Leaf</h1><div><button id=all>All five</button> <button id=play>Pause motion</button> <button id=pick>Save preference</button></div></header>
+<div id=grid></div><footer>Concepts only · Swipe to compare on mobile · Expand for full interaction · No signups collected</footer>
+<dialog><h3>Pearl &amp; Leaf</h3><p>Coming to DM Plaza in Jamaica, Queens. Opening details will appear here.</p><form method=dialog><button>Back to the preview</button></form></dialog></main>
+<script src="/studio/lab/three.js"></script><script>
+const $=s=>document.querySelector(s),keys='ABCDE',names=['Premium','Editorial','Cinematic','3D orbit','Playground'],notes=['A quiet storefront with a single product photograph.','A seasonal journal with a story about the drink.','A three-shot, six-second CGI film.','Drag to rotate the cup. Tap to separate the layers.','Tap or drag to scatter bouncing tapioca pearls.'],base='/studio/lab/',photo='<img alt="Iced milk tea" src="'+base+'tea.webp">',content=[
+photo+'<img class=logo alt="Pearl & Leaf" src="'+base+'logo.webp"><h2>Tea worth<br>slowing for.</h2><small>Jamaica · Queens</small>',
+'<small>Pearl & Leaf　/　01</small><h2>Milk tea<br><i>diaries.</i></h2>'+photo+'<p>Cold ice. Warm caramel tones. A little chew in every sip.</p>',
+'<video muted loop playsinline preload=metadata poster="'+base+'poster.jpg" src="'+base+'film.mp4"></video><small>Pearl & Leaf</small><h2>After<br>the pour.</h2>',
+'<small>Pearl & Leaf</small><h2>Inside<br>the cup.</h2><canvas aria-label="Rotating milk tea"></canvas><p>Drag to turn</p>',
+'<small>Pearl & Leaf</small><h2>Pop!<br>Pop!<br>Pop!</h2><canvas aria-label="Pearl playground"></canvas><p>Tap to toss the pearls</p>']
+const grid=$('#grid'),query=new URLSearchParams(location.search)
+grid.innerHTML=names.map((name,i)=>'<article><div class=bar><b>'+keys[i]+' · '+name+'</b><button>Expand</button></div><section class='+keys[i]+'>'+content[i]+'<button>'+(['Opening details','Read the story','Opening details','Unpack the cup','Shake it up'][i])+'</button></section><p>'+notes[i]+'</p></article>').join('')
+let reduced=matchMedia('(prefers-reduced-motion: reduce)'),moving=!reduced.matches,video=$('video'),active='',split=false
+video.muted=true
+function playback(){
+ $('#play').textContent=moving?'Pause motion':'Play motion'
+ if(moving&&(!active||active==='C'))video.play().catch(()=>{if(!video.paused)return;$('#play').textContent='Play motion';moving=false})
+ else video.pause()
+}
+$('#play').onclick=()=>{moving=!moving;playback()}
+reduced.onchange=()=>{moving=!reduced.matches;playback()}
+function show(k){
+ active=k;grid.classList.toggle('focus',!!k)
+ document.querySelectorAll('article').forEach((a,i)=>{a.hidden=!!k&&keys[i]!==k;a.querySelector('button').textContent=k?'Compare':'Expand'})
+ grid.scrollLeft=0;playback()
+}
+document.querySelectorAll('.bar button').forEach((b,i)=>b.onclick=()=>show(active?'':keys[i]))
+$('#all').onclick=()=>show('')
+const form=document.createElement('dialog')
+document.body.append(form)
+form.innerHTML='<form><h3>Creative shortlist</h3><select aria-label="Choice">'+names.map((n,i)=>'<option value="'+keys[i]+'">'+keys[i]+' · '+n+'</option>').join('')+'</select><p><textarea rows=5 required minlength=8 placeholder="What should we keep?" aria-label="Reason"></textarea></p><button>Save locally</button> <button type=button>Cancel</button></form>'
+const pref=form.querySelector('select'),reason=form.querySelector('textarea')
+$('#pick').onclick=()=>{let s=JSON.parse(localStorage.getItem('pearl-lab-v1')||'{}');pref.value=active||s.selected||'A';reason.value=s.reason||'';form.showModal()}
+form.querySelector('[type=button]').onclick=()=>form.close()
+form.onsubmit=e=>{e.preventDefault();localStorage.setItem('pearl-lab-v1',JSON.stringify({selected:pref.value,reason:reason.value,directions:notes,prototypes:Array.from(keys,k=>location.origin+'/preview-studio?explore=pearl&direction='+k)}));$('#pick').textContent='Saved · '+pref.value;form.close()}
+for(let k of 'ABC')$('.'+k+' button').onclick=()=>{$('dialog p').textContent=k==='B'?'The first sip is cool and silky. Then the straw finds a pearl. That change in texture is why we keep coming back to milk tea.':'Coming to DM Plaza in Jamaica, Queens. Opening details will appear here.';$('dialog').showModal()}
+show(Array.from(keys).find(k=>k===query.get('direction'))||'')
+
+let drawCup=()=>{}
+try{
+const T=THREE,c=$('.D canvas'),r=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true}),scene=new T.Scene(),cam=new T.PerspectiveCamera(33,.5,.1,50)
+r.setSize(540,1080,false);cam.position.set(0,2.8,12);cam.lookAt(0,.2,0)
+let cup=new T.Group(),top=new T.Group(),bottom=new T.Group()
+scene.add(cup,new T.HemisphereLight(0xfff7ec,0xb76a48,2));cup.add(top,bottom)
+for(let [x,y,z,w] of [[4,6,5,3],[-4,2,-3,4]]){
+ let l=new T.DirectionalLight(0xfff4e1,w);l.position.set(x,y,z);scene.add(l)
+}
+function mesh(g,color,x,y,z,parent=cup,opts={}){
+ const m=new T.Mesh(g,new T.MeshPhysicalMaterial({color,roughness:.26,clearcoat:.45,...opts}))
+ m.position.set(x,y,z);parent.add(m);return m
+}
+const cyl=(a,b,h)=>new T.CylinderGeometry(a,b,h,64)
+let tea=mesh(cyl(.98,.84,1.97),0xe6a362,0,.04,0)
+mesh(cyl(.98,.97,.12),0xffebc2,0,1.08,0)
+mesh(cyl(1.04,.81,2.84),0xfff9ea,0,-.24,0,cup,{transparent:true,opacity:.15,depthWrite:false})
+for(let [y,x] of [[1.19,1.04],[-1.65,.81]])mesh(new T.TorusGeometry(x,.035,10,64),0xffedcb,0,y,0).rotation.x=Math.PI/2
+let sphere=new T.SphereGeometry(.135,18,12)
+for(let i=0;i<54;i++){
+ let a=i*2.4,rad=i%3===0?.42:.674
+ mesh(sphere,0x34130f,rad*Math.sin(a),-1.51+.237*Math.floor(i/18),rad*Math.cos(a),bottom,{roughness:.12})
+}
+for(let i=0;i<8;i++){
+ let a=i*Math.PI/4
+ mesh(new T.BoxGeometry(.36,.34,.35),0xfff6dc,.69*Math.cos(a),1.19,.69*Math.sin(a),top,{transparent:true,opacity:.7}).rotation.set(.3,a,.18)
+}
+mesh(cyl(.104,.104,1.38),0x15382f,.26,1.72,0,top).rotation.z=-.25
+let label=document.createElement('canvas');label.width=label.height=512
+let ctx=label.getContext('2d')
+ctx.fillStyle='#fff3d4';ctx.beginPath();ctx.arc(256,256,250,0,7);ctx.fill();ctx.textAlign='center';ctx.fillStyle='#204531';ctx.font='bold 92px Georgia'
+;['Pearl','&','Leaf'].forEach((s,i)=>ctx.fillText(s,256,180+i*104))
+let map=new T.CanvasTexture(label);map.colorSpace=T.SRGBColorSpace
+mesh(new T.CylinderGeometry(.97,.89,1.19,48,1,true,-.67,1.34),0xffffff,0,.04,0,cup,{map,transparent:true,alphaTest:.5})
+let last=null,q=0
+c.onpointerdown=e=>{last=e.clientX;c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(last!==null){cup.rotation.y+=(e.clientX-last)*.025;last=e.clientX}}
+c.onlostpointercapture=()=>last=null
+$('.D button').onclick=e=>{split=!split;e.target.textContent=split?'Put it together':'Unpack the cup'}
+drawCup=dt=>{
+ if(moving&&last===null)cup.rotation.y+=dt*.59
+ q=moving?q+((split?1:0)-q)*Math.min(1,dt*6):Number(split)
+ top.position.y=q*.59;bottom.position.y=-q*.7;cup.scale.setScalar(.91-.15*q);cup.position.y=-.28
+ r.render(scene,cam)
+}
+}catch(err){$('.D p').textContent='Enable WebGL to rotate';$('.D button').hidden=true;$('.D canvas').outerHTML=photo;console.error(err)}
+const e=$('.E canvas'),g=e.getContext('2d')
+e.width=480;e.height=960
+const balls=Array.from({length:25},(_,i)=>({x:52+i%5*93+16*Math.sin(i*15),y:88+Math.floor(i/5)*170+45*Math.cos(i*7),r:20+13*Math.sin(i)**2,vx:120*Math.cos(i),vy:170*Math.sin(i*3)}))
+function toss(x,y){for(let b of balls){let a=Math.atan2(b.y-y,b.x-x);b.vx=420*Math.cos(a);b.vy=450*Math.sin(a)-400;if(!moving){b.x=Math.max(b.r,Math.min(480-b.r,b.x+b.vx*.15));b.y=Math.max(b.r,Math.min(960-b.r,b.y+b.vy*.15))}}}
+e.onpointerdown=p=>toss(p.offsetX*480/e.clientWidth,p.offsetY*960/e.clientHeight)
+e.onpointermove=p=>{if(p.buttons)e.onpointerdown(p)}
+$('.E button').onclick=()=>toss(240,940)
+function animate(dt){
+ g.clearRect(0,0,480,960)
+ for(let [i,b] of balls.entries()){
+ if(dt){
+ b.vy+=dt*550;b.x+=b.vx*dt;b.y+=b.vy*dt
+ for(let a of balls.slice(0,i)){
+ let x=b.x-a.x,y=b.y-a.y,d=Math.hypot(x,y)||1,h=(a.r+b.r-d)/2
+ if(h>0){x/=d;y/=d;let v=Math.min(0,(b.vx-a.vx)*x+(b.vy-a.vy)*y)*.9
+ b.x+=x*h;b.y+=y*h;a.x-=x*h;a.y-=y*h;b.vx-=v*x;b.vy-=v*y;a.vx+=v*x;a.vy+=v*y}
+ }
+ if(b.y>960-b.r){b.y=960-b.r;b.vy=-Math.max(460+90*Math.sin(i),Math.abs(b.vy)*.88)}
+ if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)}
+ if(b.x<b.r||b.x>480-b.r){b.x=Math.min(480-b.r,Math.max(b.r,b.x));b.vx*=-1}
+ }
+ let {x,y,r}=b,f=g.createRadialGradient(x-r*.4,y-r*.5,1,x,y,r)
+ f.addColorStop(0,'#fff6dc');f.addColorStop(.21,i%4?'#855461':'#ff9760');f.addColorStop(1,i%4?'#190e20':'#b53212')
+ g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()
+ }
+}
+let then=-100,dirty=true
+window.addEventListener('resize',()=>dirty=true);document.addEventListener('click',()=>dirty=true);document.addEventListener('pointermove',p=>{if(p.buttons)dirty=true})
+function loop(now){
+ requestAnimationFrame(loop)
+ if(now-then<32||(!moving&&!dirty))return
+ let dt=Math.min(.04,(now-then)/1000);then=now;dirty=false
+ if(!active||active==='D')drawCup(dt)
+ if(!active||active==='E')animate(moving?dt:0)
+}
+requestAnimationFrame(loop)
+</script></html>
