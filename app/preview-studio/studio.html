@@ -2336,7 +2336,7 @@
 <div class="split"><div>
 <button id="dosLive">Capture current view</button><button id="dosFiles">Open CI report and images</button>
 <input id="dosPick" type="file" multiple accept=".json,.png" style="display:none">
-<label>Screen and viewport<select id="dosKey"><option>Choose a report</option></select></label>
+<label>Screen and viewport<select id="dosKey" aria-label="Screen and viewport"><option>Choose a report</option></select></label>
 <output id="dosContext"></output><div class="pairs" id="dosImages"></div>
 <details><summary>Difference mask</summary><div id="dosMask"></div></details>
 <details><summary>Reference library</summary>
@@ -2356,8 +2356,8 @@
 <label>Reference inspected<input type="url" id="dosURL" placeholder="https://"></label>
 <label>What to borrow and what to avoid<textarea id="dosLesson"></textarea></label>
 <label>Evolution<input id="dosA"></label><label>Established pattern<input id="dosB"></label><label>Original approach<input id="dosC"></label></details>
-<button class="primary" id="dosSave">Save preference</button><button id="dosExport">Export reviews</button>
-<details><summary>Preference history</summary><output id="dosHistory"></output></details>
+<button class="primary" id="dosSave">Save preference</button><button id="dosNext">Next unreviewed</button><button id="dosExport">Export reviews</button>
+<details><summary>Preference history</summary><div id="dosHistory"></div></details>
 </div></div></dialog>
 <script>
 (()=>{
@@ -2365,7 +2365,31 @@ const el=id=>document.getElementById("dos"+id), status=t=>el("Status").textConte
 let data, files=new Map(),urls=[], screen, history=[],live=[], repo="studio"
 const fields=["Why","Fix","Check","URL","Lesson","A","B","C"]
 try{history=JSON.parse(localStorage.getItem("designos:v1")||"[]")}catch{}
-function list(){el("History").textContent=history.filter(x=>x.repo===repo).slice(0,30).map(x=>x.date.slice(0,10)+" · "+x.screen+" · "+x.decision+"\n"+x.reason).join("\n\n")||"No decisions for this project yet."}
+function list(){
+ const host=el("History");host.replaceChildren()
+ for(let h of history.filter(x=>x.repo===repo).slice(0,30)){
+ let details=document.createElement("details"),title=document.createElement("summary")
+ title.textContent=h.date.slice(0,10)+" · "+h.screen.slice(0,40)+" · "+h.decision
+ details.append(title);let p=document.createElement("p");p.textContent=h.reason;details.append(p)
+ let strip=document.createElement("div");strip.style.display="flex";strip.style.gap="4px"
+ for(let src of h.samples||[]){let img=new Image();img.src=src;img.alt="Local review thumbnail";img.style.width="30%";strip.append(img)}
+ details.append(strip);host.append(details)
+ }
+ if(!host.childElementCount)host.textContent="No decisions for this project yet."
+}
+function samples(){
+ return Array.from(el("Images").querySelectorAll("img")).filter(i=>i.naturalWidth).map(i=>{
+ const c=document.createElement("canvas");c.width=120;c.height=Math.min(240,Math.ceil(120*i.naturalHeight/i.naturalWidth))
+ c.getContext("2d").drawImage(i,0,0,120,i.naturalHeight*120/i.naturalWidth)
+ return c.toDataURL("image/jpeg",.64)
+ })
+}
+el("Next").onclick=()=>{
+ if(!data)return status("Load CI evidence first.")
+ let pending=Object.keys(data.screens).filter(k=>data.screens[k].required&&!data.screens[k].accepted&&!history.some(h=>h.token===data.screens[k].token&&h.decision==="candidate"))
+ if(!pending.length)return status("No remaining decisions in this report. Verify CI after submission.")
+ el("Key").value=pending.find(k=>k!==el("Key").value)||pending[0];render()
+}
 function resetPanel(){
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
  for(const k of ["Images","Mask","Scores","Advice","Status"])el(k).replaceChildren()
@@ -2398,7 +2422,7 @@ function render(){
 el("Open").onclick=()=>{el("Panel").showModal();list()}
 el("Close").onclick=()=>el("Panel").close()
 el("Files").onclick=()=>el("Pick").click()
-el("Pick").onchange=async e=>{
+el("Pick").onchange=async e=>{live=[];
  try{
  files=new Map(Array.from(e.target.files,f=>[f.name,f]))
  let report=JSON.parse(await files.get("designos.json").text())
@@ -2427,14 +2451,14 @@ el("Save").onclick=()=>{
  if(screen.major&&(!/^https:\/\/.+/.test(url)||!valid(lesson)||!directions.every(valid)||new Set(directions).size<3))return status("Include an inspected reference, lesson and three distinct approaches.")
  if(screen.coverageGap)return status("Capture the affected state first.")
  }
- let row={repo,screen:el("Key").value,token:screen?.token||null,visual:screen?.review||null,decision,reason,refinement,verification,references:url?[{url,lesson}]:[],directions,date:new Date().toISOString(),commit:data?.commit||build}
- history=[row,...history.filter(h=>!row.token||h.token!==row.token)].slice(0,600)
+ let row={samples:samples(),repo,screen:el("Key").value,token:screen?.token||null,visual:screen?.review||null,decision,reason,refinement,verification,references:url?[{url,lesson}]:[],directions,date:new Date().toISOString(),commit:data?.commit||build}
+ history=[row,...history.filter(h=>!row.token||h.token!==row.token)].slice(0,600).map((h,i)=>i<60?h:{...h,samples:[]})
  try{localStorage.setItem("designos:v1",JSON.stringify(history));status(decision==="candidate"?"Saved locally. Export and submit for review.":"Saved. Refine the source, rerun and compare again.")}catch{status("Browser storage unavailable. Export before closing.")}
  list()
 }
 el("Export").onclick=()=>{
  let rows=history.filter(h=>h.repo===repo);if(!rows.length)return status("Save a decision first.")
- let a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:"application/json"}))
+ let a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(rows.map(({samples,...review})=>review),null,2)],{type:"application/json"}))
  a.href=url;a.download=repo==="studio"?"preview-preferences.json":"design-reviews.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
 })()
