@@ -1,17 +1,20 @@
 [
   {
-    "name": "site",
+    "name": "plaza",
     "port": 4173,
     "serve": [
-      "python3",
-      "-m",
-      "http.server",
+      "npm",
+      "run",
+      "start",
+      "--",
+      "--port",
       "4173",
-      "--bind",
+      "--hostname",
       "127.0.0.1"
     ],
     "routes": [
-      "/"
+      "/index.html",
+      "/careers"
     ]
   }
 ]

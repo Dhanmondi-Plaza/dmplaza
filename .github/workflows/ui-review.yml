@@ -18,6 +18,14 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach "$RUNNER_TEMP/before" "$BASE"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Prepare both local builds
+        run: |
+          for dir in "$RUNNER_TEMP/before" "$GITHUB_WORKSPACE"; do
+            (cd "$dir" && npm ci --no-audit --no-fund && npm run build)
+          done
       - name: Render and compare
         run: |
           python3 -m pip install playwright==1.55.0 pillow==11.3.0
