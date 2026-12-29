@@ -1041,6 +1041,28 @@
       margin-bottom: 3px;
     }
   }
+  @media (max-width: 740px) {
+    header strong {
+      font-size: 19px;
+    }
+    header button {
+      font-size: 12px;
+      padding: 7px;
+    }
+    .controls.config label:first-child {
+      grid-column: auto;
+    }
+    .controls.config {
+      gap: 5px;
+    }
+    .controls.config select {
+      font-size: 13px;
+      padding: 6px;
+    }
+    header {
+      gap: 5px;
+    }
+  }
 </style>
 
 <header>
@@ -1237,6 +1259,7 @@
   }
   function act(k, v) {
     if (k == "page" && s.page == 3 && v == 4) s.placed = true;
+    if (k == "id") business.selectedIndex = v + 1;
     if (k == "mode") mode = v;
     else if (k == "id") {
       Object.assign(s, {
@@ -1744,6 +1767,7 @@
     render();
   }
   function configure() {
+    section = 0;
     mode = 0;
     scenario.selectedIndex = 0;
     let n = business.selectedIndex;
@@ -1838,6 +1862,8 @@
         title +
         '" sandbox="allow-scripts"></iframe></div>';
       m.append(pane);
+      if (!pair && device.selectedIndex == 0 && innerWidth >= 1100)
+        pane.style.flexBasis = [360, 390, 412][frames.length] + "px";
       let frame = pane.querySelector("iframe");
       frames.push(frame);
       let prod = title == "Production",
@@ -1851,7 +1877,28 @@
         return htmlCache[url];
       };
       get()
-        .then((html) => {
+        .then(async (html) => {
+          if (!prod) {
+            let paths = Array.from(
+              new Set(html.match(/\/brand-images\/[a-f0-9]+\.webp/g) || []),
+            );
+            await Promise.all(
+              paths.slice(0, 12).map(async (path) => {
+                try {
+                  let img = await fetch(path);
+                  if (!img.ok) return;
+                  let blob = await img.blob(),
+                    reader = new FileReader(),
+                    data = await new Promise((resolve) => {
+                      reader.onload = () => resolve(reader.result);
+                      reader.onerror = () => resolve(null);
+                      reader.readAsDataURL(blob);
+                    });
+                  if (data) html = html.replaceAll(path, data);
+                } catch {}
+              }),
+            );
+          }
           if (which != serial) return;
           let base = prod
             ? "https://www.dhanmondiplaza.com/"
@@ -1874,7 +1921,7 @@
             ")";
           frame.srcdoc = html.replace(
             /<head[^>]*>/i,
-            "<head>" + guard + "<script>" + bridge + "<\/script>",
+            () => "<head>" + guard + "<script>" + bridge + "<\/script>",
           );
         })
         .catch(() => {
@@ -1885,6 +1932,32 @@
   }
   function frameBridge(language, anchor) {
     let lock = false;
+    addEventListener("message", async (e) => {
+      if (e.source != parent || e.data?.type != "snapshot") return;
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        const stable = document.createElement("style");
+        stable.textContent =
+          "*,*:before,*:after{animation-delay:-100s!important;animation-duration:1ms!important;animation-iteration-count:1!important;animation-fill-mode:forwards!important;transition:none!important;scroll-behavior:auto!important}";
+        clone.querySelector("head").append(stable);
+        clone
+          .querySelectorAll(
+            "meta,script,iframe,object,embed,link,base,form,video,audio",
+          )
+          .forEach((n) => n.remove());
+        clone.querySelectorAll("img").forEach((n) => {
+          n.loading = "eager";
+          n.removeAttribute("srcset");
+          if (!n.src.startsWith("data:")) n.removeAttribute("src");
+        });
+        parent.postMessage(
+          { type: "snapshot", markup: clone.outerHTML, offset: scrollY },
+          "*",
+        );
+      } catch {
+        parent.postMessage({ type: "snapshot", image: "" }, "*");
+      }
+    });
     addEventListener("message", (e) => {
       if (e.source != parent) return;
       if (e.data.type == "scroll") {
@@ -1950,7 +2023,7 @@
   function key() {
     return JSON.stringify([
       mode,
-      s,
+      source.selectedIndex == 1 ? section : s,
       selects.map((x) => x.value),
       getComputedStyle(document.body).getPropertyValue("--width"),
       getComputedStyle(document.body).getPropertyValue("--height"),
@@ -1977,6 +2050,67 @@
     });
   }
   async function capture() {
+    if (source.selectedIndex == 1)
+      return Promise.all(
+        frames.map(
+          (f) =>
+            new Promise((resolve, reject) => {
+              const fail = () => {
+                removeEventListener("message", receive);
+                reject(
+                  Error(
+                    "Page still loading or capture unavailable. Retry after it loads.",
+                  ),
+                );
+              };
+              const timer = setTimeout(fail, 12000);
+              async function receive(e) {
+                if (e.source !== f.contentWindow || e.data?.type != "snapshot")
+                  return;
+                clearTimeout(timer);
+                removeEventListener("message", receive);
+                if (!e.data.markup) {
+                  fail();
+                  return;
+                }
+                // Only the static copy can be read. No scripts, network requests or navigation.
+                const inert = document.createElement("iframe");
+                inert.setAttribute("sandbox", "allow-same-origin");
+                inert.style.cssText =
+                  "position:fixed;top:0;left:-10000px;border:0;width:" +
+                  f.clientWidth +
+                  "px;height:" +
+                  f.clientHeight +
+                  "px";
+                try {
+                  let ready = new Promise((done) => (inert.onload = done));
+                  inert.srcdoc =
+                    "<!doctype html><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none';img-src data:;style-src 'unsafe-inline';base-uri 'none'\">" +
+                    e.data.markup;
+                  document.body.append(inert);
+                  await ready;
+                  const doc = inert.contentDocument;
+                  await doc.fonts.ready;
+                  const canvas = await html2canvas(doc.body, {
+                    scale: 1,
+                    width: f.clientWidth,
+                    height: f.clientHeight,
+                    y: e.data.offset,
+                    logging: false,
+                    backgroundColor: "#fff",
+                  });
+                  resolve(canvas.toDataURL());
+                } catch (err) {
+                  reject(err);
+                } finally {
+                  inert.remove();
+                }
+              }
+              addEventListener("message", receive);
+              tell(f, "snapshot");
+            }),
+        ),
+      );
     await document.fonts.ready;
     let result = [];
     for (let el of document.querySelectorAll(".screen")) {
@@ -1993,9 +2127,9 @@
   }
   async function compare(save, previous) {
     try {
-      if ([1, 2].includes(source.selectedIndex))
+      if (source.selectedIndex == 2)
         throw Error(
-          "Pixel checks cover the prototype. Use Staging vs production for the live website.",
+          "Switch to Staging website to record a baseline. Production is for visual inspection only.",
         );
       let k = key(),
         old = await db("get", k),
@@ -2012,6 +2146,7 @@
           throw Error("Save a baseline for these settings first.");
         $("status").textContent = "Capturing…";
         now = await capture();
+        if (k !== key()) throw Error("View changed. Please retry.");
       }
       if (save) {
         await db("put", {
@@ -2142,8 +2277,39 @@
         if ($("review").value.trim() || $("report").open) {
           $("note").textContent =
             "New build available. Reload after saving your notes.";
-        } else location.reload();
+        } else {
+          sessionStorage.setItem(
+            "studio-view",
+            JSON.stringify({
+              build,
+              options: selects.map((x) => x.selectedIndex),
+              mode,
+              section,
+              state: s,
+            }),
+          );
+          location.reload();
+        }
       }
     } catch {}
   }, 45000);
+  // Restore the selected view across staging builds, never submit reviewer decisions.
+  try {
+    const cached = JSON.parse(sessionStorage.getItem("studio-view") || "null");
+    sessionStorage.removeItem("studio-view");
+    if (cached && cached.build !== build) {
+      selects.forEach((x, i) => (x.selectedIndex = cached.options[i]));
+      mode = cached.mode;
+      section = cached.section;
+      Object.assign(s, cached.state);
+      render();
+      const savedKey = key();
+      setTimeout(async () => {
+        if (savedKey !== key() || source.selectedIndex === 2) return;
+        const baseline = await db("get", savedKey);
+        if (baseline && baseline.build !== build && savedKey === key())
+          await compare(false);
+      }, 3000);
+    }
+  } catch {}
 </script>
