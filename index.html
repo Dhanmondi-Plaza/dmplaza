@@ -810,6 +810,23 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   .site-nav .nav-hamburger{min-width:44px;min-height:44px}
   section[id]{scroll-margin-top:100px}
   .directory{max-width:1240px}
+  .ecosystem>.container{max-width:1200px}
+  @media(min-width:1101px){.ecosystem .eco-inner{grid-template-columns:minmax(0,1fr) 520px}}
+  @media(max-width:1100px){
+    .ecosystem .eco-inner{grid-template-columns:1fr}
+    .eco-hub-wrap{display:none}
+    .eco-mobile-wrap{display:block}
+  }
+  .ecosystem img:is([data-key="Nature"],[data-key="Top Level"],#eco-logo-nb,#eco-logo-tl){
+    mix-blend-mode:screen!important;filter:brightness(2.4)
+  }
+  .stat-block,.job-meta{min-width:0;overflow-wrap:anywhere}
+  @media(max-width:540px){
+    .stats-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stat-block{padding:20px 6px}
+    .stat-num{font-size:clamp(32px,9vw,44px)}
+    .stat-label{letter-spacing:.08em;line-height:1.55}
+  }
   .shops a:focus-visible,.hero-actions a:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
   section.hero{min-height:0;padding:128px 0 48px}
   .hero .hero-eyebrow{margin:0 0 14px;color:var(--gold);letter-spacing:.14em}
@@ -921,6 +938,69 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   }
   window.addEventListener('hashchange',revealModel);
   window.addEventListener('DOMContentLoaded',revealModel);
+  Object.assign(window.SITE_TRANSLATIONS["bn"],{
+  "Junior Cook": "জুনিয়র রাঁধুনি",
+  "Dishwasher / Kitchen Steward": "বাসন ধোয়া ও রান্নাঘরের সহকারী",
+  "Maintenance Team Member": "রক্ষণাবেক্ষণ কর্মী",
+  "Mocktail Bartender / Beverage Specialist": "মকটেল ও পানীয় বিশেষজ্ঞ",
+  "Lead Barista": "প্রধান বারিস্তা",
+  "Executive Chef Practical Assessment Judge": "প্রধান শেফের ব্যবহারিক পরীক্ষার বিচারক",
+  "Executive Chef": "প্রধান শেফ",
+  "View all current openings →": "সব শূন্যপদ দেখুন →",
+  "Privacy & cookies": "গোপনীয়তা ও কুকি",
+  "Website terms": "ওয়েবসাইট ব্যবহারের শর্তাবলি",
+  "Cookie settings": "কুকি সেটিংস",
+  "$95k–$115k/year + bonus": "বছরে $95,000–$115,000 + বোনাস",
+  "$19–$24/hour": "প্রতি ঘণ্টায় $19–$24",
+  "$18–$21/hour": "প্রতি ঘণ্টায় $18–$21",
+  "$22–$30/hour": "প্রতি ঘণ্টায় $22–$30",
+  "$22–$28/hour": "প্রতি ঘণ্টায় $22–$28",
+  "$25–$29/hour + tips": "প্রতি ঘণ্টায় $25–$29 + বকশিশ",
+  "$75–$150/hour · one day": "প্রতি ঘণ্টায় $75–$150 · এক দিন"
+});
+  Object.assign(window.SITE_TRANSLATIONS["es"],{
+  "Junior Cook": "Cocinero auxiliar",
+  "Dishwasher / Kitchen Steward": "Lavaplatos y auxiliar de cocina",
+  "Maintenance Team Member": "Personal de mantenimiento",
+  "Mocktail Bartender / Beverage Specialist": "Especialista en bebidas y cócteles sin alcohol",
+  "Lead Barista": "Barista principal",
+  "Executive Chef Practical Assessment Judge": "Evaluador de la prueba práctica de chef ejecutivo",
+  "Executive Chef": "Chef ejecutivo",
+  "View all current openings →": "Ver todas las vacantes →",
+  "Privacy & cookies": "Privacidad y cookies",
+  "Website terms": "Condiciones del sitio",
+  "Cookie settings": "Configuración de cookies",
+  "$95k–$115k/year + bonus": "$95,000–$115,000 al año + bono",
+  "$19–$24/hour": "$19–$24/hora",
+  "$18–$21/hour": "$18–$21/hora",
+  "$22–$30/hour": "$22–$30/hora",
+  "$22–$28/hour": "$22–$28/hora",
+  "$25–$29/hour + tips": "$25–$29/hora + propinas",
+  "$75–$150/hour · one day": "$75–$150/hora · un día"
+});
+  Object.assign(window.SITE_TRANSLATIONS["zh-CN"],{
+  "Junior Cook": "初级厨师",
+  "Dishwasher / Kitchen Steward": "洗碗及厨房助理",
+  "Maintenance Team Member": "维护人员",
+  "Mocktail Bartender / Beverage Specialist": "无酒精鸡尾酒调酒师及饮品专员",
+  "Lead Barista": "首席咖啡师",
+  "Executive Chef Practical Assessment Judge": "行政总厨实操考核评委",
+  "Executive Chef": "行政总厨",
+  "View all current openings →": "查看所有在招职位 →",
+  "Privacy & cookies": "隐私与 Cookie",
+  "Website terms": "网站条款",
+  "Cookie settings": "Cookie 设置",
+  "$95k–$115k/year + bonus": "年薪 $95,000–$115,000，另加奖金",
+  "$19–$24/hour": "每小时 $19–$24",
+  "$18–$21/hour": "每小时 $18–$21",
+  "$22–$30/hour": "每小时 $22–$30",
+  "$22–$28/hour": "每小时 $22–$28",
+  "$25–$29/hour + tips": "每小时 $25–$29，另加小费",
+  "$75–$150/hour · one day": "每小时 $75–$150，仅一天"
+});
+  window.SITE_TRANSLATIONS.bn['Planned clinic · Floor 4']='প্রস্তাবিত ক্লিনিক · ৪র্থ তলা';
+  window.SITE_TRANSLATIONS.es['Planned clinic · Floor 4']='Clínica prevista · Piso 4';
+  window.SITE_TRANSLATIONS['zh-CN']['Planned clinic · Floor 4']='筹备中的诊所 · 四楼';
   const allowed = ['en','bn','es','zh-CN'];
   let saved = 'en';
   try { saved = localStorage.getItem('dm-language') || 'en'; } catch {}
@@ -1434,85 +1514,65 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
 
           <!-- Center: DM Plaza -->
           <div class="eco-hub-center">
-            <img id="eco-logo-dm" style="height:76px;width:auto;mix-blend-mode:lighten;" alt="">
+            <img id="eco-logo-dm" src="/brand-images/da8b7be43e7f.webp" style="height:76px;width:auto;mix-blend-mode:lighten;" alt="DM Plaza">
           </div>
 
           <!-- Meridian Hill — top center -->
           <div class="eco-hub-node" style="top:5px;left:185px;">
-            <img id="eco-logo-mh" style="height:62px;width:auto;mix-blend-mode:lighten;max-width:118px;" alt="">
+            <img id="eco-logo-mh" src="/brand-images/a7f240bb8710.webp" style="height:62px;width:auto;mix-blend-mode:lighten;max-width:118px;" alt="Meridian Hill">
             <span class="eco-node-label">Events · Floors 2–3</span>
           </div>
 
           <!-- Nature's Bazaar — upper right -->
           <div class="eco-hub-node" style="top:110px;left:345px;">
-            <img id="eco-logo-nb" style="height:62px;width:auto;mix-blend-mode:lighten;max-width:118px;" alt="">
+            <img id="eco-logo-nb" src="/brand-images/3e746d06c2d6.webp" style="height:62px;width:auto;mix-blend-mode:lighten;max-width:118px;" alt="Nature’s Bazaar">
             <span class="eco-node-label">Grocery · Floor 1</span>
           </div>
 
           <!-- Top Level — lower right -->
           <div class="eco-hub-node" style="top:355px;left:285px;">
-            <img id="eco-logo-tl" style="height:62px;width:auto;mix-blend-mode:lighten;max-width:118px;" alt="">
-            <span class="eco-node-label">Wellness · Floor 4</span>
+            <img id="eco-logo-tl" src="/brand-images/635e6db6dfa3.webp" style="height:62px;width:auto;mix-blend-mode:lighten;max-width:118px;" alt="Top Level Urgent Care">
+            <span class="eco-node-label">Planned clinic · Floor 4</span>
           </div>
 
           <!-- Desi Dragon — lower left -->
           <div class="eco-hub-node" style="top:355px;left:85px;">
-            <img id="eco-logo-dd" style="height:62px;width:auto;mix-blend-mode:lighten;max-width:118px;" alt="">
+            <img id="eco-logo-dd" src="/brand-images/2c440f1e132a.webp" style="height:62px;width:auto;mix-blend-mode:lighten;max-width:118px;" alt="Desi Dragon">
             <span class="eco-node-label">Restaurant · Cellar</span>
           </div>
 
           <!-- Pearl & Leaf — upper left -->
           <div class="eco-hub-node" style="top:110px;left:25px;">
-            <img id="eco-logo-pl" style="height:62px;width:auto;max-width:118px;" alt="">
+            <img id="eco-logo-pl" src="/brand-images/0f3fe061983b.webp" style="height:62px;width:auto;max-width:118px;" alt="Pearl &amp; Leaf">
             <span class="eco-node-label">Beverages · Floor 1</span>
           </div>
         </div>
 
-        <script>
-        document.addEventListener('DOMContentLoaded', function(){
-  var map = {'dm':'DM Plaza','mh':'Meridian Hill','nb':'Nature','tl':'Top Level','dd':'Desi Dragon','pl':'Pearl'};
-  var imgs = Array.from(document.querySelectorAll('img[alt][src^="data:image"]'));
-
-  Object.keys(map).forEach(function(id){
-    var key = map[id];
-    var found = imgs.find(function(i){ return i.alt && i.alt.indexOf(key) !== -1 && i.id !== 'eco-logo-'+id; });
-    if(found){ var el = document.getElementById('eco-logo-'+id); if(el) el.src = found.src; }
-  });
-
-  // Populate mobile eco logo imgs by data-key
-  document.querySelectorAll('.eco-m-logo[data-key]').forEach(function(img){
-    var key = img.dataset.key;
-    var found = imgs.find(function(i){ return i.alt && i.alt.indexOf(key) !== -1 && !i.classList.contains('eco-m-logo'); });
-    if(found) img.src = found.src;
-  });
-});
-        </script>
-
-        <!-- Mobile eco diagram (replaces hub on small screens) -->
+<!-- Mobile eco diagram (replaces hub on small screens) -->
         <div class="eco-mobile-wrap">
           <div class="eco-mobile-center-node">
-            <img class="eco-m-logo" data-key="DM Plaza" style="height:64px;width:auto;mix-blend-mode:lighten;" alt="DM Plaza">
+            <img class="eco-m-logo" data-key="DM Plaza" src="/brand-images/da8b7be43e7f.webp" style="height:64px;width:auto;mix-blend-mode:lighten;" alt="DM Plaza">
           </div>
           <div class="eco-mobile-nodes-grid">
             <div class="eco-mobile-node">
-              <img class="eco-m-logo" data-key="Meridian Hill" style="height:46px;width:auto;mix-blend-mode:lighten;max-width:110px;" alt="">
+              <img class="eco-m-logo" data-key="Meridian Hill" src="/brand-images/a7f240bb8710.webp" style="height:46px;width:auto;mix-blend-mode:lighten;max-width:110px;" alt="Meridian Hill">
               <span class="eco-node-label">Events · Floors 2–3</span>
             </div>
             <div class="eco-mobile-node">
-              <img class="eco-m-logo" data-key="Nature" style="height:46px;width:auto;mix-blend-mode:lighten;max-width:110px;" alt="">
+              <img class="eco-m-logo" data-key="Nature" src="/brand-images/3e746d06c2d6.webp" style="height:46px;width:auto;mix-blend-mode:lighten;max-width:110px;" alt="Nature’s Bazaar">
               <span class="eco-node-label">Grocery · Floor 1</span>
             </div>
             <div class="eco-mobile-node">
-              <img class="eco-m-logo" data-key="Desi Dragon" style="height:46px;width:auto;mix-blend-mode:lighten;max-width:110px;" alt="">
+              <img class="eco-m-logo" data-key="Desi Dragon" src="/brand-images/2c440f1e132a.webp" style="height:46px;width:auto;mix-blend-mode:lighten;max-width:110px;" alt="Desi Dragon">
               <span class="eco-node-label">Restaurant · Cellar</span>
             </div>
             <div class="eco-mobile-node">
-              <img class="eco-m-logo" data-key="Pearl" style="height:46px;width:auto;max-width:110px;" alt="">
+              <img class="eco-m-logo" data-key="Pearl" src="/brand-images/0f3fe061983b.webp" style="height:46px;width:auto;max-width:110px;" alt="Pearl &amp; Leaf">
               <span class="eco-node-label">Beverages · Floor 1</span>
             </div>
             <div class="eco-mobile-node full-width">
-              <img class="eco-m-logo" data-key="Top Level" style="height:46px;width:auto;mix-blend-mode:lighten;max-width:150px;" alt="">
-              <span class="eco-node-label">Wellness · Floor 4</span>
+              <img class="eco-m-logo" data-key="Top Level" src="/brand-images/635e6db6dfa3.webp" style="height:46px;width:auto;mix-blend-mode:lighten;max-width:150px;" alt="Top Level Urgent Care">
+              <span class="eco-node-label">Planned clinic · Floor 4</span>
             </div>
           </div>
         </div>
@@ -1658,12 +1718,21 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
   const emailConsent = form.elements.email_consent;
   const smsConsent = form.elements.sms_consent;
   const phone = form.elements.phone;
+  let activeError = '';
+  function showError(message) {
+    activeError = message;
+    error.textContent = siteT(message);
+  }
+  document.addEventListener('site-language-change', () => {
+    if (activeError) showError(activeError);
+    button.textContent = siteT(button.disabled ? 'Sending…' : 'Stay in touch');
+  });
   smsConsent.addEventListener('change', () => { phone.disabled = !smsConsent.checked; phone.required = smsConsent.checked; if (!smsConsent.checked) phone.value = ''; });
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
     if (button.disabled || !form.reportValidity()) return;
-    if (!emailConsent.checked && !smsConsent.checked) { error.textContent = siteT('Choose email or text updates to continue.'); return; }
-    error.textContent = '';
+    if (!emailConsent.checked && !smsConsent.checked) { showError('Choose email or text updates to continue.'); return; }
+    showError('');
     button.disabled = true;
     button.textContent = siteT("Sending\u2026");
     form.setAttribute('aria-busy', 'true');
@@ -1680,7 +1749,7 @@ html:not([lang="en"]) body{overflow-wrap:anywhere}html[lang="bn"] body{font-fami
       success.classList.add('show');
       success.focus();
     } catch (e) {
-      error.textContent = siteT("We couldn\u2019t confirm your signup. Please try again or email info@dhanmondiplaza.com.");
+      showError("We couldn\u2019t confirm your signup. Please try again or email info@dhanmondiplaza.com.");
     } finally {
       clearTimeout(timeout);
       button.disabled = false;
