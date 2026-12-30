@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks · DesignOS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#172f2c;font:16px/1.5 system-ui}main{max-width:1100px;padding:24px clamp(12px,4vw,48px) 70px;margin:auto}
+header,nav,.row,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #ccd4ce;padding-bottom:18px}a{color:#125d52;text-underline-offset:4px}a,summary{display:inline-flex;align-items:center;min-height:44px}
+h1{font:normal clamp(34px,5vw,58px)/1.05 Georgia;margin:32px 0 10px;letter-spacing:-.035em}h2{font-size:20px;margin:30px 0 12px}p{max-width:72ch;color:#455a56;margin:8px 0 20px}
+button,select{background:white;border:1px solid #b9c8c3;border-radius:9px;font:inherit;min-height:44px;padding:8px 13px;color:inherit;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:#153f39;color:white;border-color:#153f39}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:16px 0}
+.card{text-align:left;padding:16px;display:grid;gap:8px}.card b{font-size:17px}.card span{font-size:14px}.card strong{font-size:26px;line-height:1.2;font-weight:550}
+article{border:1px solid #d5ded7;background:white;padding:clamp(12px,2vw,24px);border-radius:14px}small,time,summary{font-size:14px}summary{cursor:pointer;text-decoration:underline}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.compare>div{background:#edf4ee;border-radius:10px;padding:14px;overflow-wrap:anywhere}.compare>div+div{background:#f7eee2}.big{display:block;font-size:36px;line-height:1.25}
+.line{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid #e2e6e0;font-variant-numeric:tabular-nums}.line>div{min-width:0;overflow-wrap:anywhere}.bar{height:5px;border-radius:3px;background:#e7ece6;margin-top:5px}.bar i{display:block;height:100%;background:#197868;border-radius:3px}.line>div:last-child i{background:#ae6529}
+table{width:100%;text-align:left;font-size:15px;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid #dae0dc}td:first-child{overflow-wrap:anywhere}th:not(:first-child),td:not(:first-child){text-align:right}tr.ours{background:#e4f0e8;font-weight:650}select{width:100%}#pick{width:min(100%,330px)}:focus-visible{outline:3px solid #2363cb;outline-offset:3px}
+@media(max-width:520px){#cards{grid-template-columns:1fr 1fr}.card{padding:10px}.card b{font-size:15px}.card strong{font-size:22px}.line,table{font-size:14px}.compare>div{padding:10px}nav button{padding:8px}header{font-size:14px}}
+</style><main><header><a href="/preview-studio">← Preview Studio</a><b>DesignOS</b><time id="date"></time></header>
+<h1>Competitor benchmarks</h1><p id="summary"></p>
+<nav id="sizes" aria-label="Viewport"><button data-w="390">Mobile 390</button><button data-w="1440">Desktop 1440</button><button data-w="320">320 px</button></nav>
+<div id="cards"></div><article><div class="flex"><b id="group"></b><label id="pick">Compare with<select id="peer"></select></label></div>
+<div id="pair" class="compare" aria-live="polite"></div><div id="axes"></div>
+<details><summary>How the 100 points work</summary><p>Each viewport is measured independently in Chromium. Layout fits within 2 px. Heading checks for one visible H1. Text, target size and control labels earn proportional credit for visible samples at 16 px, 44 × 44 px and a detectable label. An empty sample earns no credit. Action checks look for English keywords or phone links, then test whether a matching control’s center is reachable on the first screen. The final three checks look for location cues, hours or launch status, and dollar prices or insurance terms.</p><p>Page signals only. These scores do not measure aesthetics, successful checkout, accessibility compliance or sales. Pre-opening and operating sites use the same checks. A listing or blocked page does not count as a zero. Changes compare with the previous report where available.</p></details></article>
+<h2>Full library</h2><a href="/preview-studio?app=parking">DM Parking prototype (unscored) ↗</a><p>Scores out of 100. Select a site link to inspect the source. A dash means no verified measurement.</p><table><thead><tr><th>Site</th><th>390</th><th>1440</th><th>320</th></tr></thead><tbody id="rows"></tbody></table>
+<details><summary>Coverage gaps</summary><div id="gaps"></div></details></main>
+<script>
+const data=__BENCHMARKS__, $=id=>document.getElementById(id), sites=[...new Set(data.runs.map(r=>r.name))], own=sites.filter(n=>data.runs.find(r=>r.name===n).owned)
+const axes=['Page fits','Single H1','Text ≥16 px','Targets ≥44 px','Control labels','Action present','Action in view','Location','Hours or status','Price or insurance'],caps=[15,10,15,15,10,10,10,5,5,5]
+let width=390, brand=own.find(n=>n==='Nature’s Bazaar')||own[0], peer=''
+const row=(n,w=width)=>data.runs.find(r=>r.name===n&&r.width===w)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const link=r=>r.url?.startsWith('https://')?'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">'+esc(r.name)+' ↗</a>':esc(r.name)
+$('date').textContent=new Date(data.date).toLocaleDateString('en-US',{timeZone:'America/New_York',dateStyle:'medium'})
+$('rows').innerHTML=sites.map(n=>'<tr class="'+(own.includes(n)?'ours':'')+'"><td>'+link(row(n))+'</td>'+[390,1440,320].map(w=>'<td>'+(row(n,w)?.score??'—')+'</td>').join('')+'</tr>').join('')
+$('gaps').innerHTML=sites.map(n=>{const missing=[390,1440,320].filter(w=>row(n,w)?.error);return missing.length?'<p>'+esc(n)+' · '+missing.join(', ')+' px · '+esc(row(n,missing[0]).error)+'</p>':''}).join('')
+function draw(){
+ const a=row(brand), peers=sites.filter(n=>!own.includes(n)&&row(n).score!=null).sort((n,m)=>row(m).score-row(n).score)
+ const same=peers.filter(n=>row(n).group===a.group)
+ if(!peers.includes(peer))peer=same[0]||peers[0]
+ const b=row(peer)
+ $('summary').textContent=own.filter(n=>row(n).score!=null).length+' of '+own.length+' DM Plaza brands measured · '+peers.length+' comparison pages · '+width+' px. Choose a brand to compare. The default is its highest-scoring measured peer, or a labeled cross-category reference.'
+ for(const el of $('sizes').children)el.setAttribute('aria-pressed',Number(el.dataset.w)===width)
+ $('cards').innerHTML=own.map((n,i)=>{const r=row(n);return '<button class="card" aria-pressed="'+(n===brand)+'" data-i="'+i+'"><b>'+esc(n)+'</b><strong>'+(r.score??'—')+'</strong><span>'+esc(r.group)+' · '+(r.previous!=null&&r.score!=null?'Δ '+(r.score-r.previous):r.error?'Unavailable':'Baseline')+'</span></button>'}).join('')
+ $('group').textContent=a.group+(a.group!==b?.group?' · Cross-category reference':'')
+ $('peer').innerHTML=[...same,...peers.filter(n=>!same.includes(n))].map(n=>'<option '+(n===peer?'selected':'')+'>'+esc(n)+'</option>').join('')
+ $('pair').innerHTML=[a,b].map(r=>r?'<div>'+link(r)+'<strong class="big">'+(r.score??'—')+'</strong><small>'+esc(r.error||r.m.controls+' controls · '+r.m.overflow+' px overflow')+'</small></div>':'<div>No peer available</div>').join('')
+ $('axes').innerHTML=axes.map((name,i)=>'<div class="line"><div>'+name+'</div>'+[a,b].map(r=>{let v=r?.parts?.[i];return '<div>'+(v==null?'—':v+' / '+caps[i]+'<div class="bar"><i style="width:'+100*v/caps[i]+'%"></i></div>')+'</div>'}).join('')+'</div>').join('')
+}
+$('cards').onclick=e=>{let btn=e.target.closest('button');if(!btn)return;brand=own[btn.dataset.i];peer='';draw();$('cards').children[btn.dataset.i].focus({preventScroll:true});$('peer').scrollIntoView({block:'center'})}
+$('sizes').onclick=e=>{if(e.target.dataset.w){width=+e.target.dataset.w;draw()}}
+$('peer').onchange=e=>{peer=e.target.value;draw()}
+draw()
+</script></html>
