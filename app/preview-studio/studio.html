@@ -1124,6 +1124,11 @@
     .screen .item {gap:7px}
     .screen .item .photo {width:48px;height:48px}
   }
+.eventDate,.venue{display:block;min-height:44px;color:inherit;font:inherit;padding:10px 0}
+.eventDate{width:100%;border:1px solid #aaa;background:transparent;border-radius:10px;padding:10px}
+article:has(.venue) .cta{margin-top:14px;width:100%;position:static}
+article:has(.venue) .line{flex-wrap:wrap;overflow-wrap:anywhere}
+article:has(.venue) .choices{flex-wrap:wrap}
 </style>
 <div id="demoBar"><button id="exitDemo">‹ Studio</button><span>Preview only</span><button id="toggleLang">বাংলা</button></div>
 <header>
@@ -1523,10 +1528,16 @@
 
   function reset() {
     restoreActivity();
-    s = { page: 0, id: 1, size: 0, ...defaultMix, qty: 1, parking:0, hours:2, plate:0, event: 0, guests: 1 };
+    s = { page: 0, id: 1, size: 0, ...defaultMix, qty: 1, parking:0, hours:2, plate:0, event: 0, meal:2, guests: 1 };
     render();
   }
   function act(k, v) {
+    if(k==="review" || k==="tested"){
+      s[k]=v;
+      if(k==="review") s.tested=0;
+      render(false);
+      return;
+    }
     if (flowAction(k,v)){
       render(["qty","mix"].includes(k));
       return;
@@ -1725,26 +1736,27 @@
         line("Desi Dragon", "+190 pts") +
         go("Browse the menu", 1, "cta");
     if (a == 6) {
-      body =
-        row(back, tileSmall(3)) +
-        pic(3, "detail") +
-        "<h1>Plan an event</h1><p>Meridian Hill · Jamaica, Queens</p>" +
-        choices("Occasion", "event", ["Wedding", "Dinner", "Corporate"]) +
-        choices("Guests", "guests", ["50", "100", "150+"]);
-      foot = btn(
-        s.review ? "Edit inquiry" : "Review inquiry",
-        "review",
-        s.review ? 0 : 1,
-        "cta",
-      );
-      if (s.review)
-        body =
-          back +
-          brand(3) +
-          "<h1>Inquiry preview</h1>" +
-          line("Event", ["Wedding", "Dinner", "Corporate"][s.event]) +
-          line("Guests", ["50", "100", "150+"][s.guests]) +
-          "<p>No inquiry has been sent.</p>";
+      const meals=["Meal","Snacks","Unsure"], counts=["50","100","150+"];
+      const date=/^\d{4}-\d\d-\d\d$/.test(s.date)?s.date:"";
+      const notes="<p>Estimate only · 120 per floor, 240 total. Layout and approvals pending.</p>"+
+        (s.guests===2?"<p role=status>Large groups need a layout review. Capacity is not guaranteed.</p>":"")+
+        "<p>No date is reserved. Catering, parking, valet, entrance and fees are unconfirmed.</p>";
+      const venue='<a class="venue" href="/meridian-hill?lang='+(lang.value==="bn"?"bn":"en")+'">Venue details</a>';
+      body = venue + pic(3,"detail") +
+        "<h1>Plan an event</h1><p>Meridian Hill · Jamaica, Queens</p>"+
+        choices("Occasion","event",["Wedding","Dinner","Corporate"])+
+        choices("Guests","guests",counts)+ notes +
+        '<label>Preferred date<input class="eventDate" type="date" value="'+date+'" onchange="s.date=this.value;document.querySelectorAll(\'.eventDate\').forEach(el=>el.value=this.value)"></label>'+
+        choices("Food preference","meal",meals)+
+        btn("Review inquiry","review",1,"cta");
+      if(s.review) body=venue+"<h1>Inquiry preview</h1>"+
+        line("Event",["Wedding","Dinner","Corporate"][s.event])+
+        line("Guests",counts[s.guests])+line("Preferred date",date||"Flexible")+
+        line("Food preference",meals[s.meal??2])+
+        line("Sample contact","qa@example.invalid")+notes+
+        (s.tested?"<p role=status>Test complete. Nothing was sent or reserved.</p>":
+         "<p>No inquiry has been sent.</p>"+btn("Test locally","tested",1,"cta"))+
+        btn("Edit inquiry","review",0,"cta");
     }
     if (a == 7)
       body =
@@ -1807,6 +1819,7 @@
     serial = 0;
   $("revision").textContent = "DM Plaza / " + build.slice(0, 8);
   const bn = {
+    "Venue details":"ভেন্যুর তথ্য","Preferred date":"পছন্দের তারিখ","Flexible":"নমনীয়","Food preference":"খাবারের পছন্দ","Meal":"ভোজ","Snacks":"নাশতা","Unsure":"পরে জানাব","Sample contact":"নমুনা যোগাযোগ","Test locally":"স্থানীয়ভাবে পরীক্ষা করুন","Test complete. Nothing was sent or reserved.":"পরীক্ষা শেষ। কোনো তথ্য পাঠানো হয়নি বা তারিখ সংরক্ষিত হয়নি।","Estimate only · 120 per floor, 240 total. Layout and approvals pending.":"প্রাথমিক হিসাব অনুযায়ী প্রতি তলায় ১২০ জন, মোট ২৪০ জন। বিন্যাস ও অনুমোদন এখনও চূড়ান্ত হয়নি।","Large groups need a layout review. Capacity is not guaranteed.":"বড় দলের জন্য বিন্যাস যাচাই করতে হবে। ধারণক্ষমতা নিশ্চিত নয়।","No date is reserved. Catering, parking, valet, entrance and fees are unconfirmed.":"তারিখ সংরক্ষিত হয়নি। ক্যাটারিং, পার্কিং, ভ্যালেট, প্রবেশপথ ও ফি এখনও চূড়ান্ত হয়নি।","Meridian Hill · Jamaica, Queens":"Meridian Hill · জ্যামাইকা, কুইন্স",
     "Skip the ordering line. Show #124 at the Pearl & Leaf pickup window when ready.":"অর্ডারের লাইনে দাঁড়াতে হবে না। প্রস্তুত হলে Pearl & Leaf-এর পিকআপ কাউন্টারে #১২৪ দেখান।",
     "Simulation only. No charge or reserved space.":"শুধু অনুশীলন। টাকা কাটবে না, জায়গাও বুক হবে না।",
     "Use saved mix":"সংরক্ষিত মিশ্রণ নিন", "Saved mix applied":"সংরক্ষিত মিশ্রণ নেওয়া হয়েছে",
@@ -1942,6 +1955,7 @@
     document.body.style.setProperty("--height", h + "px");
   }
   function decorate() {
+    document.documentElement.lang=lang.value==="bn"?"bn":"en";
     size();
     $("toggleLang").textContent=lang.value==="bn"?"English":"বাংলা";
     document.querySelector("#demoBar span").textContent=volatile ?

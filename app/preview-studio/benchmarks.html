@@ -28,7 +28,7 @@ const axes=['Page fits','Single H1','Text ≥16 px','Targets ≥44 px','Control 
 let width=390, brand=own.find(n=>n==='Nature’s Bazaar')||own[0], peer=''
 const row=(n,w=width)=>data.runs.find(r=>r.name===n&&r.width===w)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const link=r=>r.url?.startsWith('https://')?'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">'+esc(r.name)+' ↗</a>':esc(r.name)
+const link=r=>r.url?.startsWith('https://')?'<a target="_blank" rel="noopener noreferrer" href="'+(/meridianhillnyc\.com/i.test(r.url)?"/meridian-hill":esc(r.url))+'">'+esc(r.name)+' ↗</a>':esc(r.name)
 $('date').textContent=new Date(data.date).toLocaleDateString('en-US',{timeZone:'America/New_York',dateStyle:'medium'})
 $('rows').innerHTML=sites.map(n=>'<tr class="'+(own.includes(n)?'ours':'')+'"><td>'+link(row(n))+'</td>'+[390,1440,320].map(w=>'<td>'+(row(n,w)?.score??'—')+'</td>').join('')+'</tr>').join('')
 $('gaps').innerHTML=sites.map(n=>{const missing=[390,1440,320].filter(w=>row(n,w)?.error);return missing.length?'<p>'+esc(n)+' · '+missing.join(', ')+' px · '+esc(row(n,missing[0]).error)+'</p>':''}).join('')
