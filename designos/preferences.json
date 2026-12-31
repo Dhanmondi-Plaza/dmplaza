@@ -1,0 +1,436 @@
+[
+  {
+    "product": "DM Plaza",
+    "date": "2026-03-11",
+    "area": "Brand",
+    "kind": "prefer",
+    "rule": "Lead with DM Plaza for recall and show Dhanmondi Plaza as the full name beneath it."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-08-16",
+    "area": "Copy",
+    "kind": "prefer",
+    "rule": "Describe the visit in ordinary language. Avoid “ecosystem” and “full-stack” in customer copy."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-08-16",
+    "area": "Arrival",
+    "kind": "prefer",
+    "rule": "Make the journey part of the experience. Show verified transit, parking and what guests can do before arrival."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-10-05",
+    "area": "Parking",
+    "kind": "prefer",
+    "rule": "Use one signed-in plaza identity. Keep sign-in short and avoid asking for redundant contact details."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-10-05",
+    "area": "Events",
+    "kind": "prefer",
+    "rule": "Let guests register their own cars from a host link or QR. Keep manual entry as a fallback."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-11-02",
+    "area": "Navigation",
+    "kind": "prefer",
+    "rule": "Keep parking, drinks and dining inside one app with shared navigation and account."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-11-02",
+    "area": "Prototype",
+    "kind": "prefer",
+    "rule": "Review linked, operable screens for Desi Dragon and Pearl & Leaf. Static images cannot validate the flow."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-12-29",
+    "area": "Exploration",
+    "kind": "prefer",
+    "rule": "Compare working premium, editorial, cinematic, interactive 3D and experimental directions for major concept work."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-12-29",
+    "area": "Pearl & Leaf",
+    "kind": "prefer",
+    "rule": "Combine a cinematic opening, a real interactive 3D product and clean ordering controls. Compare against the current experience."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-12-29",
+    "area": "Pearl & Leaf",
+    "kind": "avoid",
+    "rule": "Avoid a conventional static landing page or a simulated tilt standing in for requested 3D."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-12-30",
+    "area": "Benchmarks",
+    "kind": "prefer",
+    "rule": "Compare venues with actual event spaces, capacities and availability. Keep restaurant-only comparisons separate."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-12-30",
+    "area": "Review",
+    "kind": "prefer",
+    "rule": "Compare competitors side by side on mobile and desktop in Preview Studio."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-12-31",
+    "area": "Language",
+    "kind": "prefer",
+    "rule": "Exercise English and Bangla on mobile and desktop. Check wrapping and completion in both."
+  },
+  {
+    "product": "DM Plaza",
+    "date": "2026-12-31",
+    "area": "Events",
+    "kind": "prefer",
+    "rule": "Show the curated experience, food, parking and booking convenience. Let the offer carry the comparison."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2025-05-31",
+    "area": "Language",
+    "kind": "prefer",
+    "rule": "Keep English and Bengali switching easy to find."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2025-05-31",
+    "area": "Contact",
+    "kind": "prefer",
+    "rule": "Use phone-first appointment contact pending a confirmed scheduling workflow. Recheck before launch."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-10-01",
+    "area": "Structure",
+    "kind": "prefer",
+    "rule": "Preserve useful existing content. Give services, providers, new patients, insurance, resources and contact clear paths."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-11-03",
+    "area": "Review",
+    "kind": "prefer",
+    "rule": "Review the custom rebuild separately from the older live site."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-11-07",
+    "area": "Density",
+    "kind": "prefer",
+    "rule": "Show more useful patient information in the first screen. Use real medical practice layouts as references."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-11-07",
+    "area": "Priority",
+    "kind": "prefer",
+    "rule": "Verify content and patient access first, then structure, visual polish and motion."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-11-07",
+    "area": "Hours",
+    "kind": "prefer",
+    "rule": "Remove the redundant New York time label from local hours."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-11-07",
+    "area": "Type",
+    "kind": "prefer",
+    "rule": "Check typography and component alignment together across breakpoints."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-11-07",
+    "area": "Photography",
+    "kind": "prefer",
+    "rule": "Reserve intentional photo positions while real practice imagery is pending."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-11-07",
+    "area": "Links",
+    "kind": "prefer",
+    "rule": "Prefer bold, clearly identifiable links with accessible focus and additional interaction cues."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-11-07",
+    "area": "Color",
+    "kind": "prefer",
+    "rule": "Derive site colors from the practice logo."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-11-07",
+    "area": "Navigation",
+    "kind": "prefer",
+    "rule": "Keep desktop navigation sticky. Let the mobile header scroll away with Call and Directions accessible at the bottom."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-11-07",
+    "area": "Theme",
+    "kind": "prefer",
+    "rule": "Start in the device theme and remember a manual dark or light choice."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-12-11",
+    "area": "Voice",
+    "kind": "prefer",
+    "rule": "Show physician-led continuity of care through warm, specific details about the practice."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-12-31",
+    "area": "Review",
+    "kind": "prefer",
+    "rule": "Walk through actual patient tasks on mobile and desktop and review recordings for friction."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-12-31",
+    "area": "Reuse",
+    "kind": "prefer",
+    "rule": "Start from existing components and relevant Mobbin flows. Identify the source before proposing custom UI."
+  },
+  {
+    "product": "Saireen Medical",
+    "date": "2026-12-31",
+    "area": "Voice",
+    "kind": "avoid",
+    "rule": "Remove generic AI-sounding sections that do not help a patient decide or act."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-02",
+    "area": "Story",
+    "kind": "prefer",
+    "rule": "Use NHL-first visual stories with traceable evidence, linked entities and shareable conclusions."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-02",
+    "area": "History",
+    "kind": "prefer",
+    "rule": "For the Rangers centennial, integrate trade trees natively and preserve graph logic and existing links."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-25",
+    "area": "Lineup",
+    "kind": "prefer",
+    "rule": "Preserve player sides and slots when positions are empty."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-25",
+    "area": "Mobile",
+    "kind": "prefer",
+    "rule": "Consolidate profile information with team marks, charts, consistent heat maps and percentiles."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-25",
+    "area": "Captaincy",
+    "kind": "prefer",
+    "rule": "Use each team’s jersey lettering for captain indicators. Verify assignments including AHL."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-26",
+    "area": "Lineup",
+    "kind": "prefer",
+    "rule": "Center players vertically within forward and defensive rows."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-26",
+    "area": "Mobile",
+    "kind": "prefer",
+    "rule": "Check sticky navigation for freezing, scroll jumps and intermittent touch failures."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-28",
+    "area": "Hierarchy",
+    "kind": "prefer",
+    "rule": "Collapse methodology and redundant details while keeping context, comparisons and functionality available."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-28",
+    "area": "Charts",
+    "kind": "prefer",
+    "rule": "Offer Career and Last 3 seasons timelines for key player metrics."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-29",
+    "area": "Profile",
+    "kind": "prefer",
+    "rule": "Drop Next Season from the summary. Use P1/60, G/60 and A1/60 in place of raw scoring totals there."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-29",
+    "area": "Profile",
+    "kind": "prefer",
+    "rule": "Show Wins Added percentile and position-relative scoring rate percentiles. Keep raw values visible."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-29",
+    "area": "Profile",
+    "kind": "prefer",
+    "rule": "Include injury history so readers can investigate performance drops."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-29",
+    "area": "Availability",
+    "kind": "prefer",
+    "rule": "Match the width of forward rows for injured players. Use three per mobile row with details beneath."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-29",
+    "area": "Team",
+    "kind": "prefer",
+    "rule": "Use team-specific imagery and consistent heat scales across all 32 teams."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-29",
+    "area": "Loading",
+    "kind": "prefer",
+    "rule": "Provide visible feedback during mobile loading."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-30",
+    "area": "Identity",
+    "kind": "prefer",
+    "rule": "Combine the clarity of Apple Sports, precise data presentation and broadcast-style explanatory motion."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-30",
+    "area": "Graphics",
+    "kind": "prefer",
+    "rule": "Use the cleaner, restrained graphic direction with a single obvious takeaway."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-30",
+    "area": "Graphics",
+    "kind": "avoid",
+    "rule": "Reject crowded graphics and competing colors."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-30",
+    "area": "Analysis",
+    "kind": "prefer",
+    "rule": "Frame a question, show the numbers in context and state the hockey conclusion."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-30",
+    "area": "Motion",
+    "kind": "avoid",
+    "rule": "Avoid rushed transitions. Use the reviewed interaction timings in designos/puckrated-motion.md."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-31",
+    "area": "Motion",
+    "kind": "prefer",
+    "rule": "Stagger loading reveals without delaying input or hiding results."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-31",
+    "area": "Motion",
+    "kind": "prefer",
+    "rule": "Keep the player headshot continuous as a lineup card expands into a profile and returns."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-31",
+    "area": "Navigation",
+    "kind": "prefer",
+    "rule": "Consolidate team tabs and keep ratings and definitions consistent between views."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-31",
+    "area": "Names",
+    "kind": "prefer",
+    "rule": "Use surnames, adding an initial for duplicates. Include scratches and injuries."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-31",
+    "area": "Flags",
+    "kind": "prefer",
+    "rule": "Default to birthplace with explicit exceptions including Perreault for USA and Nylander for Sweden."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-31",
+    "area": "Lineup",
+    "kind": "prefer",
+    "rule": "On mobile only place line number, xGF% and minutes in one row above evenly spaced rings."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-31",
+    "area": "Lineup",
+    "kind": "prefer",
+    "rule": "Give 11F/7D its own layout treatment while preserving the extra defender."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-31",
+    "area": "Schedule",
+    "kind": "prefer",
+    "rule": "Reuse the NHL schedule feed pattern for the AHL first."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-31",
+    "area": "Profile",
+    "kind": "prefer",
+    "rule": "Place the team logo at the lower right of the circular headshot."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-31",
+    "area": "Lineup",
+    "kind": "avoid",
+    "rule": "Retire the dense experimental lineup mockups. Preserve the established lineup as the starting point."
+  },
+  {
+    "product": "PuckRated",
+    "date": "2026-12-31",
+    "area": "Exploration",
+    "kind": "explore",
+    "rule": "Explore chemistry between linemates separately from aggregate xGF%. No encoding chosen."
+  }
+]

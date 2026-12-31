@@ -31,3 +31,7 @@ For history-based expansions use Python 3 and Playwright with Chromium. Run the 
 Use unique actionable selectors. For other interactions adapt the steps, end condition and reduced-motion assertion to the component. Keep sensitive screens out of captures. Inspect the start, moving, open and return images at each width alongside the frame coordinates in report.json. Review recordings separately at normal and slow speed. Look for duplicate subjects, reversals, abrupt handoffs, unreadable intermediate labels and lost context. Repeat on rapid interruption, slow data and pointer input. A missing capture, failed check or unresolved defect means revise and rerun before sign-off. Passing only verifies the measured conditions.
 
 In a separate review pass compare A/B without implementation notes. State the first thing seen, whether the task became easier, the strongest objection and the exact frame or state that supports it. Preserve actual reviewer choices in the existing feedback library with reference, reason, scope and exceptions. Never convert a generated opinion to a human approval.
+
+## Product preferences
+
+For design work read designos/preferences.json filtered to the product before drafting. Match the area and viewport. Respect later direct corrections and avoid entries. Treat explore as unresolved. Compare a rendered candidate to established components and the relevant reference. Keep the three products separate. A preference never authorizes release or confirms a medical or operational claim. See docs/preview-studio.md for the review loop.

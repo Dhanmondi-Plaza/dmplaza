@@ -35,3 +35,15 @@ The baseline uses 320×740, 390×844 and 1440×900 Chromium pages. Width and tou
 ## PuckRated
 
 Use the [PuckRated motion standard](../designos/puckrated-motion.md) for interactive reviews. Record timing and reduced-motion checks separately from the visual benchmark.
+
+## Design memory and visual editor
+
+Use DesignOS → Design memory (/preview-studio?op=lab) to find product guidance before changing a screen. The starter set in designos/preferences.json summarizes available dated user feedback through December 31, 2026. Dates identify conversation days. Prefer and avoid describe directions, not approvals of screenshots. Explore is unresolved. Recheck old operational details. Density is task-specific, especially patient access versus hockey graphics. Existing local reviews appear as history for recognized repositories.
+
+Edit current view takes the first customer screen or first staging frame into a script-free, offline copy. Other projects can open rendered, self-contained HTML with inline styles. External fonts, assets, live interactions and some structural elements are omitted. Select an element in B to preview changes. The numeric menus constrain edits to a starter scale and colors come from the page. Reuse selected style matches the same tag, role and exact class list in the copy. Check states before exporting. Compare A/B scrolls sideways on small screens. Remember a reference page then check a second page at the same product and viewport. Matching uses role and first class. Differences are prompts for inspection.
+
+Save suggested guidance only after checking scope. Edits are temporary. Export edits before replacing a view. Decisions and thumbnails stay per browser origin. Export brief includes all product rows, including history. Review exported rows manually for conflicts and private information before adding selected summaries to the shared JSON. Keep media local. No automated write to source, training, or deployment.
+
+Review samples a 144-square grid for edge density, colors and differences. Compare screenshots with matching data. Record only a synthetic test tab or import a short clip. Recording stops at 30 seconds. Play through, slow down around peak changes and inspect the original. Gaps include decoding and playback effects. These heuristics cannot judge creative quality or measure true application FPS.
+
+Run node designos/test-lab.mjs with playwright-core available as for benchmarks. Optional CHROME specifies the executable. CAPTURE=1 saves local screenshots. The test uses intercepted requests, emulated widths and a synthetic MediaRecorder stream. Manual browser permission and real device checks remain separate.

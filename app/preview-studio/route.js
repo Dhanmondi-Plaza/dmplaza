@@ -17,6 +17,14 @@ export async function GET(req) {
     process.env.VERCEL_DEPLOYMENT_ID ||
     "local";
   const op = new URL(req.url).searchParams.get("op");
+  if (op === "lab") {
+    const [lab, memory] = await Promise.all([
+      readFile(process.cwd() + "/app/preview-studio/lab.html", "utf8"),
+      readFile(process.cwd() + "/designos/preferences.json", "utf8"),
+    ]);
+    const safe = JSON.stringify(JSON.parse(memory)).replaceAll("<", "\\u003c");
+    return new Response(lab.replace("__MEMORY__", () => safe), { headers });
+  }
   if (op === "benchmarks") {
     const [html, report] = await Promise.all([
       readFile(process.cwd() + "/app/preview-studio/benchmarks.html", "utf8"),

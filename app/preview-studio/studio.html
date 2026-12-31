@@ -2326,6 +2326,45 @@ article:has(.venue) .choices{flex-wrap:wrap}
       };
     });
   }
+  document.addEventListener("click", async event => {
+    if (event.target.id !== "editView") return;
+    try {
+      let markup;
+      if (source.selectedIndex === 1 && frames[0]) {
+        const frame = frames[0];
+        markup = await new Promise((resolve, reject) => {
+          const stop = () => window.removeEventListener("message", receive);
+          const timer = setTimeout(() => { stop(); reject(Error("Wait for staging to load and retry.")); }, 8000);
+          function receive(e) {
+            if (e.source !== frame.contentWindow || e.data?.type !== "snapshot") return;
+            stop();
+            clearTimeout(timer);
+            resolve(e.data.markup);
+          }
+          window.addEventListener("message", receive);
+          tell(frame, "snapshot");
+        });
+      } else if (source.selectedIndex !== 2 && document.querySelector(".screen")) {
+        const live = document.querySelector(".screen");
+        const copy = live.cloneNode(true);
+        const originals = live.querySelectorAll("img");
+        copy.querySelectorAll("img").forEach((img, i) => {
+          const sourceImage = originals[i];
+          if (!sourceImage.naturalWidth || !sourceImage.src.startsWith(location.origin + "/")) return;
+          const c = document.createElement("canvas");
+          c.width = Math.min(sourceImage.naturalWidth, 360);
+          c.height = Math.max(1, Math.round(c.width * sourceImage.naturalHeight / sourceImage.naturalWidth));
+          c.getContext("2d").drawImage(sourceImage, 0, 0, c.width, c.height);
+          img.src = c.toDataURL();
+        });
+        markup = document.querySelector("style").outerHTML + '<main class="solo">' +
+          copy.outerHTML + "</main>";
+      }
+      if (!markup) throw Error("Choose a customer prototype or the staging website first.");
+      sessionStorage.setItem("designos:handoff", markup);
+      location.href = "/preview-studio?op=lab&edit=1";
+    } catch (error) { alert(error.message); }
+  });
   async function capture() {
     if (source.selectedIndex == 1)
       return Promise.all(
@@ -2645,6 +2684,8 @@ article:has(.venue) .choices{flex-wrap:wrap}
 </style>
 <dialog id="dosPanel" aria-label="DesignOS">
 <button style="float:right" id="dosClose">Close</button><h2>DesignOS</h2>
+<button id="editView" class="primary" style="min-height:44px">Edit current view</button>
+<a href="/preview-studio?op=lab" style="display:inline-block;padding:14px;color:inherit">Design memory</a>
 <a href="/preview-studio?op=benchmarks" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Competitor benchmarks ↗</a>
 <p>Compare the current preview or load an extracted visual-review artifact. Reviews stay in this browser until exported.</p>
 <div class="split"><div>
